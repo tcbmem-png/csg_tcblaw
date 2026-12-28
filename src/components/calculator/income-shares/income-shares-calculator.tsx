@@ -71,6 +71,43 @@ const money = (n: number): string =>
   "$" + Math.round(n).toLocaleString("en-US");
 const pct = (n: number): string => (n * 100).toFixed(1) + "%";
 
+const CORRECTING = "This option is being corrected, so no number is shown.";
+
+/**
+ * Parenting arrangements that are switched off because they gave wrong numbers
+ * (found 2026-12-28). Returns what to tell the user, or null when the
+ * arrangement is safe to calculate.
+ *  - FL equal: the screen sends no overnights, so the 73-night shared-time
+ *    formula never ran and the sole-custody amount was shown.
+ *  - FL custom below 73 nights: the payor was always Parent A, even when
+ *    Parent A had most of the overnights.
+ *  - AR custom: any parent at 183+ nights was treated as equal time.
+ *  - AL/LA custom: the overnights were ignored and Parent A always paid.
+ */
+export function pausedArrangement(
+  code: string,
+  parentingType: "standard" | "equal" | "custom",
+  daysA: number,
+  daysB: number,
+): string | null {
+  if (code === "FL") {
+    if (parentingType === "equal") {
+      return `${CORRECTING} For equal time, choose Custom and enter 182 and 183 overnights.`;
+    }
+    if (parentingType === "custom") {
+      if (daysA + daysB <= 0) return "Enter each parent's overnights to see the calculated order.";
+      if (daysA > daysB && daysB < 73) {
+        return `${CORRECTING} Choose Standard and pick Parent B as the paying parent.`;
+      }
+    }
+    return null;
+  }
+  if (parentingType === "custom" && (code === "AR" || code === "AL" || code === "LA")) {
+    return `${CORRECTING} Standard and Approximately equal still work.`;
+  }
+  return null;
+}
+
 export function IncomeSharesCalculator({
   spec,
   meta,
@@ -144,6 +181,14 @@ export function IncomeSharesCalculator({
 
   const out = useMemo(() => incomeShares(spec, inputs), [spec, inputs]);
   const hasIncome = inputs.parentAGrossMonthly + inputs.parentBGrossMonthly > 0;
+  const paused = pausedArrangement(
+    meta.code,
+    f.parentingType,
+    num(f.daysA),
+    num(f.daysB),
+  );
+  const isOff = (t: FormState["parentingType"]) =>
+    pausedArrangement(meta.code, t, 182, 183) !== null;
 
   const directionLabel = (d: string): string =>
     d === "parent_a_to_b"
@@ -306,12 +351,14 @@ export function IncomeSharesCalculator({
                       checked={f.parentingType === "equal"}
                       onChange={() => set({ parentingType: "equal" })}
                       label="Approximately equal / shared (50-50)"
+                      off={isOff("equal")}
                     />
                     <Radio
                       name="pt"
                       checked={f.parentingType === "custom"}
                       onChange={() => set({ parentingType: "custom" })}
                       label="Custom — specify overnights with each parent"
+                      off={isOff("custom")}
                     />
                   </div>
                   {meta.parentingNote && (
@@ -412,7 +459,7 @@ export function IncomeSharesCalculator({
               </Section>
             </div>
           ) : (
-            <Worksheet out={out} hasIncome={hasIncome} aLabel={A_LABEL} bLabel={B_LABEL} />
+            <Worksheet out={out} hasIncome={hasIncome} paused={paused} aLabel={A_LABEL} bLabel={B_LABEL} />
           )}
         </div>
 
@@ -421,7 +468,11 @@ export function IncomeSharesCalculator({
             <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
               {meta.name} support order
             </p>
-            {!hasIncome ? (
+            {paused ? (
+              <p role="status" className="mt-3 text-sm text-ink">
+                {paused}
+              </p>
+            ) : !hasIncome ? (
               <p className="mt-3 text-sm text-muted-foreground">
                 Enter both parents' incomes to see the calculated order.
               </p>
@@ -481,7 +532,7 @@ export function IncomeSharesCalculator({
               </>
             )}
           </div>
-          {out.warnings.length > 0 && (
+          {!paused && out.warnings.length > 0 && (
             <div className="mt-4 rounded-lg border border-rule bg-background p-4 text-xs text-muted-foreground">
               <p className="font-medium text-ink">Notes</p>
               <ul className="mt-2 list-disc space-y-1 pl-4">
@@ -500,14 +551,19 @@ export function IncomeSharesCalculator({
 function Worksheet({
   out,
   hasIncome,
+  paused,
   aLabel,
   bLabel,
 }: {
   out: ReturnType<typeof incomeShares>;
   hasIncome: boolean;
+  paused: string | null;
   aLabel: string;
   bLabel: string;
 }) {
+  if (paused) {
+    return <p className="text-sm text-ink">{paused}</p>;
+  }
   if (!hasIncome) {
     return (
       <p className="text-sm text-muted-foreground">
@@ -703,22 +759,29 @@ function Radio({
   checked,
   onChange,
   label,
+  off = false,
 }: {
   name: string;
   checked: boolean;
   onChange: () => void;
   label: string;
+  /** Switched off while its math is corrected. */
+  off?: boolean;
 }) {
   return (
-    <label className="flex items-start gap-2">
+    <label className={"flex items-start gap-2" + (off ? " opacity-60" : "")}>
       <input
         type="radio"
         name={name}
         checked={checked}
         onChange={onChange}
+        disabled={off}
         className="mt-1"
       />
-      <span className="text-ink/90">{label}</span>
+      <span className="text-ink/90">
+        {label}
+        {off && <strong className="font-medium"> (being corrected)</strong>}
+      </span>
     </label>
   );
 }

@@ -11,6 +11,7 @@ import {
   defaultChancellorDecisions,
 } from "./chancellor-decisions";
 import { buildReconciliation } from "./reconciliation";
+import { MS_EQUAL_CUSTODY_NOTE } from "./equal-custody";
 import {
   MS_AGI_HIGH_THRESHOLD,
   MS_AGI_LOW_THRESHOLD,
@@ -225,7 +226,7 @@ export function calculateMS(inputs: MSInputs): MSOutputs {
 
   if (inputs.sharedCustodyFlag) {
     warnings.push(
-      "Shared / 50-50 parenting indicated. Mississippi has no statutory 50-50 formula; address via § 43-19-103(g) deviation (the 'particular shared parental arrangement' factor).",
+      MS_EQUAL_CUSTODY_NOTE,
     );
   }
 

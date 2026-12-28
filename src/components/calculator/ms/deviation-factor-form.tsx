@@ -32,6 +32,7 @@ import {
   Radio,
   Grid,
 } from "./form-primitives";
+import { MS_EQUAL_CUSTODY_NOTE } from "@/lib/calc/ms/equal-custody";
 
 export function defaultStructured(letter: MSFactorLetter): MSDeviationStructured {
   switch (letter) {
@@ -495,9 +496,8 @@ function FormParental({ s, set }: { s: MSStructuredParental; set: (n: MSStructur
   return (
     <>
       <div className="rounded-md border-l-4 border-accent bg-accent/10 p-3 text-xs text-ink">
-        Mississippi has no statutory shared-parenting formula. Factor (g) is
-        the vehicle for any custody-based adjustment. Expect this factor to
-        be the most contested in shared-parenting cases.
+        Use Factor (g) here for shared time that is not equal.{" "}
+        {MS_EQUAL_CUSTODY_NOTE}
       </div>
       <Field label="Custody arrangement">
         <Radio<"standard" | "substantially_shared" | "equal" | "other" | "">
@@ -505,8 +505,7 @@ function FormParental({ s, set }: { s: MSStructuredParental; set: (n: MSStructur
           onChange={(v) => u({ arrangement: v })}
           options={[
             { value: "standard", label: "Standard (one primary)" },
-            { value: "substantially_shared", label: "60/40 to 50/50" },
-            { value: "equal", label: "Equal 50/50" },
+            { value: "substantially_shared", label: "Shared, but not equal" },
             { value: "other", label: "Other" },
           ]}
         />
