@@ -8,6 +8,7 @@ import { MSWorksheetPreview } from "@/components/calculator/ms/worksheet-preview
 import { CaseCaptionForm } from "@/components/calculator/case-caption";
 import { defaultCaption, type CaseCaption } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
+import { MS_EQUAL_CUSTODY_NOTE } from "@/lib/calc/ms/equal-custody";
 
 export const Route = createFileRoute("/ms")({
   head: () => ({
@@ -99,22 +100,34 @@ function MSCalculatorPage() {
               <MSCalculatorInputs inputs={inputs} setInputs={setInputs} />
             </>
           )}
-          {tab === "worksheet" && (
-            <MSWorksheetPreview
-              inputs={inputs}
-              outputs={outputs}
-              caption={caption}
-            />
-          )}
+          {tab === "worksheet" &&
+            (inputs.sharedCustodyFlag ? (
+              <p className="text-sm text-ink">{MS_EQUAL_CUSTODY_NOTE}</p>
+            ) : (
+              <MSWorksheetPreview
+                inputs={inputs}
+                outputs={outputs}
+                caption={caption}
+              />
+            ))}
         </div>
 
         <aside className="lg:sticky lg:top-4 lg:self-start no-print">
-          <MSResultSidebar
-            inputs={inputs}
-            outputs={outputs}
-            caption={caption}
-            onViewWorksheet={() => setTab("worksheet")}
-          />
+          {inputs.sharedCustodyFlag ? (
+            <div
+              role="status"
+              className="rounded-lg border border-rule bg-card p-5 text-sm text-ink shadow-sm"
+            >
+              {MS_EQUAL_CUSTODY_NOTE}
+            </div>
+          ) : (
+            <MSResultSidebar
+              inputs={inputs}
+              outputs={outputs}
+              caption={caption}
+              onViewWorksheet={() => setTab("worksheet")}
+            />
+          )}
         </aside>
       </div>
     </div>

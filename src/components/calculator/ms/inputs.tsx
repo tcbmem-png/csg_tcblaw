@@ -21,6 +21,7 @@ import {
 import { MSPartyFactorBlock } from "./party-factor-block";
 import { MSDeviationReconciliation } from "./deviation-reconciliation";
 import { MSChildrenRoster } from "./children-roster";
+import { MS_EQUAL_CUSTODY_NOTE } from "@/lib/calc/ms/equal-custody";
 
 type Setter = (next: MSInputs) => void;
 
@@ -66,8 +67,8 @@ export function MSCalculatorInputs({
       <p className="mb-6 -mt-2 text-xs text-muted-foreground">
         Mississippi assumes the obligor is the non-custodial parent and
         applies the statutory percentage to their AGI; the number of custody
-        days is not an input. For 50/50 arrangements, use the Factor (g)
-        deviation below.
+        days is not an input. Equal (50/50) joint custody has its own formula
+        since July 1, 2026, and this calculator does not run it yet.
       </p>
 
       <MSIncarcerationCheck inputs={inputs} setInputs={setInputs} />
@@ -203,9 +204,7 @@ export function MSCalculatorInputs({
         />
         {inputs.sharedCustodyFlag && (
           <div className="rounded-md border-l-4 border-accent bg-accent/10 p-3 text-sm text-ink">
-            Mississippi has <strong>no statutory 50/50 formula</strong>. Any
-            adjustment for shared parenting must be made as a discretionary
-            deviation under Factor (g) below.
+            {MS_EQUAL_CUSTODY_NOTE}
           </div>
         )}
       </Section>
