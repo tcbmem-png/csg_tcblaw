@@ -214,9 +214,9 @@
     }
   },
   {
-    "id": "FL-lowIncome-poverty-cap-1child",
-    "source": "Treatise Example E variant; § 61.30(6)(a)2 with pinned 2026 poverty $1,330/mo. Authoritative for the 90% cap arithmetic.",
-    "notes": "Obligor A net $1,500; prong (ii) = 0.9 x (1500 - 1330) = $153; lesser of that and income-share -> $153.",
+    "id": "FL-lowIncome-on-schedule-no-cap-1child",
+    "source": "Treatise Example E variant; § 61.30(6)(a): the low-income limit applies only when the obligor's net is below the schedule ($800).",
+    "notes": "Obligor A net $1,500 is on the schedule, so no cap: 881 x 1500/4300 = $307.",
     "inputs": {
       "parentAGrossMonthly": 1500,
       "parentBGrossMonthly": 2800,
@@ -230,9 +230,9 @@
     },
     "expected": {
       "combinedAGI": 4300,
-      "allInMonthly": 153,
+      "allInMonthly": 307,
       "allInDirection": "parent_a_to_b",
-      "ssrApplied": true,
+      "ssrApplied": false,
       "minimumOrderApplied": false
     }
   },

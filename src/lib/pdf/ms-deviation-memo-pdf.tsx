@@ -1149,7 +1149,7 @@ function MemoDocument({
           <Text style={styles.disclaimer}>
             This memorandum is a structured statement of both parties' positions
             on the § 43-19-103 deviation analysis, produced by the calculator at
-            csg.tcblaw.org/ms. The presumptive amount, the gap quantification,
+            childsupport.tcblaw.org/ms. The presumptive amount, the gap quantification,
             and the chancellor-ruling reconciliation are mechanical; the
             positions, supporting facts, legal authority, and the chancellor's
             ultimate ruling are matters of judgment that the document captures

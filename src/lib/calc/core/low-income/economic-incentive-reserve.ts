@@ -7,12 +7,13 @@
  * economic-incentive factor:
  *   line11 = max(0, obligorMonthlyAGI − reserve)        ($981)
  *   line12 = incentivePct × line11                       (0.85 — ~15% payroll tax)
- *   order  = min(presumptive obligation, line12)
- * If line12 < the minimum ($50), a rebuttable $50 minimum applies. (The
- * zero-dollar provision for no-income obligors is not modeled here.)
- *
- * When the SSR binds, add-ons are suppressed: the order is already limited to
- * what the obligor can pay. On CS-42-S (shared custody) the whole SSR flow is
+ *            "If less than $50, enter $50 minimum obligation."
+ *   order  = min(line10, line12)                          (Line 13)
+ * Line 10 is the obligor's share of the TOTAL obligation, childcare and health
+ * coverage included, less what the obligor pays directly, so AL runs this with
+ * appliesTo "with_add_ons". (The zero-dollar provision for no-income obligors is
+ * not modeled here.)
+ * On CS-42-S (shared custody) the whole SSR flow is
  * suppressed upstream by the parenting strategy (Rule 32(C)(7)(e)).
  */
 import type {
@@ -51,7 +52,8 @@ export const economicIncentiveReserve: LowIncomeStrategy<
   const obligorIsA = presumptiveFromA > 0;
   const obligorAgi = obligorIsA ? aAGI : bAGI;
   const line11 = Math.max(0, obligorAgi - p.reserve);
-  const line12 = p.incentivePct * line11;
+  const available = p.incentivePct * line11;
+  const line12 = Math.max(p.minimumOrder, available);
 
   // SSR only bites if it would reduce the obligation below the presumptive.
   if (line12 >= absPresumptive) {
@@ -64,12 +66,8 @@ export const economicIncentiveReserve: LowIncomeStrategy<
     };
   }
 
-  let finalAbs = line12;
-  let minimumApplied = false;
-  if (finalAbs < p.minimumOrder) {
-    finalAbs = p.minimumOrder;
-    minimumApplied = true;
-  }
+  const finalAbs = line12;
+  const minimumApplied = available < p.minimumOrder;
 
   return {
     presumptiveAfterAdjustment: obligorIsA ? finalAbs : -finalAbs,

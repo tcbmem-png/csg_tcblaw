@@ -11,7 +11,8 @@
  *    net the obligation is the top row + a marginal % of the excess (§ 61.30(6)).
  *  - parenting reuses shared_custody_cross_multiply with the overnight_threshold
  *    trigger (73 overnights = 20%): mandatory 1.5× gross-up + cross-multiply.
- *  - low-income: lesser of income-share vs 90%×(obligor net − poverty guideline),
+ *  - low-income, only when the obligor's net is below the first schedule row
+ *    ($800, § 61.30(6)(a)): lesser of income-share vs 90%×(obligor net − poverty guideline),
  *    nominal principle-of-payment order (no flat floor). Poverty figure is dated.
  */
 import type { IncomeSharesSpec } from "../../core/spec";
@@ -64,8 +65,10 @@ const FL_SSR_PARAMS: PovertyGuidelineReserveParams = {
   // UPDATES ANNUALLY each January — re-pin before each filing year.
   povertyGuidelineMonthly: 1330,
   pct: 0.9,
+  // § 61.30(6)(a): the limit applies below the amount where the schedule starts.
+  scheduleStartMonthly: FL_BCSO_SCHEDULE[0][0],
   noteBuilder: (cappedTo, poverty) =>
-    `Low-income adjustment (§ 61.30(6)(a)): the order is the lesser of the income-share amount and 90% of the obligor's net above the $${poverty}/mo poverty guideline ($${Math.round(cappedTo)}). Below the guideline the court enters a nominal principle-of-payment order — Florida has no flat minimum.`,
+    `Low-income adjustment (§ 61.30(6)(a)), because the obligor's net is below the schedule: the order is the lesser of the income-share amount and 90% of the obligor's net above the $${poverty}/mo poverty guideline ($${Math.round(cappedTo)}). Below the guideline the court enters a nominal principle-of-payment order — Florida has no flat minimum.`,
 };
 
 export const FL_INCOME_SHARES_SPEC: IncomeSharesSpec = {

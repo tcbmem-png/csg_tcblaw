@@ -18,10 +18,10 @@ export const Route = createFileRoute("/al_/how-it-works")({
         content:
           "A step-by-step walk through the Rule 32 income-shares method, with the rule that authorizes each step.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/al/how-it-works" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/al/how-it-works" },
     ],
     links: [
-      { rel: "canonical", href: "https://csg.tcblaw.org/al/how-it-works" },
+      { rel: "canonical", href: "https://childsupport.tcblaw.org/al/how-it-works" },
     ],
   }),
   component: HowItWorks,
@@ -131,7 +131,8 @@ function HowItWorks() {
         <p>
           A low-income obligor's order is limited to the income available after a
           $981/month reserve, discounted by an 85% economic-incentive factor
-          (~15% payroll taxes). If that available amount is below $50, a
+          (~15% payroll taxes). The comparison comes after childcare and
+          health-coverage costs are added (Form CS-42, Line 13). If that available amount is below $50, a
           rebuttable $50 minimum order applies. A zero-dollar order is presumed
           for an obligor with no income who receives only means-tested assistance
           or is incarcerated/institutionalized 180+ days.

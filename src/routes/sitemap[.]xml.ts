@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { STATE_SITEMAP_ENTRIES } from "@/lib/states";
 
-const BASE_URL = "https://csg.tcblaw.org";
+const BASE_URL = "https://childsupport.tcblaw.org";
 
 interface SitemapEntry {
   path: string;

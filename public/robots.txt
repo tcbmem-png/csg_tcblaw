@@ -5,4 +5,4 @@ Disallow: /checkout/
 Disallow: /unsubscribe
 Disallow: /api/
 
-Sitemap: https://tncsg.tcblaw.org/sitemap.xml
+Sitemap: https://childsupport.tcblaw.org/sitemap.xml

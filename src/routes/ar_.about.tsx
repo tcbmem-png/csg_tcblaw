@@ -16,9 +16,9 @@ export const Route = createFileRoute("/ar_/about")({
         content:
           "Implements Administrative Order No. 10 (income shares) with the official Arkansas Family Support Chart, digitized and primary-source verified.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ar/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ar/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ar/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ar/about" }],
   }),
   component: About,
 });

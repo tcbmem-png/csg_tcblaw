@@ -36,9 +36,9 @@ export const Route = createFileRoute("/tn")({
         content:
           "Run a full Tennessee Income Shares calculation with parenting-time, add-ons, and credits, and download an official-style worksheet.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/tn" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/tn" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/tn" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/tn" }],
   }),
   component: TNCalculatorPage,
 });

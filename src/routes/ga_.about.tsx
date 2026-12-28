@@ -16,9 +16,9 @@ export const Route = createFileRoute("/ga_/about")({
         content:
           "Implements O.C.G.A. § 19-6-15 (income shares) with the official BCSO schedule, the SB 454 parenting-time cross-credit, and the (p) low-income table.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ga/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ga/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ga/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ga/about" }],
   }),
   component: About,
 });

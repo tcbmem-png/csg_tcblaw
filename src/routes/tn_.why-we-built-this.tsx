@@ -15,9 +15,9 @@ export const Route = createFileRoute("/tn_/why-we-built-this")({
         content:
           "Tennessee did the work. We're just turning on the lights. A manifesto on making the Income Shares math visible.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/tn/why-we-built-this" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/tn/why-we-built-this" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/tn/why-we-built-this" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/tn/why-we-built-this" }],
   }),
   component: WhyWeBuiltThis,
 });
@@ -240,7 +240,7 @@ function WhyWeBuiltThis() {
 
         <h2>What We Built</h2>
         <p>
-          We built a calculator. It runs at <code>tncsg.tcblaw.org</code>. It implements
+          We built a calculator. It runs at <code>childsupport.tcblaw.org</code>. It implements
           Tennessee's Income Shares model as defined in Chapter 1240-02-04 and § 36-5-101. It
           uses the verified BCSO schedule data from the official 2022 TN DHS worksheet. It
           applies the above-cap formula correctly. It engages the Self-Support Reserve when the
@@ -341,7 +341,7 @@ function WhyWeBuiltThis() {
 
         <h2>A Word About What's Next</h2>
         <p>
-          We're building the Mississippi version next, at <code>mscsg.tcblaw.org</code>.
+          The Mississippi version runs at <code>childsupport.tcblaw.org/ms</code>.
           Mississippi's calculator will be simpler because Mississippi's statute is simpler, but
           it will be transparent in the same way. It will show the calculation. It will show the
           deviation factors. It will respect the chancellor's discretion by being explicit about

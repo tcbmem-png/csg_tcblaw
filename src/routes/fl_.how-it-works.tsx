@@ -18,10 +18,10 @@ export const Route = createFileRoute("/fl_/how-it-works")({
         content:
           "A step-by-step walk through the § 61.30 net-income method, with the rule that authorizes each step.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/fl/how-it-works" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/fl/how-it-works" },
     ],
     links: [
-      { rel: "canonical", href: "https://csg.tcblaw.org/fl/how-it-works" },
+      { rel: "canonical", href: "https://childsupport.tcblaw.org/fl/how-it-works" },
     ],
   }),
   component: HowItWorks,
@@ -132,11 +132,13 @@ function HowItWorks() {
         cite="§ 61.30(6)(a)1–2"
       >
         <p>
-          For a low-income obligor, the order is the lesser of the income-share
+          This applies when the obligor's net income is below the schedule, which
+          starts at $800 a month. The order is then the lesser of the income-share
           amount and 90% of the obligor's net income above the single-person
-          federal poverty guideline. If the obligor's net is below the guideline,
-          the court enters a nominal case-by-case order to establish the
-          principle of payment — Florida has no flat dollar minimum.
+          federal poverty guideline. Because $800 is under that guideline, the
+          court enters a nominal case-by-case order to establish the principle of
+          payment. Florida has no flat dollar minimum. At $800 or more, the
+          ordinary income-share amount and add-ons apply.
         </p>
       </Step>
 

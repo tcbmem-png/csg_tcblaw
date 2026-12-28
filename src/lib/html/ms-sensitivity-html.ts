@@ -548,7 +548,7 @@ export function renderMSSensitivityHtml(args: {
 ${imputationSection}
 
 <footer class="notes">
-  <p>Sensitivity analysis produced by the Mississippi deviation calculator at csg.tcblaw.org/ms. The presumptive amount and the per-decision contribution math are mechanical; the chancellor's actual ruling is a matter of judgment. This document is a planning tool, not legal advice, and not an official MDHS form.</p>
+  <p>Sensitivity analysis produced by the Mississippi deviation calculator at childsupport.tcblaw.org/ms. The presumptive amount and the per-decision contribution math are mechanical; the chancellor's actual ruling is a matter of judgment. This document is a planning tool, not legal advice, and not an official MDHS form.</p>
 </footer>
 
 </div>

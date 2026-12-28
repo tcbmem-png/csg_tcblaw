@@ -16,9 +16,9 @@ export const Route = createFileRoute("/la_/about")({
         content:
           "Implements La. R.S. 9:315 (income shares) with the official DCFS Schedule of Basic Child Support Obligations, digitized and primary-source verified.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/la/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/la/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/la/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/la/about" }],
   }),
   component: About,
 });

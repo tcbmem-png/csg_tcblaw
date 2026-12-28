@@ -18,10 +18,10 @@ export const Route = createFileRoute("/ga_/how-it-works")({
         content:
           "A step-by-step walk through the § 19-6-15 income-shares method, with the rule that authorizes each step.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ga/how-it-works" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ga/how-it-works" },
     ],
     links: [
-      { rel: "canonical", href: "https://csg.tcblaw.org/ga/how-it-works" },
+      { rel: "canonical", href: "https://childsupport.tcblaw.org/ga/how-it-works" },
     ],
   }),
   component: HowItWorks,

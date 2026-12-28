@@ -16,9 +16,9 @@ export const Route = createFileRoute("/al_/about")({
         content:
           "Implements Rule 32 (income shares) with the official Alabama Schedule of Basic Child Support Obligations, digitized and primary-source verified.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/al/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/al/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/al/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/al/about" }],
   }),
   component: About,
 });
