@@ -331,6 +331,16 @@ export interface MSIncarceration {
 export type MSComparisonMode = "single" | "side_by_side";
 export type MSDeviationEntryMode = "walkthrough" | "pick";
 
+/** The second parent's income for equal custody. Same rules as the first. */
+export interface MSOtherParent {
+  annualGross: number;
+  annualTaxes: number;
+  annualSocialSecurity: number;
+  annualMandatoryRetirement: number;
+  preexistingSupportAnnual: number;
+  inHomeChildrenDeductionMonthly: number;
+}
+
 export interface MSInputs {
   /** Display labels (not legally significant). */
   obligorLabel: string;
@@ -358,8 +368,10 @@ export interface MSInputs {
   healthInsuranceMonthly: number;
   healthInsuranceProvidedBy: MSHealthProvider;
 
-  /** Triggers Factor (g) callout — informational only. */
+  /** Joint custody with equally shared parenting time, § 93-5-24(2)(c). */
   sharedCustodyFlag: boolean;
+  /** The second parent's income. Used only when sharedCustodyFlag is on. */
+  otherParent?: MSOtherParent;
 
   // --- Deviations ---
   comparisonMode: MSComparisonMode;

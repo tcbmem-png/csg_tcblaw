@@ -30,18 +30,30 @@ export interface SharedCustodyCrossMultiplyParams {
   };
   creditMethod: "cross_multiply_time_share" | "half_credit";
   boundary: "ceiling" | "floor" | "none";
+  /**
+   * Note shown when overnights are entered but the shared formula does not run,
+   * so the user knows the number is the sole-custody one. Keeps state prose out
+   * of core.
+   */
+  notSharedNote?: (payorOvernights: number) => string | null;
 }
+
+/** Overnights count as equal at 182/183 (365 nights cannot split evenly). */
+const isEvenSplit = (a: number, b: number): boolean =>
+  a > 0 && b > 0 && Math.abs(a - b) <= 1;
 
 function sharedApplies(
   input: ParentingInput,
   p: SharedCustodyCrossMultiplyParams,
 ): boolean {
-  if (p.trigger.type === "qualitative_shared_custody") {
-    return input.parentingType === "equal";
-  }
-  // overnight_threshold: the lesser-time parent has >= threshold overnights.
+  // Equal time is shared custody in every state here. The screen sends no
+  // overnights for it; the split defaults to 50/50 below.
+  if (input.parentingType === "equal") return true;
+  if (input.parentingType !== "custom") return false;
   const a = input.parentADays ?? 0;
   const b = input.parentBDays ?? 0;
+  if (p.trigger.type === "qualitative_shared_custody") return isEvenSplit(a, b);
+  // overnight_threshold: the lesser-time parent has >= threshold overnights.
   const threshold = p.trigger.thresholdOvernights ?? Infinity;
   return Math.min(a, b) >= threshold;
 }
@@ -52,9 +64,21 @@ export const sharedCustodyCrossMultiply: ParentingStrategy<
   const { bcso, piA, piB } = input;
   const warnings: string[] = [];
 
-  // --- Not shared custody: plain income-shares (designated obligor pays share) ---
+  // --- Not shared custody: plain income-shares. The payor is the parent with
+  //     fewer overnights when they were entered, else the designated one. ---
   if (!sharedApplies(input, p)) {
-    const payor = input.arpForStandard ?? "parent_a";
+    const a = input.parentADays ?? 0;
+    const b = input.parentBDays ?? 0;
+    const byNights = input.parentingType === "custom" && a !== b;
+    const payor = byNights
+      ? a < b
+        ? "parent_a"
+        : "parent_b"
+      : (input.arpForStandard ?? "parent_a");
+    if (byNights) {
+      const note = p.notSharedNote?.(Math.min(a, b));
+      if (note) warnings.push(note);
+    }
     if (payor === "parent_a") {
       return {
         netFromA: bcso * piA,

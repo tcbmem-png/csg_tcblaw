@@ -39,6 +39,8 @@ const AL_PARENTING_PARAMS: SharedCustodyCrossMultiplyParams = {
   trigger: { type: "qualitative_shared_custody", thresholdOvernights: null },
   creditMethod: "half_credit",
   boundary: "none",
+  notSharedNote: () =>
+    "This is the standard CS-42 amount. The shared-custody form (CS-42-S) is for equal time. An adjustment for any other split is up to the court.",
 };
 
 // Exported so the CS-42 form field map can reproduce the SSR display lines

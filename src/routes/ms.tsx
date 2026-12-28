@@ -8,7 +8,7 @@ import { MSWorksheetPreview } from "@/components/calculator/ms/worksheet-preview
 import { CaseCaptionForm } from "@/components/calculator/case-caption";
 import { defaultCaption, type CaseCaption } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
-import { MS_EQUAL_CUSTODY_NOTE } from "@/lib/calc/ms/equal-custody";
+import { MSEqualCustodyResultCard } from "@/components/calculator/ms/equal-custody-result";
 
 export const Route = createFileRoute("/ms")({
   head: () => ({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/ms")({
       {
         property: "og:description",
         content:
-          "Statutory percentage guideline plus the 10 deviation criteria of § 43-19-103, with a filing-ready worksheet.",
+          "Statutory percentage guideline plus the 10 deviation criteria of § 43-19-103, with a printable worksheet.",
       },
       { property: "og:url", content: "https://csg.tcblaw.org/ms" },
     ],
@@ -102,7 +102,7 @@ function MSCalculatorPage() {
           )}
           {tab === "worksheet" &&
             (inputs.sharedCustodyFlag ? (
-              <p className="text-sm text-ink">{MS_EQUAL_CUSTODY_NOTE}</p>
+              <MSEqualCustodyResultCard inputs={inputs} outputs={outputs} />
             ) : (
               <MSWorksheetPreview
                 inputs={inputs}
@@ -114,12 +114,7 @@ function MSCalculatorPage() {
 
         <aside className="lg:sticky lg:top-4 lg:self-start no-print">
           {inputs.sharedCustodyFlag ? (
-            <div
-              role="status"
-              className="rounded-lg border border-rule bg-card p-5 text-sm text-ink shadow-sm"
-            >
-              {MS_EQUAL_CUSTODY_NOTE}
-            </div>
+            <MSEqualCustodyResultCard inputs={inputs} outputs={outputs} />
           ) : (
             <MSResultSidebar
               inputs={inputs}

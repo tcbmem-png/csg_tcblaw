@@ -6,10 +6,10 @@
  * families):
  *   - < 141 overnights (standard): no adjustment — the nonresidential payor
  *     pays their income share of the BCSO.
- *   - 141–182 overnights (discretionary band): the court MAY adjust; this is
+ *   - 141–181 overnights (discretionary band): the court MAY adjust; this is
  *     NOT a formula. The engine applies no deterministic adjustment and
  *     surfaces a note for the annotator.
- *   - ≈ equal (≥ 183): complete a worksheet for each parent as payor and
+ *   - ≈ equal (both parents ≥ 182, i.e. 182/183): complete a worksheet for each parent as payor and
  *     offset — the higher obligation parent pays the difference. Net from A =
  *     BCSO × shareA − BCSO × shareB (multiplier 1.0).
  *
@@ -22,9 +22,9 @@ import type {
 } from "./types";
 
 export interface OffsetDualWorksheetParams {
-  /** Discretionary (court-may-adjust) overnight band, e.g. {min:141,max:182}. */
+  /** Discretionary (court-may-adjust) overnight band, e.g. {min:141,max:181}. */
   discretionaryBand: { minOvernights: number; maxOvernights: number } | null;
-  /** Overnights at/above which the offset method applies (≈ equal). AR: 183. */
+  /** The offset applies when BOTH parents have at least this many. AR: 182. */
   approxEqualOvernights: number;
   /** Offset multiplier — AR is a straight offset, so 1.0. */
   multiplier: number;
@@ -76,8 +76,9 @@ export const offsetDualWorksheet: ParentingStrategy<
   // Custom → decide by overnights with each parent.
   const aDays = input.parentADays ?? 0;
   const bDays = input.parentBDays ?? 0;
-  const maxDays = Math.max(aDays, bDays);
-  if (maxDays >= p.approxEqualOvernights) {
+  // Both parents must be at the line. Testing only the larger count treated
+  // almost every split as equal.
+  if (Math.min(aDays, bDays) >= p.approxEqualOvernights) {
     return {
       netFromA: (proRataA - proRataB) * p.multiplier,
       multiplier: p.multiplier,
@@ -88,7 +89,10 @@ export const offsetDualWorksheet: ParentingStrategy<
     };
   }
   // Payor is the parent with FEWER overnights (the nonresidential parent).
-  const payorIsA = aDays <= bDays;
+  const payorIsA =
+    aDays === bDays
+      ? (input.arpForStandard ?? "parent_a") === "parent_a"
+      : aDays < bDays;
   const payorOvernights = payorIsA ? aDays : bDays;
   if (
     p.discretionaryBand &&

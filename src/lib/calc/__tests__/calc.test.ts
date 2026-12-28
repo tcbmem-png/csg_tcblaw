@@ -237,9 +237,9 @@ describe("Sole / near-sole custody (TN)", () => {
     });
     // A has 0 days → A is ARP → A pays B.
     expect(out.presumptiveDirection).toBe("parent_a_to_b");
-    // Expected: proRataA × (1 + 68/365) using INCREASE_THRESHOLD=68 so the
-    // adjustment is continuous at the 68-day boundary.
-    const expected = out.bcso * out.piA * (1 + 68 / 365);
+    // Expected: proRataA × (1 + 69/365). Rule 1240-02-04-.04(7)(i) counts each
+    // day less than 69.
+    const expected = out.bcso * out.piA * (1 + 69 / 365);
     expect(out.netPresumptiveSupport).toBe(Math.round(expected));
   });
 

@@ -42,19 +42,19 @@ function Index() {
           </p>
           <h1 className="mt-4 font-serif text-5xl leading-tight text-ink md:text-6xl">
             Child support,<br />
-            <span className="italic text-primary">calculated right.</span>
+            <span className="italic text-primary">in the open.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
             Every line of math cites the rule that authorizes it.
             <br />
-            The worksheet is filing-ready. The code is public.
+            The code is public. Check the number before you file it.
             <br />
             Pick a state to begin.
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             Your state&apos;s guideline isn&apos;t an estimate — by federal law it&apos;s{" "}
             <span className="text-primary">the number a court starts from</span>.
-            We make that number, in the open.
+            We work out that number and show the steps.
           </p>
         </div>
       </section>

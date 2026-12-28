@@ -5,7 +5,7 @@
  * Static, print-ready mirror of the Slice 1 Behind the Scenes HTML, with
  * the interactive decision surface baked to the chancellor's current
  * selections. Same statutory framework, same per-position D-017
- * attribution, same reconciliation math; the PDF is the filing-ready
+ * attribution, same reconciliation math; the PDF is the printable
  * artifact, the HTML is the interactive worksheet.
  *
  * Bundle discipline (D-007): this module — and @react-pdf/renderer

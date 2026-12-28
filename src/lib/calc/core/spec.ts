@@ -20,7 +20,16 @@ export interface IncomeSharesSpec {
   netIncome?: NetIncomeConfig;
   schedule: IncomeShareScheduleConfig;
   parenting: { model: ParentingModel; params: unknown };
-  lowIncome: { model: LowIncomeModel; params: unknown } | null;
+  lowIncome: {
+    model: LowIncomeModel;
+    params: unknown;
+    /**
+     * What the low-income test is measured against. Default "presumptive": the
+     * parenting-adjusted share, before add-ons. "total": after add-ons and
+     * deviations (GA § 19-6-15(b)(6)-(8), (i.1)).
+     */
+    appliesTo?: "presumptive" | "total";
+  } | null;
   /** Minimum order floor applied to the presumptive amount, or null. */
   minimumOrder: number | null;
   rounding: {

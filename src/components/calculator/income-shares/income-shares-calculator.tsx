@@ -71,41 +71,18 @@ const money = (n: number): string =>
   "$" + Math.round(n).toLocaleString("en-US");
 const pct = (n: number): string => (n * 100).toFixed(1) + "%";
 
-const CORRECTING = "This option is being corrected, so no number is shown.";
-
 /**
- * Parenting arrangements that are switched off because they gave wrong numbers
- * (found 2026-12-28). Returns what to tell the user, or null when the
- * arrangement is safe to calculate.
- *  - FL equal: the screen sends no overnights, so the 73-night shared-time
- *    formula never ran and the sole-custody amount was shown.
- *  - FL custom below 73 nights: the payor was always Parent A, even when
- *    Parent A had most of the overnights.
- *  - AR custom: any parent at 183+ nights was treated as equal time.
- *  - AL/LA custom: the overnights were ignored and Parent A always paid.
+ * Custom needs overnights before there is a number to show: they decide which
+ * parent pays. Returns what to tell the user, or null when it can calculate.
  */
-export function pausedArrangement(
-  code: string,
+export function missingOvernights(
   parentingType: "standard" | "equal" | "custom",
   daysA: number,
   daysB: number,
 ): string | null {
-  if (code === "FL") {
-    if (parentingType === "equal") {
-      return `${CORRECTING} For equal time, choose Custom and enter 182 and 183 overnights.`;
-    }
-    if (parentingType === "custom") {
-      if (daysA + daysB <= 0) return "Enter each parent's overnights to see the calculated order.";
-      if (daysA > daysB && daysB < 73) {
-        return `${CORRECTING} Choose Standard and pick Parent B as the paying parent.`;
-      }
-    }
-    return null;
-  }
-  if (parentingType === "custom" && (code === "AR" || code === "AL" || code === "LA")) {
-    return `${CORRECTING} Standard and Approximately equal still work.`;
-  }
-  return null;
+  return parentingType === "custom" && daysA + daysB <= 0
+    ? "Enter each parent's overnights to see the calculated order."
+    : null;
 }
 
 export function IncomeSharesCalculator({
@@ -118,8 +95,7 @@ export function IncomeSharesCalculator({
   const maxChildren = spec.schedule.maxChildren;
   const netMode = spec.model === "income_shares_net";
   const netDeductionIds = spec.netIncome?.deductions ?? [];
-  // cross_credit (GA) designates a noncustodial parent in every parenting mode.
-  const crossCredit = spec.parenting.model === "cross_credit";
+  const crossCredit = spec.parenting.model === "cross_credit"; // GA wording
   const [tab, setTab] = useState<Tab>("inputs");
   const [f, setF] = useState<FormState>({
     grossA: "",
@@ -140,6 +116,10 @@ export function IncomeSharesCalculator({
     dedA: {},
     dedB: {},
   });
+  // LA weighs shared custody by each parent's actual share of the time, so equal
+  // takes optional overnights there (La. R.S. 9:315.9(A)(3)). Blank means 50/50.
+  const sharedNights = meta.code === "LA" && f.parentingType === "equal";
+  const usesNights = f.parentingType === "custom" || sharedNights;
   const set = (patch: Partial<FormState>) => setF((p) => ({ ...p, ...patch }));
 
   const inputs: IncomeSharesInputs = useMemo(() => {
@@ -172,23 +152,16 @@ export function IncomeSharesCalculator({
       numChildren: f.numChildren,
       parentingType: f.parentingType,
       arpForStandard: f.payor,
-      parentADays: f.parentingType === "custom" ? num(f.daysA) : undefined,
-      parentBDays: f.parentingType === "custom" ? num(f.daysB) : undefined,
+      parentADays: usesNights ? num(f.daysA) : undefined,
+      parentBDays: usesNights ? num(f.daysB) : undefined,
       addOns,
       directDeviations,
     };
-  }, [f, netMode, netDeductionIds]);
+  }, [f, netMode, netDeductionIds, usesNights]);
 
   const out = useMemo(() => incomeShares(spec, inputs), [spec, inputs]);
   const hasIncome = inputs.parentAGrossMonthly + inputs.parentBGrossMonthly > 0;
-  const paused = pausedArrangement(
-    meta.code,
-    f.parentingType,
-    num(f.daysA),
-    num(f.daysB),
-  );
-  const isOff = (t: FormState["parentingType"]) =>
-    pausedArrangement(meta.code, t, 182, 183) !== null;
+  const paused = missingOvernights(f.parentingType, num(f.daysA), num(f.daysB));
 
   const directionLabel = (d: string): string =>
     d === "parent_a_to_b"
@@ -349,16 +322,14 @@ export function IncomeSharesCalculator({
                     <Radio
                       name="pt"
                       checked={f.parentingType === "equal"}
-                      onChange={() => set({ parentingType: "equal" })}
+                      onChange={() => set({ parentingType: "equal", daysA: "", daysB: "" })}
                       label="Approximately equal / shared (50-50)"
-                      off={isOff("equal")}
                     />
                     <Radio
                       name="pt"
                       checked={f.parentingType === "custom"}
                       onChange={() => set({ parentingType: "custom" })}
                       label="Custom — specify overnights with each parent"
-                      off={isOff("custom")}
                     />
                   </div>
                   {meta.parentingNote && (
@@ -368,7 +339,7 @@ export function IncomeSharesCalculator({
                   )}
                 </fieldset>
 
-                {(f.parentingType === "standard" || crossCredit) && (
+                {f.parentingType === "standard" && (
                   <label className="mt-4 block text-sm">
                     <span className="font-medium text-ink">
                       {crossCredit
@@ -388,7 +359,13 @@ export function IncomeSharesCalculator({
                   </label>
                 )}
 
-                {f.parentingType === "custom" && (
+                {sharedNights && (
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    Optional: each parent's overnights. Left blank, the time is
+                    counted as 50/50.
+                  </p>
+                )}
+                {usesNights && (
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <NumberField
                       label={`${A_LABEL} — overnights/yr`}
@@ -519,7 +496,10 @@ export function IncomeSharesCalculator({
                 </dl>
                 {(out.ssrApplied || out.minimumOrderApplied) && (
                   <p className="mt-3 text-xs text-muted-foreground">
-                    {out.ssrApplied && "Self-support reserve applied. "}
+                    {out.ssrApplied &&
+                      (crossCredit
+                        ? "Low-income limit applied to the total. "
+                        : "Self-support reserve applied. ")}
                     {out.minimumOrderApplied && "Minimum order applied."}
                   </p>
                 )}
@@ -759,29 +739,22 @@ function Radio({
   checked,
   onChange,
   label,
-  off = false,
 }: {
   name: string;
   checked: boolean;
   onChange: () => void;
   label: string;
-  /** Switched off while its math is corrected. */
-  off?: boolean;
 }) {
   return (
-    <label className={"flex items-start gap-2" + (off ? " opacity-60" : "")}>
+    <label className="flex items-start gap-2">
       <input
         type="radio"
         name={name}
         checked={checked}
         onChange={onChange}
-        disabled={off}
         className="mt-1"
       />
-      <span className="text-ink/90">
-        {label}
-        {off && <strong className="font-medium"> (being corrected)</strong>}
-      </span>
+      <span className="text-ink/90">{label}</span>
     </label>
   );
 }

@@ -39,7 +39,7 @@ function ArkansasCalculatorPage() {
         cite: "Ark. Code Ann. § 9-12-312 · Admin. Order No. 10",
         effectiveDate: AR_SCHEDULE_EFFECTIVE_DATE,
         parentingNote:
-          "Arkansas uses a straight dual-worksheet offset for approximately-equal custody (no 1.5× multiplier). 141–182 overnights is a discretionary band the court may adjust; under 141 is standard.",
+          "Arkansas uses a straight dual-worksheet offset for approximately-equal custody (no 1.5× multiplier). 141–181 overnights is a discretionary band the court may adjust; under 141 is standard.",
       }}
     />
   );

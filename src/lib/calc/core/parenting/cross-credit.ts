@@ -18,8 +18,9 @@
  * The adjustment is equivalently (ii·ncBcso − i·cpBcso) / (i + ii).
  * (vii) may go negative, in which case the custodial parent pays.
  * With no court-ordered parenting time, no adjustment applies and the NC parent
- * pays their full BCSO share. The noncustodial parent is designated via
- * arpForStandard (equal time → higher earner, set by the caller).
+ * pays their full BCSO share. The noncustodial parent is the one with fewer days
+ * when days are entered (§ 19-6-15(a)(14)); without days it is arpForStandard.
+ * At equal time the signed result is the same whichever parent is designated.
  */
 import type { ParentingInput, ParentingResult, ParentingStrategy } from "./types";
 
@@ -30,7 +31,12 @@ export interface CrossCreditParams {
 
 export const crossCredit: ParentingStrategy<CrossCreditParams> = (input, p) => {
   const { bcso, piA, piB } = input;
-  const ncIsA = (input.arpForStandard ?? "parent_a") === "parent_a";
+  const a = input.parentADays ?? 0;
+  const b = input.parentBDays ?? 0;
+  const ncIsA =
+    input.parentingType === "custom" && a !== b
+      ? a < b
+      : (input.arpForStandard ?? "parent_a") === "parent_a";
   const ncShare = ncIsA ? piA : piB;
   const cpShare = ncIsA ? piB : piA;
   const ncBcso = bcso * ncShare;
