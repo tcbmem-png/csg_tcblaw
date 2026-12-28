@@ -16,9 +16,9 @@ export const Route = createFileRoute("/tn_/about")({
         content:
           "Built and maintained by TCB Law, PLLC. Implements Rule 1240-02-04 with the official 2022 BCSO schedule, verified within $1 of the TN DHS worksheet.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/tn/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/tn/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/tn/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/tn/about" }],
   }),
   component: About,
 });

@@ -25,9 +25,9 @@ export const Route = createFileRoute("/ms")({
         content:
           "Statutory percentage guideline plus the 10 deviation criteria of § 43-19-103, with a printable worksheet.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ms" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ms" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ms" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ms" }],
   }),
   component: MSCalculatorPage,
 });

@@ -866,7 +866,7 @@ $${Math.round(outputs.monthlyAGI).toLocaleString("en-US")} × ${(outputs.statuto
   </ul>
   ${caseList}
   ${exhibitList}
-  <p style="margin-top: 1.25rem; font-style: italic; color: var(--ink-muted);">This document is a structured statement of both parties' positions on the § 43-19-103 deviation analysis, produced by the calculator at csg.tcblaw.org/ms. The presumptive amount, the gap quantification, and the chancellor's-decision logic are mechanical; the positions, supporting facts, legal authority, and the chancellor's ultimate ruling are matters of judgment that the document captures but does not predetermine.</p>
+  <p style="margin-top: 1.25rem; font-style: italic; color: var(--ink-muted);">This document is a structured statement of both parties' positions on the § 43-19-103 deviation analysis, produced by the calculator at childsupport.tcblaw.org/ms. The presumptive amount, the gap quantification, and the chancellor's-decision logic are mechanical; the positions, supporting facts, legal authority, and the chancellor's ultimate ruling are matters of judgment that the document captures but does not predetermine.</p>
 </footer>
 
 </div>

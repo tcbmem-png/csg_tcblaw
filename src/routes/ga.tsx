@@ -21,9 +21,9 @@ export const Route = createFileRoute("/ga")({
         content:
           "Run a Georgia income-shares calculation under § 19-6-15 — schedule to $40k, the SB 454 parenting-time cross-credit, mandatory add-ons, and the (p) low-income table.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ga" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ga" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ga" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ga" }],
   }),
   component: GeorgiaCalculatorPage,
 });

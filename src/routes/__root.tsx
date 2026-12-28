@@ -66,9 +66,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const SITE_URL = "https://csg.tcblaw.org";
+const SITE_URL = "https://childsupport.tcblaw.org";
 const SITE_NAME = "TN Child Support Calculator";
-// Relative so it resolves against whatever host serves the site (csg.tcblaw.org
+// Relative so it resolves against whatever host serves the site (childsupport.tcblaw.org
 // pre-cutover, openchildsupport.org after). The relaunch copy PR finalizes the asset.
 const OG_IMAGE = "/og-image.png";
 

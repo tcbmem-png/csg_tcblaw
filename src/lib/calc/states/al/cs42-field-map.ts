@@ -90,7 +90,7 @@ export function buildAlCs42Data(
       costsPaid,
       // "Obligation Before Consideration [of SSR]" = each parent's total
       // obligation net of the add-ons they pay directly (pre-SSR).
-      oblBeforeSsr: tcso - costsPaid,
+      oblBeforeSsr: Math.max(0, tcso - costsPaid), // Line 10: never below $0
     };
   };
   const A = per(o.piA, i.parentAGrossMonthly, o.parentAAGI, "parent_a");
@@ -114,7 +114,8 @@ export function buildAlCs42Data(
   // SSR (Rule 32(C)(5)) — obligor only.
   const obligorAgi = obligor == null ? 0 : obligorIsA ? o.parentAAGI : o.parentBAGI;
   const incomeAvailable = Math.max(0, obligorAgi - AL_SSR_PARAMS.reserve);
-  const maxAfterSsr = AL_SSR_PARAMS.incentivePct * incomeAvailable;
+  // Line 12: "If less than $50, enter $50 minimum obligation."
+  const maxAfterSsr = Math.max(AL_SSR_PARAMS.minimumOrder, AL_SSR_PARAMS.incentivePct * incomeAvailable);
   const recommended = o.allInMonthly; // engine final order (post-SSR), authoritative
 
   // Place an obligor-only value into the obligor's column (the other stays blank).

@@ -15,10 +15,10 @@ export const Route = createFileRoute("/ar_/how-it-works")({
         content:
           "A step-by-step walk through the AO 10 income-shares method, line by line, with the rule that authorizes each step.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ar/how-it-works" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ar/how-it-works" },
     ],
     links: [
-      { rel: "canonical", href: "https://csg.tcblaw.org/ar/how-it-works" },
+      { rel: "canonical", href: "https://childsupport.tcblaw.org/ar/how-it-works" },
     ],
   }),
   component: HowItWorks,

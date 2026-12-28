@@ -46,9 +46,9 @@ export const Route = createFileRoute("/ms_/how-it-works")({
         content:
           "Mississippi's flat-percentage guideline, the adjustments that go into AGI, and the ten statutory deviation factors of § 43-19-103.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ms/how-it-works" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ms/how-it-works" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ms/how-it-works" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ms/how-it-works" }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(FAQ_JSONLD) },
     ],

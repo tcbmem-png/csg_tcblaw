@@ -62,7 +62,13 @@ export const AL_INCOME_SHARES_SPEC: IncomeSharesSpec = {
     model: "shared_custody_cross_multiply",
     params: AL_PARENTING_PARAMS,
   },
-  lowIncome: { model: "economic_incentive_reserve", params: AL_SSR_PARAMS },
+  lowIncome: {
+    model: "economic_incentive_reserve",
+    params: AL_SSR_PARAMS,
+    // Rule 32(C)(5)(d); Form CS-42 Line 13 = lesser of Lines 10 and 12, and
+    // Line 10 already carries childcare and health coverage (Lines 5-9).
+    appliesTo: "with_add_ons",
+  },
   // The $50 minimum is part of the SSR mechanic (and is suppressed on CS-42-S),
   // not a magnitude floor on any small order — so the generic floor is null.
   minimumOrder: null,

@@ -19,9 +19,9 @@ export const Route = createFileRoute("/about")({
         content:
           "Civic legal infrastructure for child support guidelines across seven Southeastern states, maintained by TCB Law, PLLC. Open source, MIT licensed.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/about" }],
   }),
   component: About,
 });

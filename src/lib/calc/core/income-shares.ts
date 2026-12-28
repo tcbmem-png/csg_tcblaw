@@ -172,7 +172,8 @@ export function incomeShares(
   let suppressAddOns = false;
   let bcsoReported = bcso;
   const lowIncomeOnTotal = spec.lowIncome?.appliesTo === "total";
-  if (spec.lowIncome && !lowIncomeOnTotal && !suppressLowIncome) {
+  const lowIncomeWithAddOns = spec.lowIncome?.appliesTo === "with_add_ons";
+  if (spec.lowIncome && !lowIncomeOnTotal && !lowIncomeWithAddOns && !suppressLowIncome) {
     const lowIncomeStrategy = LOW_INCOME_STRATEGIES[spec.lowIncome.model] as LowIncomeStrategy;
     const li = lowIncomeStrategy(
       { presumptiveFromA, aAGI, bAGI, numChildren: inputs.numChildren },
@@ -194,6 +195,23 @@ export function incomeShares(
     }
   }
 
+  // --- Low-income strategy measured with add-ons (AL CS-42 Lines 10-13) ---
+  let guidelineFromA = presumptiveFromA + addOnsTotalFromA;
+  if (spec.lowIncome && lowIncomeWithAddOns && !suppressLowIncome) {
+    // Line 10: "If less than $0, enter $0." Add-ons the obligor pays directly can
+    // bring the obligation to zero; they never turn the other parent into the payor.
+    if (guidelineFromA * presumptiveFromA < 0) guidelineFromA = 0;
+    const lowIncomeStrategy = LOW_INCOME_STRATEGIES[spec.lowIncome.model] as LowIncomeStrategy;
+    const li = lowIncomeStrategy(
+      { presumptiveFromA: guidelineFromA, aAGI, bAGI, numChildren: inputs.numChildren },
+      spec.lowIncome.params,
+    );
+    guidelineFromA = li.presumptiveAfterAdjustment;
+    ssrApplied = li.applied;
+    if (li.note) warnings.push(li.note);
+    if (li.minimumApplied) minimumOrderApplied = true;
+  }
+
   // --- Deviations: pro-rata expense splits + direct flat adjustments ---
   let deviationsTotalFromA = 0;
   if (!suppressAddOns) {
@@ -208,7 +226,7 @@ export function incomeShares(
     }
   }
 
-  let allInFromA = presumptiveFromA + addOnsTotalFromA + deviationsTotalFromA;
+  let allInFromA = guidelineFromA + deviationsTotalFromA;
 
   // --- Low-income strategy measured on the total (GA) ---
   if (spec.lowIncome && lowIncomeOnTotal && !suppressLowIncome) {

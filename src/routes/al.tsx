@@ -21,9 +21,9 @@ export const Route = createFileRoute("/al")({
         content:
           "Run an Alabama income-shares calculation under Rule 32 — nearest-$50 schedule lookup, the 1.5× CS-42-S shared-custody adjustment, add-ons, and the $981/85% self-support reserve.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/al" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/al" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/al" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/al" }],
   }),
   component: AlabamaCalculatorPage,
 });

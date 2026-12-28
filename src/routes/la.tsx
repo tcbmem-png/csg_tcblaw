@@ -21,9 +21,9 @@ export const Route = createFileRoute("/la")({
         content:
           "Run a Louisiana income-shares calculation under R.S. 9:315 — schedule lookup, the 1.5× cross-multiply shared-custody offset (Worksheet B), add-ons, and the $100 schedule floor.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/la" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/la" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/la" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/la" }],
   }),
   component: LouisianaCalculatorPage,
 });

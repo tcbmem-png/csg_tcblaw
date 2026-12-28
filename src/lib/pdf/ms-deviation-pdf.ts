@@ -673,7 +673,7 @@ export function renderMSDeviationPdf(args: {
 
   paragraph(
     ctx,
-    "This deviation worksheet is a calculation and presentation aid produced by TCB Law's Mississippi child support calculator. It is not legal advice and is not an official MDHS form. Authority: Miss. Code Ann. § 43-19-103. Source: https://csg.tcblaw.org/ms — repository: https://github.com/tcbmem-png/csg_tcblaw.",
+    "This deviation worksheet is a calculation and presentation aid produced by TCB Law's Mississippi child support calculator. It is not legal advice and is not an official MDHS form. Authority: Miss. Code Ann. § 43-19-103. Source: https://childsupport.tcblaw.org/ms — repository: https://github.com/tcbmem-png/csg_tcblaw.",
     { size: 8, color: MUTED },
   );
 

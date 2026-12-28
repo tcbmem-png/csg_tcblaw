@@ -16,9 +16,9 @@ export const Route = createFileRoute("/fl_/about")({
         content:
           "Implements Fla. Stat. § 61.30 (income shares on net income) with the official guidelines schedule. The user supplies actual deductions; the engine sums — no tax estimator.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/fl/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/fl/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/fl/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/fl/about" }],
   }),
   component: About,
 });
@@ -65,9 +65,10 @@ function About() {
         (§ 61.30(6)(b)). Add-ons (childcare, the children's health insurance,
         uninsured medical) are prorated. When a parent has at least 20% of the
         overnights (73/year) the substantial-time-sharing gross-up applies (1.5×,
-        cross-multiplied by overnights). A low-income obligor pays the lesser of
-        the income-share amount and 90% of net above the single-person poverty
-        guideline, with a nominal principle-of-payment order below that.
+        cross-multiplied by overnights). An obligor whose net income is below the
+        schedule, which starts at $800 a month, pays the lesser of the
+        income-share amount and 90% of net above the single-person poverty
+        guideline, which at that income is a nominal principle-of-payment order.
       </p>
 
       <h2 className="mt-8 font-serif text-2xl">What this does NOT do</h2>

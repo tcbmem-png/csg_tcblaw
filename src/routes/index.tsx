@@ -21,9 +21,9 @@ export const Route = createFileRoute("/")({
         content:
           "Open-source, MIT licensed. TN and MS calculators live, Southeast next, all 50 states on the roadmap. Every line of math cites the rule.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/" }],
   }),
   component: Index,
 });

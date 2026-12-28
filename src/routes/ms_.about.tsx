@@ -15,9 +15,9 @@ export const Route = createFileRoute("/ms_/about")({
         content:
           "Built and maintained by TCB Law, PLLC. Implements Miss. Code Ann. §§ 43-19-101 and 43-19-103.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ms/about" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ms/about" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ms/about" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ms/about" }],
   }),
   component: About,
 });

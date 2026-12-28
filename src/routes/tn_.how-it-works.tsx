@@ -46,9 +46,9 @@ export const Route = createFileRoute("/tn_/how-it-works")({
         content:
           "Step-by-step walkthrough of Rule 1240-02-04: combined income, BCSO schedule, parenting-time adjustment, add-ons, and the final order.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/tn/how-it-works" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/tn/how-it-works" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/tn/how-it-works" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/tn/how-it-works" }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(FAQ_JSONLD) },
     ],

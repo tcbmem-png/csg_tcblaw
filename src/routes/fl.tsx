@@ -21,9 +21,9 @@ export const Route = createFileRoute("/fl")({
         content:
           "Run a Florida net-income calculation under § 61.30 — enter your affidavit deductions, the schedule runs on combined net, and the 20%-overnight gross-up applies automatically.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/fl" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/fl" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/fl" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/fl" }],
   }),
   component: FloridaCalculatorPage,
 });

@@ -20,13 +20,13 @@ export const Route = createFileRoute("/la_/how-it-works/income")({
       },
       {
         property: "og:url",
-        content: "https://csg.tcblaw.org/la/how-it-works/income",
+        content: "https://childsupport.tcblaw.org/la/how-it-works/income",
       },
     ],
     links: [
       {
         rel: "canonical",
-        href: "https://csg.tcblaw.org/la/how-it-works/income",
+        href: "https://childsupport.tcblaw.org/la/how-it-works/income",
       },
     ],
   }),

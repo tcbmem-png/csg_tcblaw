@@ -21,9 +21,9 @@ export const Route = createFileRoute("/ar")({
         content:
           "Run an Arkansas income-shares calculation under AO 10 — schedule lookup, shared-custody offset, add-ons, and the $900/$125 self-support reserve.",
       },
-      { property: "og:url", content: "https://csg.tcblaw.org/ar" },
+      { property: "og:url", content: "https://childsupport.tcblaw.org/ar" },
     ],
-    links: [{ rel: "canonical", href: "https://csg.tcblaw.org/ar" }],
+    links: [{ rel: "canonical", href: "https://childsupport.tcblaw.org/ar" }],
   }),
   component: ArkansasCalculatorPage,
 });
