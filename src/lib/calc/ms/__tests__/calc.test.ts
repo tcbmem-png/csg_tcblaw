@@ -151,11 +151,11 @@ describe("MS calc — additional invariants", () => {
   });
 
 
-  it("shared custody flag says equal custody is being corrected and cites its formula", () => {
+  it("shared custody flag cites the equal-custody formula", () => {
     const out = calculateMS(
       withDefaults({ obligorAnnualGross: 50000, sharedCustodyFlag: true }),
     );
-    expect(out.warnings.some((w) => w.includes("being corrected") && w.includes("§ 93-5-24(2)(c)"))).toBe(true);
+    expect(out.warnings.some((w) => w.includes("§ 93-5-24(2)(c)"))).toBe(true);
     // The old note said Mississippi had no 50/50 formula (untrue since HB 1662).
     expect(out.warnings.some((w) => w.includes("no statutory 50-50 formula"))).toBe(false);
     // Guard against regression to the (i)-mapped variant shipped briefly in v6.

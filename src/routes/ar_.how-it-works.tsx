@@ -116,7 +116,7 @@ function HowItWorks() {
           payor and the smaller obligation is offset against the larger; the
           higher earner pays the difference. Arkansas uses a straight offset
           with <strong>no 1.5× multiplier</strong> and no time-share
-          cross-multiplication. Between 141 and 182 overnights the adjustment is
+          cross-multiplication. Between 141 and 181 overnights the adjustment is
           discretionary (the court may, but need not, adjust); under 141 is
           standard.
         </p>

@@ -56,6 +56,8 @@ export const GA_INCOME_SHARES_SPEC: IncomeSharesSpec = {
   lowIncome: {
     model: "low_income_deviation_table",
     params: GA_LOW_INCOME_PARAMS,
+    // § 19-6-15(b)(6)-(8): add-ons and deviations first, then the (i.1) lesser-of.
+    appliesTo: "total",
   },
   minimumOrder: null,
   // GA matches the State worksheet's rounding: the pro-rata income share is

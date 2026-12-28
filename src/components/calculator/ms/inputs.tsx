@@ -21,7 +21,10 @@ import {
 import { MSPartyFactorBlock } from "./party-factor-block";
 import { MSDeviationReconciliation } from "./deviation-reconciliation";
 import { MSChildrenRoster } from "./children-roster";
-import { MS_EQUAL_CUSTODY_NOTE } from "@/lib/calc/ms/equal-custody";
+import {
+  MS_EQUAL_CUSTODY_NOTE,
+  defaultMSOtherParent,
+} from "@/lib/calc/ms/equal-custody";
 
 type Setter = (next: MSInputs) => void;
 
@@ -67,8 +70,8 @@ export function MSCalculatorInputs({
       <p className="mb-6 -mt-2 text-xs text-muted-foreground">
         Mississippi assumes the obligor is the non-custodial parent and
         applies the statutory percentage to their AGI; the number of custody
-        days is not an input. Equal (50/50) joint custody has its own formula
-        since July 1, 2026, and this calculator does not run it yet.
+        days is not an input. Equal (50/50) joint custody has had its own
+        formula since July 1, 2026. Turn it on under Parenting arrangement.
       </p>
 
       <MSIncarcerationCheck inputs={inputs} setInputs={setInputs} />
@@ -196,20 +199,61 @@ export function MSCalculatorInputs({
         )}
       </Section>
 
-      <Section title="Parenting arrangement" cite="§ 43-19-103(g)">
+      <Section title="Parenting arrangement" cite="§ 93-5-24(2)(c)">
         <Toggle
           checked={inputs.sharedCustodyFlag}
           onChange={(b) => u({ sharedCustodyFlag: b })}
-          label="Shared / 50-50 parenting"
+          label="Joint custody with equal (50/50) parenting time"
         />
         {inputs.sharedCustodyFlag && (
           <div className="rounded-md border-l-4 border-accent bg-accent/10 p-3 text-sm text-ink">
             {MS_EQUAL_CUSTODY_NOTE}
           </div>
         )}
+        {inputs.sharedCustodyFlag && (
+          <MSOtherParentFields inputs={inputs} setInputs={setInputs} />
+        )}
       </Section>
 
       <MSDeviationsSection inputs={inputs} setInputs={setInputs} />
+    </div>
+  );
+}
+
+const OTHER_PARENT_FIELDS = [
+  ["annualGross", "Gross annual income (all sources)"],
+  ["annualTaxes", "Annual federal + state + local taxes"],
+  ["annualSocialSecurity", "Annual Social Security & Medicare"],
+  ["annualMandatoryRetirement", "Annual MANDATORY retirement / disability"],
+  ["preexistingSupportAnnual", "Pre-existing court-ordered support / yr"],
+  ["inHomeChildrenDeductionMonthly", "In-home other-children deduction / mo"],
+] as const;
+
+function MSOtherParentFields({
+  inputs,
+  setInputs,
+}: {
+  inputs: MSInputs;
+  setInputs: Setter;
+}) {
+  const other = inputs.otherParent ?? defaultMSOtherParent();
+  return (
+    <div>
+      <p className="mb-3 text-sm font-medium text-ink">
+        Adjusted Gross Income: {inputs.obligeeLabel || "second parent"}
+      </p>
+      <Grid>
+        {OTHER_PARENT_FIELDS.map(([key, label]) => (
+          <Field key={key} label={label}>
+            <NumInput
+              value={other[key]}
+              onChange={(n) =>
+                setInputs({ ...inputs, otherParent: { ...other, [key]: n } })
+              }
+            />
+          </Field>
+        ))}
+      </Grid>
     </div>
   );
 }

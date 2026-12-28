@@ -6,7 +6,7 @@
  *   (variableMultiplierConstant * arpDays) applied to BCSO; PRP's share of
  *   the increase credited against the ARP's pro-rata.
  * Increase (ARP days <= increaseThreshold): ARP's pro-rata bumped by
- *   ((increaseThreshold - arpDays)/365).
+ *   ((69 - arpDays)/365): Rule .04(7)(i) counts each day less than 69.
  * Equal (50/50): Parent B deemed ARP at equalDays => same reduction formula.
  *
  * Extracted verbatim from the legacy TN engine; this is the single home of
@@ -77,7 +77,8 @@ function computePresumptive(
   }
 
   // band === "increase"
-  const daysBelow = p.increaseThreshold - arpDays;
+  // 68 days is one day less than 69, so the count starts one above the band.
+  const daysBelow = p.increaseThreshold + 1 - arpDays;
   const increasePct = daysBelow / 365;
   if (arpIsA) {
     const adjusted = proRataA + proRataA * increasePct;

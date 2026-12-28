@@ -97,7 +97,7 @@ export function PdfDownloadButtons({
         >
           {busy === "aoc" ? "Generating…" : "Download AOC-format worksheet"}
           <span className="ml-1 text-[11px] font-normal opacity-80">
-            (filing-ready)
+            (numbers only)
           </span>
         </button>
         <button

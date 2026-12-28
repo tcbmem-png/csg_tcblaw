@@ -54,8 +54,7 @@ function About() {
         it's the number a court starts from, the one a judge can leave only
         with a written finding. The law is mostly good. It rots in the layer
         in between. This project closes that gap with calculators that trace
-        every line of math to the rule that authorizes it and produce
-        filing-ready output.
+        every line of math to the rule that authorizes it.
       </p>
 
       <h2 className="mt-10 font-serif text-2xl">Verified in the open</h2>

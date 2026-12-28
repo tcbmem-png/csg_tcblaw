@@ -39,7 +39,7 @@ function GeorgiaCalculatorPage() {
         cite: "O.C.G.A. § 19-6-15",
         effectiveDate: GA_SCHEDULE_EFFECTIVE_DATE,
         parentingNote:
-          "Georgia applies a mandatory parenting-time cross-credit (SB 454, eff. 1/1/2026): pick the noncustodial parent and enter each parent's court-ordered overnights under 'Custom'. The credit grows steeply as the noncustodial parent's days rise (this is the statutory formula, not a bug). Use 'Standard' only when there is no court-ordered parenting time (no adjustment).",
+          "Georgia applies a mandatory parenting-time cross-credit (SB 454, eff. 1/1/2026): enter each parent's court-ordered overnights under 'Custom'. The parent with fewer is the noncustodial parent. The credit grows steeply as the noncustodial parent's days rise (this is the statutory formula, not a bug). Use 'Standard' only when there is no court-ordered parenting time (no adjustment).",
       }}
     />
   );

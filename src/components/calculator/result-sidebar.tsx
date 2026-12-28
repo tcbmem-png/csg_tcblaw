@@ -222,7 +222,7 @@ export function ResultSidebar({
           onClick={downloadAnnotated}
           disabled={printing}
           className="w-full rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent/40 disabled:opacity-60"
-          title="Downloads the annotated PDF. The worksheet view also offers the AOC-format (filing-ready) replica."
+          title="Downloads the annotated PDF. The worksheet view also offers the AOC-format replica."
         >
           {printing ? "Generating…" : "Download annotated PDF"}
         </button>
@@ -231,7 +231,7 @@ export function ResultSidebar({
           onClick={downloadAocForm}
           disabled={aocBusy}
           className="w-full rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent/40 disabled:opacity-60"
-          title="Fills the official AOC Child Support Worksheet (filing-ready, numbers only)."
+          title="Fills the official AOC Child Support Worksheet (numbers only)."
         >
           {aocBusy ? "Generating…" : "Download AOC form"}
         </button>

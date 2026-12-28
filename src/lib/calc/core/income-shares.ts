@@ -77,6 +77,12 @@ export function incomeShares(
     aAGI = Math.max(0, inputs.parentAGrossMonthly - (inputs.parentADeductionsMonthly ?? 0));
     bAGI = Math.max(0, inputs.parentBGrossMonthly - (inputs.parentBDeductionsMonthly ?? 0));
   }
+  if (inputs.parentingType === "custom" && !inputs.splitCustody) {
+    const nights = (inputs.parentADays ?? 0) + (inputs.parentBDays ?? 0);
+    if (nights > 0 && Math.abs(nights - 365) > 1.5) {
+      warnings.push(`The overnights add up to ${nights}, not 365. Check them before relying on this number.`);
+    }
+  }
   const combinedAGI = aAGI + bAGI;
   if (combinedAGI <= 0) {
     return emptyOutputs([...errors, "Combined AGI must be greater than zero."], warnings);
@@ -165,7 +171,8 @@ export function incomeShares(
   let minimumOrderApplied = false;
   let suppressAddOns = false;
   let bcsoReported = bcso;
-  if (spec.lowIncome && !suppressLowIncome) {
+  const lowIncomeOnTotal = spec.lowIncome?.appliesTo === "total";
+  if (spec.lowIncome && !lowIncomeOnTotal && !suppressLowIncome) {
     const lowIncomeStrategy = LOW_INCOME_STRATEGIES[spec.lowIncome.model] as LowIncomeStrategy;
     const li = lowIncomeStrategy(
       { presumptiveFromA, aAGI, bAGI, numChildren: inputs.numChildren },
@@ -202,6 +209,18 @@ export function incomeShares(
   }
 
   let allInFromA = presumptiveFromA + addOnsTotalFromA + deviationsTotalFromA;
+
+  // --- Low-income strategy measured on the total (GA) ---
+  if (spec.lowIncome && lowIncomeOnTotal && !suppressLowIncome) {
+    const lowIncomeStrategy = LOW_INCOME_STRATEGIES[spec.lowIncome.model] as LowIncomeStrategy;
+    const li = lowIncomeStrategy(
+      { presumptiveFromA: allInFromA, aAGI, bAGI, numChildren: inputs.numChildren },
+      spec.lowIncome.params,
+    );
+    allInFromA = li.presumptiveAfterAdjustment;
+    ssrApplied = li.applied;
+    if (li.note) warnings.push(li.note);
+  }
 
   // --- Minimum-order floor (applied to the presumptive magnitude) ---
   if (spec.minimumOrder != null && !suppressLowIncome) {

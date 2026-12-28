@@ -35,9 +35,9 @@ export const AR_SCHEDULE_CONFIG: IncomeShareScheduleConfig = {
 };
 
 const AR_PARENTING_PARAMS: OffsetDualWorksheetParams = {
-  // AO 10 § II / § V(2): 141–182 overnights is a discretionary band, not a formula.
-  discretionaryBand: { minOvernights: 141, maxOvernights: 182 },
-  approxEqualOvernights: 183,
+  // AO 10 § II / § V(2): 141–181 overnights is a discretionary band, not a formula.
+  discretionaryBand: { minOvernights: 141, maxOvernights: 181 },
+  approxEqualOvernights: 182, // both parents; 182/183 is an even split of 365
   multiplier: 1, // straight offset — Arkansas uses NO 1.5× multiplier
 };
 

@@ -40,6 +40,8 @@ const LA_PARENTING_PARAMS: SharedCustodyCrossMultiplyParams = {
   trigger: { type: "qualitative_shared_custody", thresholdOvernights: null },
   creditMethod: "cross_multiply_time_share", // 9:315.9(A)(3)
   boundary: "ceiling", // 9:315.9(A)(7) — cap at domiciliary amount, never a floor
+  notSharedNote: (nights) =>
+    `This is the sole-custody amount. Shared custody under La. R.S. 9:315.9 is for approximately equal time, which the court decides.${nights > 73 ? " Above 73 days the court may also allow a credit (La. R.S. 9:315.8(E)); none is applied here." : ""}`,
 };
 
 export const LA_INCOME_SHARES_SPEC: IncomeSharesSpec = {
