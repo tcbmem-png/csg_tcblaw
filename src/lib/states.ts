@@ -315,7 +315,20 @@ export const STATES: StateEntry[] = [
       "Checked against the state's QuickCalc on 299 made-up families. All but 9 are within $2 when the schedule is read its way.",
     scheduleEffectiveDate: "2026-06-01",
   },
-  { code: "CT", name: "Connecticut", status: "planned", tile: [10, 3], modelKey: "income_shares" },
+  {
+    code: "CT",
+    name: "Connecticut",
+    model: "Income Shares Model",
+    cite: "Regs. § 46b-215a-2c",
+    status: "available",
+    route: "/ct",
+    tile: [10, 3],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "We found no official online calculator to check against. The page follows worksheet CCSG-1 line by line.",
+    scheduleEffectiveDate: "2026-08-01",
+  },
 
   // Row 4
   {
