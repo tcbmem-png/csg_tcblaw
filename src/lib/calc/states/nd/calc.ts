@@ -3,9 +3,12 @@
  * the obligor's net income. The other parent's income counts only in split or
  * equal residential responsibility.
  *
- * YEARLY: taxes come from TX_TAX, which changes every January.
+ * Compared formula by formula with the state's spreadsheet calculator on December
+ * 29, 2026. Its schedule is the same, and its rounding is used here.
+ *
+ * YEARLY: ND_TAX. § 01(6)(a) calls for the most recent tax tables the IRS has
+ * published (Publication 1040, usually late in the tax year), not next year's rates.
  */
-import { singleFederalTax, TX_TAX } from "../tx/calc";
 import rows from "./schedule.rows.json";
 
 /** The schedule's last amendment. The chapter was last amended July 1, 2023. */
@@ -13,12 +16,52 @@ export const ND_SCHEDULE_DATE = "2019-01-01";
 export const ND_EFFECTIVE_DATE = "2023-07-01";
 /** § 01(6)(b): state tax is this share of the federal figure. */
 export const ND_STATE_TAX = 0.11;
+export interface NdTax {
+  year: number;
+  standardDeduction: number;
+  brackets: ReadonlyArray<readonly [from: number, rate: number]>;
+  socialSecurityWageBase: number;
+}
+/** Rev. Proc. 2025-32, single filer; Publication 1040 (2026); SSA wage base for 2026. */
+export const ND_TAX: NdTax = {
+  year: 2026,
+  standardDeduction: 16100,
+  brackets: [
+    [0, 0.1],
+    [12400, 0.12],
+    [50400, 0.22],
+    [105700, 0.24],
+    [201775, 0.32],
+    [256225, 0.35],
+    [640600, 0.37],
+  ],
+  socialSecurityWageBase: 184500,
+};
+/** The extra 0.9 percent Medicare tax starts here, I.R.C. § 3101(b)(2). */
+const EXTRA_MEDICARE_FROM = 200000;
 /** § 08.1: more than this many overnights a year. */
 export const ND_EXTENDED_OVERNIGHTS = 100;
 
 /** § 02(4): fifty cents and up rounds up, to the dollar. */
 const dollars = (n: number) => Math.floor(n + 0.5 + 1e-9);
+const cents = (n: number) => Math.floor(n * 100 + 0.5 + 1e-6) / 100;
 const pos = (n: number | undefined) => Math.max(0, n ?? 0);
+
+/** The IRS tax table for a single person: the tax at the middle of each row. */
+export function ndFederalTax(taxable: number, tax: NdTax = ND_TAX): number {
+  let at = taxable;
+  if (taxable < 5) at = 0;
+  else if (taxable < 15) at = 10;
+  else if (taxable < 25) at = 20;
+  else if (taxable < 3000) at = Math.floor(taxable / 25) * 25 + 12.5;
+  else if (taxable < 100000) at = Math.floor(taxable / 50) * 50 + 25;
+  return dollars(
+    tax.brackets.reduce((sum, [from, rate], i) => {
+      const to = tax.brackets[i + 1]?.[0] ?? Infinity;
+      return sum + Math.max(0, Math.min(at, to) - from) * rate;
+    }, 0),
+  );
+}
 
 /** § 02(5): fifty dollars and up rounds up, to the hundred. */
 export const ndRoundIncome = (net: number) => Math.floor((net + 50 + 1e-9) / 100) * 100;
@@ -62,7 +105,7 @@ export interface NdIncome {
 }
 
 /** § 01(6), worked by the year and divided by 12, § 02(6). */
-export function ndNetIncome(p: NdParent): NdIncome {
+export function ndNetIncome(p: NdParent, tax: NdTax = ND_TAX): NdIncome {
   if (p.netOverride != null) {
     const net = pos(p.netOverride);
     return { gross: net, federalTax: 0, stateTax: 0, payrollTax: 0, deductions: 0, net };
@@ -72,12 +115,16 @@ export function ndNetIncome(p: NdParent): NdIncome {
   const gross = work + other + pos(p.untaxedIncome) * 12;
   const earned = p.selfEmployed ? work * 0.9235 : work;
   const share = p.selfEmployed ? 2 : 1;
-  const payrollTax = dollars(
-    Math.min(earned, TX_TAX.socialSecurityWageBase) * 0.062 * share + earned * 0.0145 * share,
-  );
-  const adjustment = p.selfEmployed ? payrollTax / 2 : 0;
-  const federalTax = dollars(
-    singleFederalTax(Math.max(0, work + other - adjustment - TX_TAX.standardDeduction)),
+  // I.R.C. § 1402(b)(2): no self-employment tax under $400.
+  const base =
+    p.selfEmployed && earned < 400
+      ? 0
+      : (Math.min(earned, tax.socialSecurityWageBase) * 0.062 + earned * 0.0145) * share;
+  const payrollTax = dollars(base + Math.max(0, earned - EXTRA_MEDICARE_FROM) * 0.009);
+  const adjustment = p.selfEmployed ? dollars(base / 2) : 0;
+  const federalTax = ndFederalTax(
+    Math.max(0, work + other - adjustment - tax.standardDeduction),
+    tax,
   );
   const stateTax = dollars(federalTax * ND_STATE_TAX);
   const deductions = (pos(p.insurance) + pos(p.otherDeductions)) * 12;
@@ -131,8 +178,12 @@ export function ndObligation(p: NdParent, primary: number, equal: number): NdObl
   const extended = primary > 0 && nights > ND_EXTENDED_OVERNIGHTS;
   let amount = before;
   if (extended) {
-    const each = dollars(before / n);
-    amount = primary * dollars((each * (365 - nights * 0.32)) / 365) + equal * each;
+    // The rule does not say how to round the steps. This is the state's Schedule D:
+    // whole nights, two decimals for the fraction, cents dropped per child.
+    const each = cents(before / n);
+    const fraction = cents((365 - Math.round(nights * 0.32)) / 365);
+    const child = Math.floor(each * fraction * 100 + 1e-6) / 100;
+    amount = dollars(primary * child + equal * each);
   }
   return { numChildren: n, income, schedule, otherFamilies, before, extended, amount };
 }

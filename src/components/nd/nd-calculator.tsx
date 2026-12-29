@@ -4,10 +4,10 @@ import { ReviewBanner } from "@/components/review-banner";
 import {
   calculateNd,
   ND_EXTENDED_OVERNIGHTS,
+  ND_TAX,
   type NdObligation,
   type NdParent,
 } from "@/lib/calc/states/nd/calc";
-import { TX_TAX } from "@/lib/calc/states/tx/calc";
 
 const box =
   "mt-1 block w-full rounded border border-rule bg-background px-3 py-2 text-sm text-ink outline-none focus:border-primary";
@@ -184,7 +184,7 @@ function linesFor(name: string, o: NdObligation, form: Form) {
       label: "Taxes",
       cite: "75-02-04.1-01(6)(a)-(c)",
       amount: "− " + money(taxes),
-      note: `${TX_TAX.year} rates, single, standard deduction. State tax is 11% of federal.`,
+      note: `${ND_TAX.year} tax tables, single, standard deduction. State tax is 11% of federal.`,
     });
     if (o.income.deductions > 0)
       lines.push({
