@@ -15,8 +15,8 @@ import { PartiesPlanChildren } from "@/components/calculator/parties-plan-childr
 import { NarrativeOverridePanel } from "@/components/calculator/narrative-override";
 import {
   defaultCaption,
-  decodeShare,
-  encodeShare,
+  readShareUrl,
+  shareUrl,
   type CaseCaption,
 } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
@@ -56,26 +56,28 @@ function TNCalculatorPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const s = params.get("s");
-    if (s) {
-      const decoded = decodeShare(s);
-      if (decoded) {
-        setInputs(decoded.inputs);
-        setCaption(decoded.caption);
-      }
-    }
+    const open = () => {
+      const shared = readShareUrl(window.location.href);
+      if (!shared) return;
+      setInputs(shared.inputs);
+      setCaption(shared.caption);
+      // An old "?s=" link: take the details out of the query right away.
+      const next = shareUrl(window.location.href, shared.inputs, shared.caption);
+      window.history.replaceState(window.history.state, "", next);
+    };
+    open();
     hydratedRef.current = true;
+    // A second link pasted into the same tab changes only the "#" part.
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
   }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || !hydratedRef.current) return;
     const handle = window.setTimeout(() => {
-      const encoded = encodeShare(inputs, caption);
-      const url = new URL(window.location.href);
-      if (url.searchParams.get("s") === encoded) return;
-      url.searchParams.set("s", encoded);
-      window.history.replaceState(window.history.state, "", url.toString());
+      const next = shareUrl(window.location.href, inputs, caption);
+      if (next === window.location.href) return;
+      window.history.replaceState(window.history.state, "", next);
     }, 600);
     return () => window.clearTimeout(handle);
   }, [inputs, caption]);
