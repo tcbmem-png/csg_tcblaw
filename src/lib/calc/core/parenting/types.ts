@@ -48,6 +48,8 @@ export interface ParentingResult {
    * Rule 32(C)(7)(e): SSR, $50 minimum, and zero-dollar don't apply on CS-42-S).
    */
   suppressLowIncome?: boolean;
+  /** A parenting-time credit is inside netFromA (KY); the flat minimum then does not apply. */
+  timeCreditApplied?: boolean;
 }
 
 export type ParentingStrategy<P = unknown> = (

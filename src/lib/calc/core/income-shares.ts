@@ -77,6 +77,14 @@ export function incomeShares(
     aAGI = Math.max(0, inputs.parentAGrossMonthly - (inputs.parentADeductionsMonthly ?? 0));
     bAGI = Math.max(0, inputs.parentBGrossMonthly - (inputs.parentBDeductionsMonthly ?? 0));
   }
+  if (spec.soleEarnerPremiumOffGross && (aAGI === 0) !== (bAGI === 0)) {
+    const earner = aAGI > 0 ? "parent_a" : "parent_b";
+    const premium = (inputs.addOns ?? [])
+      .filter((x) => x.id === "health_insurance" && x.paidBy === earner)
+      .reduce((s, x) => s + x.monthly, 0);
+    if (earner === "parent_a") aAGI = Math.max(0, aAGI - premium);
+    else bAGI = Math.max(0, bAGI - premium);
+  }
   if (inputs.parentingType === "custom" && !inputs.splitCustody) {
     const nights = (inputs.parentADays ?? 0) + (inputs.parentBDays ?? 0);
     if (nights > 0 && Math.abs(nights - 365) > 1.5) {
@@ -122,6 +130,7 @@ export function incomeShares(
   let parentingBand: string;
   let variableMultiplier: number | null;
   let suppressLowIncome = false;
+  let timeCreditApplied = false;
 
   if (inputs.splitCustody) {
     // Each parent is domiciliary of some children; run a schedule lookup per
@@ -164,6 +173,7 @@ export function incomeShares(
     parentingBand = parenting.band;
     variableMultiplier = parenting.multiplier;
     if (parenting.suppressLowIncome) suppressLowIncome = true;
+    timeCreditApplied = parenting.timeCreditApplied ?? false;
   }
 
   // --- Low-income strategy ---
@@ -200,7 +210,8 @@ export function incomeShares(
   if (spec.lowIncome && lowIncomeWithAddOns && !suppressLowIncome) {
     // Line 10: "If less than $0, enter $0." Add-ons the obligor pays directly can
     // bring the obligation to zero; they never turn the other parent into the payor.
-    if (guidelineFromA * presumptiveFromA < 0) guidelineFromA = 0;
+    // A parenting-time credit is different: it can leave the other parent paying.
+    if (!timeCreditApplied && guidelineFromA * presumptiveFromA < 0) guidelineFromA = 0;
     const lowIncomeStrategy = LOW_INCOME_STRATEGIES[spec.lowIncome.model] as LowIncomeStrategy;
     const li = lowIncomeStrategy(
       {
@@ -209,6 +220,8 @@ export function incomeShares(
         bAGI,
         numChildren: inputs.numChildren,
         payorIsA: arpIdentity === "equal" ? undefined : arpIdentity === "parent_a",
+        addOnsFromA: addOnsTotalFromA,
+        timeCreditApplied,
       },
       spec.lowIncome.params,
     );

@@ -19,6 +19,11 @@ export interface IncomeSharesSpec {
   /** Required for income_shares_net (FL); the gross→net deduction config. */
   netIncome?: NetIncomeConfig;
   schedule: IncomeShareScheduleConfig;
+  /**
+   * A parent with all of the combined income subtracts the children's premium
+   * that parent pays from gross (KY, KRS 403.211(7)(b)).
+   */
+  soleEarnerPremiumOffGross?: boolean;
   parenting: { model: ParentingModel; params: unknown };
   lowIncome: {
     model: LowIncomeModel;

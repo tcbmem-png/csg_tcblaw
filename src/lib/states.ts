@@ -116,7 +116,17 @@ export const STATES: StateEntry[] = [
   { code: "CO", name: "Colorado", status: "planned", tile: [2, 4], modelKey: "income_shares" },
   { code: "NE", name: "Nebraska", status: "planned", tile: [3, 4], modelKey: "income_shares" },
   { code: "MO", name: "Missouri", status: "planned", tile: [4, 4], modelKey: "income_shares" },
-  { code: "KY", name: "Kentucky", status: "planned", tile: [5, 4], modelKey: "income_shares" },
+  {
+    code: "KY",
+    name: "Kentucky",
+    model: "Income Shares Model",
+    cite: "KRS 403.212",
+    status: "available",
+    route: "/ky",
+    tile: [5, 4],
+    modelKey: "income_shares",
+    scheduleEffectiveDate: "2025-07-01",
+  },
   { code: "WV", name: "West Virginia", status: "planned", tile: [6, 4], modelKey: "income_shares" },
   {
     code: "VA",

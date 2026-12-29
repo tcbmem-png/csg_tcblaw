@@ -14,6 +14,10 @@ export interface LowIncomeInput {
   numChildren: number;
   /** The designated payor, when the amount itself may be zero (VA). */
   payorIsA?: boolean;
+  /** Signed add-ons already inside presumptiveFromA, under with_add_ons (KY). */
+  addOnsFromA?: number;
+  /** presumptiveFromA already carries a parenting-time credit (KY). */
+  timeCreditApplied?: boolean;
 }
 
 export interface LowIncomeResult {
