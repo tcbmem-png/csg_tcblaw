@@ -308,7 +308,20 @@ export const STATES: StateEntry[] = [
   },
   { code: "CO", name: "Colorado", status: "planned", tile: [2, 4], modelKey: "income_shares" },
   { code: "NE", name: "Nebraska", status: "planned", tile: [3, 4], modelKey: "income_shares" },
-  { code: "MO", name: "Missouri", status: "planned", tile: [4, 4], modelKey: "income_shares" },
+  {
+    code: "MO",
+    name: "Missouri",
+    model: "Income Shares Model",
+    cite: "Mo. Sup. Ct. R. 88.01, Form 14",
+    status: "available",
+    route: "/mo",
+    tile: [4, 4],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The court's 2026 schedule was copied and fingerprinted, and the math follows Form 14 line by line. We have not found an official online calculator to compare.",
+    scheduleEffectiveDate: "2026-01-01",
+  },
   {
     code: "KY",
     name: "Kentucky",
