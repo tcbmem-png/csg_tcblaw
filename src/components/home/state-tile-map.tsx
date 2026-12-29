@@ -230,14 +230,16 @@ function Legend() {
           />
           In verification
         </span>
-        <span className="inline-flex items-center gap-2">
-          <span
-            aria-hidden
-            className="inline-block h-3 w-3 rounded-sm"
-            style={{ background: MODEL_COLORS.income_shares.pale }}
-          />
-          Planned
-        </span>
+        {STATES.some((s) => s.status === "planned") && (
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden
+              className="inline-block h-3 w-3 rounded-sm"
+              style={{ background: MODEL_COLORS.income_shares.pale }}
+            />
+            Planned
+          </span>
+        )}
       </div>
     </div>
   );

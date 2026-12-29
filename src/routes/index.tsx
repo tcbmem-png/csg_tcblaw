@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LIVE_STATES, liveStateNames } from "@/lib/states";
+import { LIVE_STATES } from "@/lib/states";
 import { StateTileMap } from "@/components/home/state-tile-map";
 import { StateList } from "@/components/home/state-list";
 
@@ -13,12 +13,12 @@ export const Route = createFileRoute("/")({
       { title: "Child Support Guideline Calculators — TCB Law" },
       {
         name: "description",
-        content: `Open-source child support calculators. ${LIVE_STATES.length} states live, all 50 planned. Every line of math cites the rule.`,
+        content: `Open-source child support calculators. ${LIVE_STATES.length === 50 ? "All 50" : LIVE_STATES.length} states. Every line of math cites the rule.`,
       },
       { property: "og:title", content: "Child Support Guideline Calculators — TCB Law" },
       {
         property: "og:description",
-        content: `Open-source, MIT licensed. ${LIVE_STATES.length} states live, all 50 planned. Every line of math cites the rule.`,
+        content: `Open-source, MIT licensed. ${LIVE_STATES.length === 50 ? "All 50" : LIVE_STATES.length} states. Every line of math cites the rule.`,
       },
       { property: "og:url", content: "https://childsupport.tcblaw.org/" },
     ],
@@ -93,11 +93,10 @@ function Index() {
             </summary>
             <div className="mt-5 space-y-5 text-[15px] leading-relaxed text-ink/90">
               <p>
-                Across the {LIVE_STATES.length} states live today — {liveStateNames()} — the
-                official tools range from a macro-enabled Excel file that not every computer can run
-                to mechanically simple calculations that rarely produce a shared worksheet a court
-                can read. The law is on the books. Practitioners do excellent work. The tooling
-                hasn't kept up.
+                Across the {LIVE_STATES.length} states live today, the official tools range from a
+                macro-enabled Excel file that not every computer can run to mechanically simple
+                calculations that rarely produce a shared worksheet a court can read. The law is on
+                the books. Practitioners do excellent work. The tooling hasn't kept up.
               </p>
               <p>
                 These calculators are an attempt to close that gap. Every dollar number traces back
