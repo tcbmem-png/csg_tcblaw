@@ -345,7 +345,20 @@ export const STATES: StateEntry[] = [
     modelKey: "income_shares",
     scheduleEffectiveDate: "2025-07-01",
   },
-  { code: "WV", name: "West Virginia", status: "planned", tile: [6, 4], modelKey: "income_shares" },
+  {
+    code: "WV",
+    name: "West Virginia",
+    model: "Income Shares Model",
+    cite: "W. Va. Code § 48-13-101 et seq.",
+    status: "available",
+    route: "/wv",
+    tile: [6, 4],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The table was copied from the Code and fingerprinted, and the math follows both of its worksheets line by line. The state has no calculator of its own to compare.",
+    scheduleEffectiveDate: "2023-08-08",
+  },
   {
     code: "VA",
     name: "Virginia",
