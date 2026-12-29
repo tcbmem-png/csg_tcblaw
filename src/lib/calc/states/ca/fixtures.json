@@ -1,0 +1,335 @@
+[
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 6000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 4000
+      },
+      "timeA": 20,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 900,
+      "addOns": 0,
+      "netA": 4668,
+      "netB": 3664
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 2000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 2000
+      },
+      "timeA": 20,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 154,
+      "addOns": 0,
+      "netA": 1758,
+      "netB": 2352
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 700
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 12000
+      },
+      "timeA": 30,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": -713,
+      "addOns": 0,
+      "netA": 710,
+      "netB": 8971
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 25000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 1200
+      },
+      "timeA": 10,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 2939,
+      "addOns": 0,
+      "netA": 15963,
+      "netB": 1650
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "selfEmployment": 7000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 1000,
+        "untaxed": 500
+      },
+      "timeA": 45,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 696,
+      "addOns": 0,
+      "netA": 5064,
+      "netB": 1922
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 8000,
+        "healthInsurance": 400,
+        "unionDues": 80,
+        "retirement": 300
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 5000,
+        "healthInsurance": 250
+      },
+      "timeA": 30,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 774,
+      "addOns": 0,
+      "netA": 5183,
+      "netB": 4157
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 5000,
+        "supportPaid": 600
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 3500,
+        "childCare": 800
+      },
+      "timeA": 25,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 528,
+      "addOns": 364,
+      "netA": 3398,
+      "netB": 3439
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 1500
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 1,
+        "wages": 900,
+        "healthCosts": 300
+      },
+      "timeA": 50,
+      "numChildren": 1,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 4,
+      "addOns": 153,
+      "netA": 1371,
+      "netB": 1307
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 9000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 2,
+        "wages": 3000
+      },
+      "timeA": 35,
+      "numChildren": 2,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 1628,
+      "addOns": 0,
+      "netA": 6467,
+      "netB": 3397
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 7000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 2,
+        "wages": 5200,
+        "childCare": 900
+      },
+      "timeA": 20,
+      "numChildren": 2,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 1533,
+      "addOns": 389,
+      "netA": 5272,
+      "netB": 4923
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 4000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 2,
+        "wages": 7500,
+        "childCare": 500
+      },
+      "timeA": 35,
+      "numChildren": 2,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": -113,
+      "addOns": 167,
+      "netA": 3272,
+      "netB": 6675
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 3000,
+        "selfEmployment": 1000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 2,
+        "wages": 2500
+      },
+      "timeA": 60,
+      "numChildren": 2,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": -308,
+      "addOns": 0,
+      "netA": 3233,
+      "netB": 3072
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 25000
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 3,
+        "wages": 1200
+      },
+      "timeA": 10,
+      "numChildren": 3,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": 5830,
+      "addOns": 0,
+      "netA": 15963,
+      "netB": 1949
+    }
+  },
+  {
+    "inputs": {
+      "a": {
+        "filing": "single",
+        "dependents": 0,
+        "wages": 2800
+      },
+      "b": {
+        "filing": "hoh",
+        "dependents": 3,
+        "wages": 20000
+      },
+      "timeA": 20,
+      "numChildren": 3,
+      "on": "2026-12-29"
+    },
+    "expected": {
+      "basic": -421,
+      "addOns": 0,
+      "netA": 2373,
+      "netB": 14033
+    }
+  }
+]
