@@ -104,7 +104,20 @@ export const STATES: StateEntry[] = [
   { code: "MT", name: "Montana", status: "planned", tile: [2, 2], modelKey: "melson" },
   { code: "ND", name: "North Dakota", status: "planned", tile: [3, 2], modelKey: "percentage" },
   { code: "MN", name: "Minnesota", status: "planned", tile: [4, 2], modelKey: "income_shares" },
-  { code: "WI", name: "Wisconsin", status: "planned", tile: [5, 2], modelKey: "percentage" },
+  {
+    code: "WI",
+    name: "Wisconsin",
+    model: "Percentage of Income Model",
+    cite: "Wis. Admin. Code ch. DCF 150",
+    status: "available",
+    route: "/wi",
+    tile: [5, 2],
+    modelKey: "percentage",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The percentages come straight from the Wisconsin Administrative Code, and the rule's own examples come out the same. We have not found an official online calculator to compare.",
+    scheduleEffectiveDate: "2026-03-01",
+  },
   { code: "MI", name: "Michigan", status: "planned", tile: [6, 2], modelKey: "income_shares" },
   {
     code: "NY",
