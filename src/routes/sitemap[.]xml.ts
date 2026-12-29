@@ -20,15 +20,26 @@ export const Route = createFileRoute("/sitemap.xml")({
           priority: e.priority,
         }));
 
+        // Washington's walkthrough is on its calculator page.
+        const guideEntries: SitemapEntry[] = STATE_SITEMAP_ENTRIES.flatMap(({ path }) => [
+          { path: `${path}/about`, changefreq: "monthly" as const, priority: "0.5" },
+          ...(path === "/wa"
+            ? []
+            : [
+                { path: `${path}/how-it-works`, changefreq: "monthly" as const, priority: "0.7" },
+                {
+                  path: `${path}/how-it-works/income`,
+                  changefreq: "monthly" as const,
+                  priority: "0.6",
+                },
+              ]),
+        ]);
+
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           ...stateEntries,
-          { path: "/tn/how-it-works", changefreq: "monthly", priority: "0.7" },
-          { path: "/tn/about", changefreq: "monthly", priority: "0.5" },
+          ...guideEntries,
           { path: "/tn/why-we-built-this", changefreq: "monthly", priority: "0.6" },
-
-          { path: "/ms/how-it-works", changefreq: "monthly", priority: "0.7" },
-          { path: "/ms/about", changefreq: "monthly", priority: "0.5" },
         ];
 
         const urls = entries.map((e) =>

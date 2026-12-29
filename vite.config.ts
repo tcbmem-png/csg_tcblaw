@@ -18,6 +18,8 @@ export default defineConfig({
       // emit static HTML for every internally-linked content page.
       spa: { enabled: true },
       prerender: { enabled: true, crawlLinks: true },
+      // Nothing links to the sitemap, so the crawl misses it.
+      pages: [{ path: "/sitemap.xml" }],
     }),
     viteReact(),
   ],
