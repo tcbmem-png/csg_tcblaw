@@ -1,14 +1,7 @@
-import {
-  STATES,
-  modelLabel,
-  type StateEntry,
-  type StateModel,
-} from "@/lib/states";
+import { STATES, modelLabel, type StateEntry, type StateModel } from "@/lib/states";
 
 function group(status: StateEntry["status"]) {
-  return STATES.filter((s) => s.status === status).sort((a, b) =>
-    a.name.localeCompare(b.name),
-  );
+  return STATES.filter((s) => s.status === status).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 const MODEL_ORDER: StateModel[] = ["income_shares", "percentage", "melson"];
@@ -26,12 +19,12 @@ export function StateList() {
   return (
     <div className="space-y-8">
       <Section title="Available now" count={available.length}>
-        <ul className="space-y-3">
+        <ul className="space-y-3 md:columns-2 md:gap-14">
           {available.map((s) => {
             const corrected = !!s.correction;
             const inVerification = s.verifyStatus === "in_verification";
             return (
-              <li key={s.code} className="text-sm">
+              <li key={s.code} className="break-inside-avoid text-sm">
                 <a
                   href={s.route!}
                   className="font-medium text-primary underline decoration-rule underline-offset-2 hover:decoration-primary"
@@ -40,9 +33,7 @@ export function StateList() {
                 </a>
                 <span className="text-ink/80"> — {modelLabel(s)}</span>
                 {s.cite && (
-                  <span className="ml-1 font-mono text-xs text-muted-foreground">
-                    ({s.cite})
-                  </span>
+                  <span className="ml-1 font-mono text-xs text-muted-foreground">({s.cite})</span>
                 )}
                 {inVerification && (
                   <span className="ml-2 inline-flex items-center gap-1 align-middle font-mono text-[10px] uppercase tracking-widest text-primary">
@@ -113,8 +104,7 @@ function Section({
   return (
     <div>
       <h3 className="font-mono text-[10px] uppercase tracking-widest text-primary">
-        {title}{" "}
-        <span className="text-muted-foreground">({count})</span>
+        {title} <span className="text-muted-foreground">({count})</span>
       </h3>
       <div className="mt-3">{children}</div>
     </div>
