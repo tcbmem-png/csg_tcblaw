@@ -93,7 +93,17 @@ export const STATES: StateEntry[] = [
   { code: "MN", name: "Minnesota", status: "planned", tile: [4, 2], modelKey: "income_shares" },
   { code: "WI", name: "Wisconsin", status: "planned", tile: [5, 2], modelKey: "percentage" },
   { code: "MI", name: "Michigan", status: "planned", tile: [6, 2], modelKey: "income_shares" },
-  { code: "NY", name: "New York", status: "planned", tile: [8, 2], modelKey: "percentage" },
+  {
+    code: "NY",
+    name: "New York",
+    model: "Percentage of Combined Income",
+    cite: "Family Court Act § 413",
+    status: "available",
+    route: "/ny",
+    tile: [8, 2],
+    modelKey: "percentage",
+    scheduleEffectiveDate: "2026-03-01",
+  },
   { code: "MA", name: "Massachusetts", status: "planned", tile: [9, 2], modelKey: "income_shares" },
   { code: "RI", name: "Rhode Island", status: "planned", tile: [10, 2], modelKey: "income_shares" },
 

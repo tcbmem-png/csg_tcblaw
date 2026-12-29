@@ -1,10 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  STATES,
-  STATE_SITEMAP_ENTRIES,
-  detectState,
-  getStateByCode,
-} from "@/lib/states";
+import { STATES, STATE_SITEMAP_ENTRIES, detectState, getStateByCode } from "@/lib/states";
 
 describe("states registry", () => {
   it("contains exactly 50 entries", () => {
@@ -62,7 +57,8 @@ describe("STATE_SITEMAP_ENTRIES", () => {
     for (const p of ["/tn", "/ms", "/ar", "/la", "/al", "/fl", "/ga"]) {
       expect(paths).toContain(p);
     }
-    expect(paths).not.toContain("/ny");
+    for (const s of STATES.filter((s) => s.status === "planned"))
+      expect(paths).not.toContain(`/${s.code.toLowerCase()}`);
     expect(STATE_SITEMAP_ENTRIES).toHaveLength(
       STATES.filter((s) => s.status === "available").length,
     );
