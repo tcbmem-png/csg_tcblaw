@@ -271,7 +271,18 @@ export const STATES: StateEntry[] = [
       "The schedule and rules here come straight from the Code of Virginia. We found no official Virginia calculator to compare against, so the results have not been matched to a state tool yet.",
     scheduleEffectiveDate: "2025-07-01",
   },
-  { code: "MD", name: "Maryland", status: "planned", tile: [8, 4], modelKey: "income_shares" },
+  {
+    code: "MD",
+    name: "Maryland",
+    model: "Income Shares Model",
+    cite: "Md. Code, Family Law § 12-204",
+    status: "available",
+    route: "/md",
+    tile: [8, 4],
+    modelKey: "income_shares",
+    reviewNote: "Checked against the state's own calculator on 56 made-up families.",
+    scheduleEffectiveDate: "2022-07-01",
+  },
   { code: "DE", name: "Delaware", status: "planned", tile: [9, 4], modelKey: "melson" },
 
   // Row 5
