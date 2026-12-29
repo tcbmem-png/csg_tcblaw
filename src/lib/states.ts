@@ -224,7 +224,20 @@ export const STATES: StateEntry[] = [
     reviewNote: "Checked against the state's own calculator on 54 made-up families.",
     scheduleEffectiveDate: "2026-07-01",
   },
-  { code: "IA", name: "Iowa", status: "planned", tile: [4, 3], modelKey: "income_shares" },
+  {
+    code: "IA",
+    name: "Iowa",
+    model: "Income Shares Model",
+    cite: "Iowa Ct. R. ch. 9",
+    status: "available",
+    route: "/ia",
+    tile: [4, 3],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "Two copies of the court's schedule agree, and the math follows the rule's own worksheets. We have not found an official online calculator to compare.",
+    scheduleEffectiveDate: "2026-01-01",
+  },
   { code: "IL", name: "Illinois", status: "planned", tile: [5, 3], modelKey: "income_shares" },
   {
     code: "IN",
