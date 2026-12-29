@@ -76,7 +76,19 @@ export const STATES: StateEntry[] = [
       "The formula comes straight from Civil Rule 90.3 and the court's own forms. We have not compared results with the state's calculator yet.",
     scheduleEffectiveDate: "2023-10-16",
   },
-  { code: "ME", name: "Maine", status: "planned", tile: [10, 0], modelKey: "income_shares" },
+  {
+    code: "ME",
+    name: "Maine",
+    model: "Income Shares Model",
+    cite: "19-A M.R.S. §§ 2001 to 2012",
+    status: "available",
+    route: "/me",
+    tile: [10, 0],
+    modelKey: "income_shares",
+    reviewNote:
+      "Matches the state's worksheet page on 75 of 76 made-up families. That page can use a higher low-income amount than the statute allows, so this page uses the lower one and shows both.",
+    scheduleEffectiveDate: "2023-01-01",
+  },
 
   // Row 1
   {
