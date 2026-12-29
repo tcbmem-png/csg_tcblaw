@@ -1,0 +1,901 @@
+[
+  {
+    "id": "KY-01",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3050,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 461.46,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "5,050 reads the 5,100 row."
+  },
+  {
+    "id": "KY-02",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3020,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 452.1,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-03",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3049.99,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 453.6,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "5,049.99 reads the 5,000 row."
+  },
+  {
+    "id": "KY-04",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3080,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 462.98,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-05",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 148,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Reserve: at the $1,100 limit."
+  },
+  {
+    "id": "KY-06",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1101,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 169.91,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "One dollar over the limit."
+  },
+  {
+    "id": "KY-07",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1250,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 284.89,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Reserve gives 312; the ordinary amount is lower."
+  },
+  {
+    "id": "KY-08",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1300,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 292.64,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-09",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 800,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 60,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Minimum."
+  },
+  {
+    "id": "KY-10",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 6000,
+      "parentBGrossMonthly": 100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 60,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-11",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 0,
+      "parentBGrossMonthly": 4000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 1102,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-12",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 265,
+      "parentBDays": 100
+    },
+    "expected": {
+      "allInMonthly": 337.95,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-13",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5
+    },
+    "expected": {
+      "allInMonthly": 110.3,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-14",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 2000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5
+    },
+    "expected": {
+      "allInMonthly": 110.3,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "Equal time: the higher earner pays."
+  },
+  {
+    "id": "KY-15",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 245,
+      "parentBDays": 120,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "health_insurance",
+          "monthly": 50,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 100,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 705.69,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "The credit is taken on the table amount only."
+  },
+  {
+    "id": "KY-16",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 245,
+      "parentBDays": 120
+    },
+    "expected": {
+      "allInMonthly": 39.94,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Reserve gives 148; the credited amount is lower, and under $60."
+  },
+  {
+    "id": "KY-17",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 9000,
+      "parentBGrossMonthly": 1100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 245,
+      "parentBDays": 120
+    },
+    "expected": {
+      "allInMonthly": 0,
+      "allInDirection": "none"
+    },
+    "notes": "The state calculator shows -105.98 for the month."
+  },
+  {
+    "id": "KY-18",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 6000,
+      "parentBGrossMonthly": 900,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 200,
+      "parentBDays": 165
+    },
+    "expected": {
+      "allInMonthly": 0,
+      "allInDirection": "none"
+    },
+    "notes": "The state calculator shows -261.87 for the month."
+  },
+  {
+    "id": "KY-19",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 120,
+      "parentBDays": 245
+    },
+    "expected": {
+      "allInMonthly": 146.44,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "KY-20",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 2000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5
+    },
+    "expected": {
+      "allInMonthly": 0,
+      "allInDirection": "none"
+    }
+  },
+  {
+    "id": "KY-21",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 4000,
+      "parentBGrossMonthly": 2000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 200,
+      "parentBDays": 165
+    },
+    "expected": {
+      "allInMonthly": 104.4,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "Credit larger than the share: the other parent pays."
+  },
+  {
+    "id": "KY-22",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 2000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 100,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 10.3,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "KY-23",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 100,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 310.3,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-24",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5
+    },
+    "expected": {
+      "allInMonthly": 155.25,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "KY-25",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "health_insurance",
+          "monthly": 50,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 100,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 931.8,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-26",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2000,
+      "parentBGrossMonthly": 3000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 600,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 900,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 61.8,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-27",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2500,
+      "parentBGrossMonthly": 4000,
+      "parentADeductionsMonthly": 300,
+      "parentBDeductionsMonthly": 550,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 724.65,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Maintenance and prior-born support off each side."
+  },
+  {
+    "id": "KY-28",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 6,
+      "parentAGrossMonthly": 16000,
+      "parentBGrossMonthly": 15000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 2087.98,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Above the table: the $30,000 row."
+  },
+  {
+    "id": "KY-29",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 6,
+      "parentAGrossMonthly": 4000,
+      "parentBGrossMonthly": 4000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 1138,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Run with seven children; the table column is six or more."
+  },
+  {
+    "id": "KY-30",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 100,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 300,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 255.2,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "Reserve plus the share of add-ons."
+  },
+  {
+    "id": "KY-31",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 9000,
+      "parentBGrossMonthly": 1100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 300,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 153.04,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-32",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 1000,
+      "parentBGrossMonthly": 1000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 85,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-33",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 5000,
+      "parentBGrossMonthly": 1400,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 323.89,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-34",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 6000,
+      "parentBGrossMonthly": 100,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 300,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 60,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-35",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 800,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 300,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 60,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-36",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 0,
+      "parentBGrossMonthly": 4000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 200,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 1050,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "All of the income: the premium comes off gross."
+  },
+  {
+    "id": "KY-37",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 0,
+      "parentBGrossMonthly": 1050,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 100,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 85,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-38",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 4000,
+      "parentBGrossMonthly": 2000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 200,
+      "parentBDays": 165,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 300,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 4.5,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "KY-39",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 1500,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 245,
+      "parentBDays": 120
+    },
+    "expected": {
+      "allInMonthly": 87.81,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-40",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 1100,
+      "parentBGrossMonthly": 1000,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 182.5,
+      "parentBDays": 182.5
+    },
+    "expected": {
+      "allInMonthly": 8.09,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "KY-41",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 3200,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "custom",
+      "arpForStandard": "parent_b",
+      "parentADays": 220,
+      "parentBDays": 145
+    },
+    "expected": {
+      "allInMonthly": 178.08,
+      "allInDirection": "parent_b_to_a"
+    }
+  },
+  {
+    "id": "KY-42",
+    "source": "Commonwealth of Kentucky child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 7000,
+      "parentBGrossMonthly": 1400,
+      "parentADeductionsMonthly": 0,
+      "parentBDeductionsMonthly": 0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 169.0,
+      "allInDirection": "parent_b_to_a"
+    }
+  }
+]

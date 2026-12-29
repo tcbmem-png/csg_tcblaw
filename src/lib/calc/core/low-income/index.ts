@@ -14,6 +14,7 @@ import { economicIncentiveReserve } from "./economic-incentive-reserve";
 import { povertyGuidelineReserve } from "./poverty-guideline-reserve";
 import { lowIncomeDeviationTable } from "./low-income-deviation-table";
 import { obligorNetReserve } from "./obligor-net-reserve";
+import { payorAloneLesser } from "./payor-alone-lesser";
 import { statutoryMinimum } from "./statutory-minimum";
 
 export const LOW_INCOME_STRATEGIES = {
@@ -30,6 +31,8 @@ export const LOW_INCOME_STRATEGIES = {
   low_income_deviation_table: lowIncomeDeviationTable,
   // WA's 45%-cap + obligor-net SSR + $50/child minimum (RCW 26.19.065).
   obligor_net_reserve: obligorNetReserve,
+  // KY's lesser-of reserve on the payor's income alone (KRS 403.212(5)).
+  payor_alone_lesser: payorAloneLesser,
   // VA's presumptive minimum after add-ons (Va. Code § 20-108.2(B)).
   statutory_minimum: statutoryMinimum,
 } as const;
@@ -52,5 +55,7 @@ export type {
 } from "./low-income-deviation-table";
 export { obligorNetReserve } from "./obligor-net-reserve";
 export type { ObligorNetReserveParams } from "./obligor-net-reserve";
+export { payorAloneLesser } from "./payor-alone-lesser";
+export type { PayorAloneLesserParams } from "./payor-alone-lesser";
 export { statutoryMinimum } from "./statutory-minimum";
 export type { StatutoryMinimumParams } from "./statutory-minimum";
