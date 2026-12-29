@@ -160,11 +160,11 @@ export function OhCalculator() {
   const [care, setCare] = useState<CareForm[]>([]);
   const [credits, setCredits] = useState("");
 
-  const r = useMemo(() => {
+  const { r, old } = useMemo(() => {
     const list: OhCare[] = care
       .slice(0, children)
       .map((c) => ({ age: c.age, a: num(c.a), b: num(c.b) }));
-    return calculateOh({
+    const family = {
       a: toParent(a),
       b: toParent(b),
       children,
@@ -173,7 +173,8 @@ export function OhCalculator() {
       derivative: num(derivative),
       care: list,
       credits: credits.trim() ? num(credits) : undefined,
-    });
+    };
+    return { r: calculateOh(family), old: calculateOh({ ...family, oldCredits: true }) };
   }, [a, b, children, payer, ninety, derivative, care, credits]);
 
   const ready = num(a.gross) + num(b.gross) > 0;
@@ -327,7 +328,7 @@ export function OhCalculator() {
                 {care.length > 0 && (
                   <Money
                     label="Child care tax credits, yearly"
-                    hint={`Left blank, ${money(r.credits)}, the way the state's calculator figures them. It uses older federal rates.`}
+                    hint={`Left blank, ${money(r.credits)} under current law. A parent who owes little tax may get less.`}
                     value={credits}
                     set={setCredits}
                   />
@@ -365,6 +366,12 @@ export function OhCalculator() {
                   <p className="mt-1 text-sm font-medium text-primary">
                     {r.total > 0 ? `${parent} pays ${name(other(payer))}` : "No support owed"}
                   </p>
+                  {old.total !== r.total && (
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      The state's calculator would show {money(old.total)}. It uses child care
+                      credit rates from before 2026.
+                    </p>
+                  )}
                 </>
               )}
             </div>
