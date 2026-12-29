@@ -38,6 +38,10 @@ function AlabamaCalculatorPage() {
         modelLabel: "Income Shares Model",
         cite: "Rule 32, Ala. R. Jud. Admin.",
         effectiveDate: AL_SCHEDULE_EFFECTIVE_DATE,
+        incomeDeduction: {
+          label: "child support and periodic alimony already paid",
+          cite: "Ala. R. Jud. Admin. 32(B)(6) and (C)(1)",
+        },
         parentingNote:
           "For shared 50/50 physical custody (Form CS-42-S, Rule 32(C)(7)), Alabama multiplies the basic obligation by 1.5, credits each parent half, and the higher-share parent pays the difference — and the self-support reserve and $50 minimum do not apply. Alabama has no overnight band; sub-50/50 parenting time substantially in excess of customary is a discretionary deviation, not a formula.",
       }}

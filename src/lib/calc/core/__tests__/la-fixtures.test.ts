@@ -51,8 +51,8 @@ describe("LA fixtures reproduce through the generic income-shares core", () => {
     }
   >;
 
-  it("loaded all 10 LA fixtures", () => {
-    expect(fixtures.length).toBe(10);
+  it("loaded all 12 LA fixtures", () => {
+    expect(fixtures.length).toBe(12);
   });
 
   for (const fx of fixtures) {

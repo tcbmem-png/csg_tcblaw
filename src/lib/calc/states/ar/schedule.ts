@@ -1,6 +1,6 @@
 // Arkansas Monthly Family Support Chart of Basic Child Support Obligations.
 // Source: Arkansas AOC official chart (Admin. Order No. 10, Income Shares, eff. 2020-07-01,
-//   as amended 2022-04-14): https://www.arcourts.gov/sites/default/files/formatted-files/monthly-family-support-chart-req-july-2020.pdf
+//   as amended 2022-10-06, 2022 Ark. 185): https://www.arcourts.gov/sites/default/files/formatted-files/monthly-family-support-chart-req-july-2020.pdf
 // Digitized & primary-source verified 2026-06-14 (see CSG/01_States/AR/AR_StateSpec_NOTES.md).
 // Generated from AR_StateSpec.json schedule.rows — do not hand-edit.
 //

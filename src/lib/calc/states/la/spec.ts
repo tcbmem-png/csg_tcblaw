@@ -4,8 +4,9 @@
  * lastVerified 2026-06-14); primary-source verified — not re-derived.
  *
  * LA specifics, all handled by registered core pieces:
- *  - schedule lookup snaps to the nearest $50 row (convention "nearest_50",
- *    shared with AL); the final order rounds half_up — two separate steps.
+ *  - between two schedule rows the obligation is worked out proportionally
+ *    (R.S. 9:315.13(B)). The DCFS worksheet does the same: $7,030, 1 child
+ *    gives $1,129.40 (run live December 29, 2026).
  *  - shared custody (9:315.9): the shared_custody_cross_multiply strategy with
  *    multiplier 1.5, qualitative trigger, cross_multiply_time_share credit, and
  *    a CEILING (capped at the obligor's domiciliary amount — 9:315.9(A)(7)).
@@ -29,10 +30,10 @@ export const LA_SCHEDULE_CONFIG: IncomeShareScheduleConfig = {
   rows: LA_BCSO_SCHEDULE,
   maxChildren: LA_SCHEDULE_MAX_CHILDREN,
   cap: LA_SCHEDULE_CAP,
-  // La. R.S. 9:315.13(B)(1) / Falterman: above $50,000 the highest tabulated
+  // La. R.S. 9:315.13(C)(1) / Falterman: above $50,000 the highest tabulated
   // amount is a floor; additions are discretionary on needs findings.
   aboveCap: { behavior: "discretionary_floor" },
-  convention: "nearest_50",
+  convention: "interpolate_linear",
 };
 
 const LA_PARENTING_PARAMS: SharedCustodyCrossMultiplyParams = {

@@ -5,7 +5,7 @@
  * primary-source verified — not re-derived here.
  *
  * Arkansas Supreme Court Administrative Order No. 10 (Income Shares, eff.
- * 2020-07-01, amended 2022-04-14); Ark. Code Ann. § 9-12-312, §§ 9-14-101 et seq.
+ * 2020-07-01, amended 2022-10-06, 2022 Ark. 185); Ark. Code Ann. § 9-12-312, §§ 9-14-101 et seq.
  *
  * Three AR specifics, all handled by registered core pieces:
  *  - schedule lookup rounds DOWN to the $50 row (convention "round_down"); the

@@ -32,8 +32,16 @@
       "parentingType": "standard",
       "arpForStandard": "parent_a",
       "addOns": [
-        { "id": "health_insurance", "monthly": 200, "paidBy": "parent_b" },
-        { "id": "work_related_childcare", "monthly": 400, "paidBy": "parent_b" }
+        {
+          "id": "health_insurance",
+          "monthly": 200,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_b"
+        }
       ]
     },
     "expected": {
@@ -58,8 +66,16 @@
       "parentingType": "standard",
       "arpForStandard": "parent_a",
       "addOns": [
-        { "id": "health_insurance", "monthly": 200, "paidBy": "parent_b" },
-        { "id": "work_related_childcare", "monthly": 400, "paidBy": "parent_b" }
+        {
+          "id": "health_insurance",
+          "monthly": 200,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_b"
+        }
       ]
     },
     "expected": {
@@ -172,9 +188,21 @@
       "parentingType": "standard",
       "arpForStandard": "parent_a",
       "addOns": [
-        { "id": "health_insurance", "monthly": 300, "paidBy": "parent_b" },
-        { "id": "work_related_childcare", "monthly": 500, "paidBy": "parent_b" },
-        { "id": "uninsured_medical", "monthly": 200, "paidBy": "parent_b" }
+        {
+          "id": "health_insurance",
+          "monthly": 300,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 500,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "uninsured_medical",
+          "monthly": 200,
+          "paidBy": "parent_b"
+        }
       ]
     },
     "expected": {
@@ -199,7 +227,11 @@
       "parentingType": "standard",
       "arpForStandard": "parent_a",
       "directDeviations": [
-        { "id": "other_household_dependents", "amount": 150, "direction": "decrease" }
+        {
+          "id": "other_household_dependents",
+          "amount": 150,
+          "direction": "decrease"
+        }
       ]
     },
     "expected": {
@@ -215,6 +247,51 @@
     }
   },
   {
+    "id": "LA-between-rows",
+    "source": "LIVE DCFS worksheet, run 2026-12-29: Worksheet A, 4030/3000, 1 child: basic 1129.40, order 647.49.",
+    "notes": "Between-row income, R.S. 9:315.13(B).",
+    "inputs": {
+      "parentAGrossMonthly": 4030,
+      "parentBGrossMonthly": 3000,
+      "numChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "combinedAGI": 7030,
+      "piA": 0.5733,
+      "bcso": 1129.4,
+      "allInMonthly": 647.49,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "LA-shared-45-55-childcare",
+    "source": "LIVE DCFS worksheet, run 2026-12-29: Worksheet B, 5020/3010, 2 children, 45/55, B pays 400 childcare: basic 1849.20, order 736.05.",
+    "notes": "Between-row income, R.S. 9:315.13(B).",
+    "inputs": {
+      "parentAGrossMonthly": 5020,
+      "parentBGrossMonthly": 3010,
+      "numChildren": 2,
+      "parentingType": "equal",
+      "parentADays": 45,
+      "parentBDays": 55,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "combinedAGI": 8030,
+      "bcso": 1849.2,
+      "allInMonthly": 736.05,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
     "id": "LA-split-custody",
     "deferred": true,
     "source": "DEFERRED (notUiExposed): split custody (9:315.10) is not exposed in the UI and the DCFS OBWS has no split mode, so there is no live oracle to re-pin against.",
@@ -224,7 +301,10 @@
       "parentBGrossMonthly": 3000,
       "numChildren": 3,
       "parentingType": "standard",
-      "splitCustody": { "parentAChildren": 1, "parentBChildren": 2 }
+      "splitCustody": {
+        "parentAChildren": 1,
+        "parentBChildren": 2
+      }
     },
     "expected": {
       "combinedAGI": 9000,
