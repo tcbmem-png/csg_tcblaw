@@ -13,6 +13,7 @@ import { Route as WyRouteImport } from './routes/wy'
 import { Route as WvRouteImport } from './routes/wv'
 import { Route as WiRouteImport } from './routes/wi'
 import { Route as WaRouteImport } from './routes/wa'
+import { Route as VtRouteImport } from './routes/vt'
 import { Route as VaRouteImport } from './routes/va'
 import { Route as UtRouteImport } from './routes/ut'
 import { Route as TxRouteImport } from './routes/tx'
@@ -67,6 +68,8 @@ import { Route as WvAboutRouteImport } from './routes/wv_.about'
 import { Route as WiHowItWorksRouteImport } from './routes/wi_.how-it-works'
 import { Route as WiAboutRouteImport } from './routes/wi_.about'
 import { Route as WaAboutRouteImport } from './routes/wa_.about'
+import { Route as VtHowItWorksRouteImport } from './routes/vt_.how-it-works'
+import { Route as VtAboutRouteImport } from './routes/vt_.about'
 import { Route as VaHowItWorksRouteImport } from './routes/va_.how-it-works'
 import { Route as VaAboutRouteImport } from './routes/va_.about'
 import { Route as UtHowItWorksRouteImport } from './routes/ut_.how-it-works'
@@ -153,6 +156,7 @@ import { Route as AkAboutRouteImport } from './routes/ak_.about'
 import { Route as WyHowItWorksIncomeRouteImport } from './routes/wy_.how-it-works_.income'
 import { Route as WvHowItWorksIncomeRouteImport } from './routes/wv_.how-it-works_.income'
 import { Route as WiHowItWorksIncomeRouteImport } from './routes/wi_.how-it-works_.income'
+import { Route as VtHowItWorksIncomeRouteImport } from './routes/vt_.how-it-works_.income'
 import { Route as VaHowItWorksIncomeRouteImport } from './routes/va_.how-it-works_.income'
 import { Route as UtHowItWorksIncomeRouteImport } from './routes/ut_.how-it-works_.income'
 import { Route as TxHowItWorksIncomeRouteImport } from './routes/tx_.how-it-works_.income'
@@ -213,6 +217,11 @@ const WiRoute = WiRouteImport.update({
 const WaRoute = WaRouteImport.update({
   id: '/wa',
   path: '/wa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VtRoute = VtRouteImport.update({
+  id: '/vt',
+  path: '/vt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VaRoute = VaRouteImport.update({
@@ -483,6 +492,16 @@ const WiAboutRoute = WiAboutRouteImport.update({
 const WaAboutRoute = WaAboutRouteImport.update({
   id: '/wa_/about',
   path: '/wa/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VtHowItWorksRoute = VtHowItWorksRouteImport.update({
+  id: '/vt_/how-it-works',
+  path: '/vt/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VtAboutRoute = VtAboutRouteImport.update({
+  id: '/vt_/about',
+  path: '/vt/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VaHowItWorksRoute = VaHowItWorksRouteImport.update({
@@ -915,6 +934,11 @@ const WiHowItWorksIncomeRoute = WiHowItWorksIncomeRouteImport.update({
   path: '/wi/how-it-works/income',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VtHowItWorksIncomeRoute = VtHowItWorksIncomeRouteImport.update({
+  id: '/vt_/how-it-works_/income',
+  path: '/vt/how-it-works/income',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VaHowItWorksIncomeRoute = VaHowItWorksIncomeRouteImport.update({
   id: '/va_/how-it-works_/income',
   path: '/va/how-it-works/income',
@@ -1169,6 +1193,7 @@ export interface FileRoutesByFullPath {
   '/tx': typeof TxRoute
   '/ut': typeof UtRoute
   '/va': typeof VaRoute
+  '/vt': typeof VtRoute
   '/wa': typeof WaRoute
   '/wi': typeof WiRoute
   '/wv': typeof WvRoute
@@ -1256,6 +1281,8 @@ export interface FileRoutesByFullPath {
   '/ut/how-it-works': typeof UtHowItWorksRoute
   '/va/about': typeof VaAboutRoute
   '/va/how-it-works': typeof VaHowItWorksRoute
+  '/vt/about': typeof VtAboutRoute
+  '/vt/how-it-works': typeof VtHowItWorksRoute
   '/wa/about': typeof WaAboutRoute
   '/wi/about': typeof WiAboutRoute
   '/wi/how-it-works': typeof WiHowItWorksRoute
@@ -1304,6 +1331,7 @@ export interface FileRoutesByFullPath {
   '/tx/how-it-works/income': typeof TxHowItWorksIncomeRoute
   '/ut/how-it-works/income': typeof UtHowItWorksIncomeRoute
   '/va/how-it-works/income': typeof VaHowItWorksIncomeRoute
+  '/vt/how-it-works/income': typeof VtHowItWorksIncomeRoute
   '/wi/how-it-works/income': typeof WiHowItWorksIncomeRoute
   '/wv/how-it-works/income': typeof WvHowItWorksIncomeRoute
   '/wy/how-it-works/income': typeof WyHowItWorksIncomeRoute
@@ -1356,6 +1384,7 @@ export interface FileRoutesByTo {
   '/tx': typeof TxRoute
   '/ut': typeof UtRoute
   '/va': typeof VaRoute
+  '/vt': typeof VtRoute
   '/wa': typeof WaRoute
   '/wi': typeof WiRoute
   '/wv': typeof WvRoute
@@ -1443,6 +1472,8 @@ export interface FileRoutesByTo {
   '/ut/how-it-works': typeof UtHowItWorksRoute
   '/va/about': typeof VaAboutRoute
   '/va/how-it-works': typeof VaHowItWorksRoute
+  '/vt/about': typeof VtAboutRoute
+  '/vt/how-it-works': typeof VtHowItWorksRoute
   '/wa/about': typeof WaAboutRoute
   '/wi/about': typeof WiAboutRoute
   '/wi/how-it-works': typeof WiHowItWorksRoute
@@ -1491,6 +1522,7 @@ export interface FileRoutesByTo {
   '/tx/how-it-works/income': typeof TxHowItWorksIncomeRoute
   '/ut/how-it-works/income': typeof UtHowItWorksIncomeRoute
   '/va/how-it-works/income': typeof VaHowItWorksIncomeRoute
+  '/vt/how-it-works/income': typeof VtHowItWorksIncomeRoute
   '/wi/how-it-works/income': typeof WiHowItWorksIncomeRoute
   '/wv/how-it-works/income': typeof WvHowItWorksIncomeRoute
   '/wy/how-it-works/income': typeof WyHowItWorksIncomeRoute
@@ -1544,6 +1576,7 @@ export interface FileRoutesById {
   '/tx': typeof TxRoute
   '/ut': typeof UtRoute
   '/va': typeof VaRoute
+  '/vt': typeof VtRoute
   '/wa': typeof WaRoute
   '/wi': typeof WiRoute
   '/wv': typeof WvRoute
@@ -1631,6 +1664,8 @@ export interface FileRoutesById {
   '/ut_/how-it-works': typeof UtHowItWorksRoute
   '/va_/about': typeof VaAboutRoute
   '/va_/how-it-works': typeof VaHowItWorksRoute
+  '/vt_/about': typeof VtAboutRoute
+  '/vt_/how-it-works': typeof VtHowItWorksRoute
   '/wa_/about': typeof WaAboutRoute
   '/wi_/about': typeof WiAboutRoute
   '/wi_/how-it-works': typeof WiHowItWorksRoute
@@ -1679,6 +1714,7 @@ export interface FileRoutesById {
   '/tx_/how-it-works_/income': typeof TxHowItWorksIncomeRoute
   '/ut_/how-it-works_/income': typeof UtHowItWorksIncomeRoute
   '/va_/how-it-works_/income': typeof VaHowItWorksIncomeRoute
+  '/vt_/how-it-works_/income': typeof VtHowItWorksIncomeRoute
   '/wi_/how-it-works_/income': typeof WiHowItWorksIncomeRoute
   '/wv_/how-it-works_/income': typeof WvHowItWorksIncomeRoute
   '/wy_/how-it-works_/income': typeof WyHowItWorksIncomeRoute
@@ -1733,6 +1769,7 @@ export interface FileRouteTypes {
     | '/tx'
     | '/ut'
     | '/va'
+    | '/vt'
     | '/wa'
     | '/wi'
     | '/wv'
@@ -1820,6 +1857,8 @@ export interface FileRouteTypes {
     | '/ut/how-it-works'
     | '/va/about'
     | '/va/how-it-works'
+    | '/vt/about'
+    | '/vt/how-it-works'
     | '/wa/about'
     | '/wi/about'
     | '/wi/how-it-works'
@@ -1868,6 +1907,7 @@ export interface FileRouteTypes {
     | '/tx/how-it-works/income'
     | '/ut/how-it-works/income'
     | '/va/how-it-works/income'
+    | '/vt/how-it-works/income'
     | '/wi/how-it-works/income'
     | '/wv/how-it-works/income'
     | '/wy/how-it-works/income'
@@ -1920,6 +1960,7 @@ export interface FileRouteTypes {
     | '/tx'
     | '/ut'
     | '/va'
+    | '/vt'
     | '/wa'
     | '/wi'
     | '/wv'
@@ -2007,6 +2048,8 @@ export interface FileRouteTypes {
     | '/ut/how-it-works'
     | '/va/about'
     | '/va/how-it-works'
+    | '/vt/about'
+    | '/vt/how-it-works'
     | '/wa/about'
     | '/wi/about'
     | '/wi/how-it-works'
@@ -2055,6 +2098,7 @@ export interface FileRouteTypes {
     | '/tx/how-it-works/income'
     | '/ut/how-it-works/income'
     | '/va/how-it-works/income'
+    | '/vt/how-it-works/income'
     | '/wi/how-it-works/income'
     | '/wv/how-it-works/income'
     | '/wy/how-it-works/income'
@@ -2107,6 +2151,7 @@ export interface FileRouteTypes {
     | '/tx'
     | '/ut'
     | '/va'
+    | '/vt'
     | '/wa'
     | '/wi'
     | '/wv'
@@ -2194,6 +2239,8 @@ export interface FileRouteTypes {
     | '/ut_/how-it-works'
     | '/va_/about'
     | '/va_/how-it-works'
+    | '/vt_/about'
+    | '/vt_/how-it-works'
     | '/wa_/about'
     | '/wi_/about'
     | '/wi_/how-it-works'
@@ -2242,6 +2289,7 @@ export interface FileRouteTypes {
     | '/tx_/how-it-works_/income'
     | '/ut_/how-it-works_/income'
     | '/va_/how-it-works_/income'
+    | '/vt_/how-it-works_/income'
     | '/wi_/how-it-works_/income'
     | '/wv_/how-it-works_/income'
     | '/wy_/how-it-works_/income'
@@ -2295,6 +2343,7 @@ export interface RootRouteChildren {
   TxRoute: typeof TxRoute
   UtRoute: typeof UtRoute
   VaRoute: typeof VaRoute
+  VtRoute: typeof VtRoute
   WaRoute: typeof WaRoute
   WiRoute: typeof WiRoute
   WvRoute: typeof WvRoute
@@ -2382,6 +2431,8 @@ export interface RootRouteChildren {
   UtHowItWorksRoute: typeof UtHowItWorksRoute
   VaAboutRoute: typeof VaAboutRoute
   VaHowItWorksRoute: typeof VaHowItWorksRoute
+  VtAboutRoute: typeof VtAboutRoute
+  VtHowItWorksRoute: typeof VtHowItWorksRoute
   WaAboutRoute: typeof WaAboutRoute
   WiAboutRoute: typeof WiAboutRoute
   WiHowItWorksRoute: typeof WiHowItWorksRoute
@@ -2430,6 +2481,7 @@ export interface RootRouteChildren {
   TxHowItWorksIncomeRoute: typeof TxHowItWorksIncomeRoute
   UtHowItWorksIncomeRoute: typeof UtHowItWorksIncomeRoute
   VaHowItWorksIncomeRoute: typeof VaHowItWorksIncomeRoute
+  VtHowItWorksIncomeRoute: typeof VtHowItWorksIncomeRoute
   WiHowItWorksIncomeRoute: typeof WiHowItWorksIncomeRoute
   WvHowItWorksIncomeRoute: typeof WvHowItWorksIncomeRoute
   WyHowItWorksIncomeRoute: typeof WyHowItWorksIncomeRoute
@@ -2463,6 +2515,13 @@ declare module '@tanstack/react-router' {
       path: '/wa'
       fullPath: '/wa'
       preLoaderRoute: typeof WaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vt': {
+      id: '/vt'
+      path: '/vt'
+      fullPath: '/vt'
+      preLoaderRoute: typeof VtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/va': {
@@ -2841,6 +2900,20 @@ declare module '@tanstack/react-router' {
       path: '/wa/about'
       fullPath: '/wa/about'
       preLoaderRoute: typeof WaAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vt_/how-it-works': {
+      id: '/vt_/how-it-works'
+      path: '/vt/how-it-works'
+      fullPath: '/vt/how-it-works'
+      preLoaderRoute: typeof VtHowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vt_/about': {
+      id: '/vt_/about'
+      path: '/vt/about'
+      fullPath: '/vt/about'
+      preLoaderRoute: typeof VtAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/va_/how-it-works': {
@@ -3445,6 +3518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WiHowItWorksIncomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vt_/how-it-works_/income': {
+      id: '/vt_/how-it-works_/income'
+      path: '/vt/how-it-works/income'
+      fullPath: '/vt/how-it-works/income'
+      preLoaderRoute: typeof VtHowItWorksIncomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/va_/how-it-works_/income': {
       id: '/va_/how-it-works_/income'
       path: '/va/how-it-works/income'
@@ -3783,6 +3863,7 @@ const rootRouteChildren: RootRouteChildren = {
   TxRoute: TxRoute,
   UtRoute: UtRoute,
   VaRoute: VaRoute,
+  VtRoute: VtRoute,
   WaRoute: WaRoute,
   WiRoute: WiRoute,
   WvRoute: WvRoute,
@@ -3870,6 +3951,8 @@ const rootRouteChildren: RootRouteChildren = {
   UtHowItWorksRoute: UtHowItWorksRoute,
   VaAboutRoute: VaAboutRoute,
   VaHowItWorksRoute: VaHowItWorksRoute,
+  VtAboutRoute: VtAboutRoute,
+  VtHowItWorksRoute: VtHowItWorksRoute,
   WaAboutRoute: WaAboutRoute,
   WiAboutRoute: WiAboutRoute,
   WiHowItWorksRoute: WiHowItWorksRoute,
@@ -3918,6 +4001,7 @@ const rootRouteChildren: RootRouteChildren = {
   TxHowItWorksIncomeRoute: TxHowItWorksIncomeRoute,
   UtHowItWorksIncomeRoute: UtHowItWorksIncomeRoute,
   VaHowItWorksIncomeRoute: VaHowItWorksIncomeRoute,
+  VtHowItWorksIncomeRoute: VtHowItWorksIncomeRoute,
   WiHowItWorksIncomeRoute: WiHowItWorksIncomeRoute,
   WvHowItWorksIncomeRoute: WvHowItWorksIncomeRoute,
   WyHowItWorksIncomeRoute: WyHowItWorksIncomeRoute,

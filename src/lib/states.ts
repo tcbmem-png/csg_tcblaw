@@ -79,7 +79,19 @@ export const STATES: StateEntry[] = [
   { code: "ME", name: "Maine", status: "planned", tile: [10, 0], modelKey: "income_shares" },
 
   // Row 1
-  { code: "VT", name: "Vermont", status: "planned", tile: [9, 1], modelKey: "income_shares" },
+  {
+    code: "VT",
+    name: "Vermont",
+    model: "Income Shares Model",
+    cite: "15 V.S.A. §§ 650 to 663",
+    status: "available",
+    route: "/vt",
+    tile: [9, 1],
+    modelKey: "income_shares",
+    reviewNote:
+      "Matches the state's calculator to the cent for 289 of 300 made-up families. In the other 11 that calculator goes below zero or skips the form's $50. The page also applies the § 657(c) limit, which it leaves out.",
+    scheduleEffectiveDate: "2024-01-02",
+  },
   {
     code: "NH",
     name: "New Hampshire",
