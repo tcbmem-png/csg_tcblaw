@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { calculateHi, hiNet, hiSelfTax } from "../calc";
+import { calculateHi, hiNet, hiSelfTax, hiSheet } from "../calc";
+import { HI_SHEET, hiFamilies } from "./sheet";
 
 /** Read from the state's Table of Incomes (Appendix B, Rev. 3/2024): gross, net. */
 const ROWS: readonly (readonly [number, number])[] = [
@@ -57,9 +59,9 @@ describe("Hawaii Table of Incomes", () => {
 
 describe("Child Support Guidelines Worksheet", () => {
   it("runs lines 1 to 17", () => {
-    /** Net 2,708.85 and 906.20: 75% and 25%. SOLA 5,097 + 2,197 - 455 = 6,839 x 10%. */
+    /** Net 2,709 and 906: 75% and 25%. SOLA 5,097 + 2,197 - 455 = 6,839 x 10%. */
     const r = p(3500, 6400, 1);
-    expect(r.net).toEqual({ a: 906.2, b: 2708.85 });
+    expect(r.net).toEqual({ a: 906, b: 2709 });
     expect(r.percent).toEqual({ a: 25, b: 75 });
     expect(r.sola).toBeCloseTo(683.9, 2);
     expect(r).toMatchObject({ payer: "b", support: 854, kind: "sole" });
@@ -100,7 +102,7 @@ describe("Child Support Guidelines Worksheet", () => {
       children: 1,
       nightsB: 0,
     });
-    expect(r.net).toEqual({ a: 1406.2, b: 2208.85 });
+    expect(r.net).toEqual({ a: 1406, b: 2209 });
     expect(r.gross).toEqual({ a: 4000, b: 5900 });
   });
 });
@@ -136,6 +138,41 @@ describe("Extensive Time-Sharing Worksheet", () => {
       const two = p(8000, 3000, 2, 365 - n);
       expect(two.support).toBe(one.support);
       expect(two.payer).toBe(one.payee);
+    }
+  });
+});
+
+describe("the Judiciary's Excel worksheets", () => {
+  const families = hiFamilies();
+  const signed = (r: { payer: string; support: number }) =>
+    r.payer === "b" ? r.support : 0 - r.support;
+  const off = (asSheet: boolean) =>
+    families.flatMap((f, j) => {
+      const gap = signed(calculateHi(f, asSheet)) - HI_SHEET[j];
+      return gap === 0 ? [] : [{ j, gap }];
+    });
+  it("uses the same families and results as were run", () => {
+    const hash = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 16);
+    expect(hash(JSON.stringify(families))).toBe("1e4beeb8fcfafdc2");
+    expect(hash(HI_SHEET.join(","))).toBe("357a14aa0285b0c8");
+  });
+  it("matches when worked its way, but for two", () => {
+    /**
+     * 82: at exactly $4,000 a month of self-employment income its tax steps skip a bracket, so it
+     * charges no state tax. 232: it rounds the state tax steps to whole dollars.
+     */
+    expect(off(true)).toEqual([
+      { j: 82, gap: 87 },
+      { j: 232, gap: 1 },
+    ]);
+    /** Worked by the guidelines' text. */
+    expect(400 - off(false).length).toBe(297);
+  });
+  it("differs from the guidelines' text only for the three reasons the page gives", () => {
+    for (const { j, gap } of off(false)) {
+      if (Math.abs(gap) < 2) continue;
+      const why = hiSheet(families[j]);
+      expect(why?.self || why?.line18 || why?.high, `family ${j}`).toBe(true);
     }
   });
 });

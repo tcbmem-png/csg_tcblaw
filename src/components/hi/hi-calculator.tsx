@@ -1,7 +1,7 @@
 /** Hawaii: Melson formula on the 2024 guidelines, with equal, extensive and split time. */
 import { useMemo, useState } from "react";
 import { ReviewBanner } from "@/components/review-banner";
-import { calculateHi, type HiParent } from "@/lib/calc/states/hi/calc";
+import { calculateHi, hiSheet, type HiInputs, type HiParent } from "@/lib/calc/states/hi/calc";
 
 const box =
   "mt-1 block w-full rounded border border-rule bg-background px-3 py-2 text-sm text-ink outline-none focus:border-primary";
@@ -151,17 +151,16 @@ export function HiCalculator() {
   const [split, setSplit] = useState(false);
   const [withA, setWithA] = useState(1);
 
-  const r = useMemo(
-    () =>
-      calculateHi({
-        a: toParent(a),
-        b: toParent(b),
-        children,
-        nightsB: num(nights),
-        splitA: split ? withA : undefined,
-      }),
-    [a, b, children, nights, split, withA],
-  );
+  const { r, sheet } = useMemo(() => {
+    const inputs: HiInputs = {
+      a: toParent(a),
+      b: toParent(b),
+      children,
+      nightsB: num(nights),
+      splitA: split ? withA : undefined,
+    };
+    return { r: calculateHi(inputs), sheet: hiSheet(inputs) };
+  }, [a, b, children, nights, split, withA]);
   const ready = r.gross.a + r.gross.b > 0;
   const me = r.payer;
   const who = name(me);
@@ -197,7 +196,7 @@ export function HiCalculator() {
       note:
         r.bound[low] === r.least
           ? `The minimum, $91 for each child.`
-          : r.bound[low] < r.share[low]
+          : r.bound[low] === r.net[low]
             ? "Held to this parent's net income."
             : undefined,
     },
@@ -339,6 +338,40 @@ export function HiCalculator() {
                 </>
               )}
             </div>
+            {ready && sheet && (
+              <div className="mt-4 rounded border border-rule bg-background p-3 text-xs text-muted-foreground">
+                <p className="text-sm font-medium text-ink">
+                  The Judiciary&apos;s Excel worksheet: {money(sheet.support)}
+                  {sheet.support > 0 && sheet.payer !== r.payer && `, paid by ${name(sheet.payer)}`}
+                </p>
+                <details className="mt-1">
+                  <summary className="cursor-pointer underline decoration-rule underline-offset-2">
+                    Why it differs
+                  </summary>
+                  <ul className="mt-2 list-disc space-y-1 pl-4">
+                    {sheet.self && (
+                      <li>
+                        Self-employment. It takes off half the self-employment tax, and uses
+                        after-tax income for the standard of living step. The guidelines take off
+                        all of the tax and use income before tax (§ III.D).
+                      </li>
+                    )}
+                    {sheet.line18 && (
+                      <li>
+                        Shared time. It leaves out the $91 a child the guidelines set as the least
+                        on line 18 (§ II.B.1.a).
+                      </li>
+                    )}
+                    {sheet.high && (
+                      <li>
+                        High income. It takes off no state tax on pay over $200,000 a year. The
+                        guidelines do (§ III.D.1.b).
+                      </li>
+                    )}
+                  </ul>
+                </details>
+              </div>
+            )}
             {ready && (
               <ol className="mt-4 divide-y divide-rule border-t border-rule text-sm">
                 {lines.map((s, i) => (
