@@ -239,7 +239,19 @@ export const STATES: StateEntry[] = [
       "Checked against the courts' own calculator on 50 made-up families. 48 match; 2 differ by $1 or $2 a week, where a parent's deductions exceed their income.",
     scheduleEffectiveDate: "2024-01-01",
   },
-  { code: "OH", name: "Ohio", status: "planned", tile: [7, 3], modelKey: "income_shares" },
+  {
+    code: "OH",
+    name: "Ohio",
+    model: "Income Shares Model",
+    cite: "Ohio R.C. Chapter 3119",
+    status: "available",
+    route: "/oh",
+    tile: [7, 3],
+    modelKey: "income_shares",
+    reviewNote:
+      "Checked against the state's calculator on 54 made-up families and 600 schedule rows.",
+    scheduleEffectiveDate: "2026-04-01",
+  },
   {
     code: "PA",
     name: "Pennsylvania",
