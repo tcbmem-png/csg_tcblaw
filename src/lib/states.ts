@@ -169,7 +169,18 @@ export const STATES: StateEntry[] = [
   { code: "RI", name: "Rhode Island", status: "planned", tile: [10, 2], modelKey: "income_shares" },
 
   // Row 3
-  { code: "OR", name: "Oregon", status: "planned", tile: [0, 3], modelKey: "income_shares" },
+  {
+    code: "OR",
+    name: "Oregon",
+    model: "Income Shares Model",
+    cite: "OAR ch. 137, div. 50",
+    status: "available",
+    route: "/or",
+    tile: [0, 3],
+    modelKey: "income_shares",
+    reviewNote: "Checked against the state's own calculator on 53 made-up families.",
+    scheduleEffectiveDate: "2026-07-01",
+  },
   {
     code: "NV",
     name: "Nevada",
