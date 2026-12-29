@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { detectState } from "@/lib/states";
+import { detectState, liveStateNames } from "@/lib/states";
 
 
 
@@ -89,8 +89,7 @@ export function SiteFooter() {
                 Open-source
               </a>{" "}
               implementations of state child support guidelines —
-              Tennessee, Mississippi, Arkansas, Alabama, Louisiana, Georgia,
-              and Florida, with more planned.
+              {liveStateNames()}, with more planned.
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-md border border-rule bg-background px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-ink">

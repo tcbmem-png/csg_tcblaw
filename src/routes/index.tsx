@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LIVE_STATES, liveStateNames } from "@/lib/states";
 import { StateTileMap } from "@/components/home/state-tile-map";
 import { StateList } from "@/components/home/state-list";
 
@@ -108,9 +109,8 @@ function Index() {
           </p>
           <div className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink/90">
             <p>
-              Across the seven states live today — Tennessee, Mississippi,
-              Arkansas, Alabama, Louisiana, Georgia, and Florida — the
-              official tools range from a macro-enabled Excel file that not
+              Across the {LIVE_STATES.length} states live today —{" "}
+              {liveStateNames()} — the official tools range from a macro-enabled Excel file that not
               every computer can run to mechanically simple calculations that
               rarely produce a shared worksheet a court can read. The law is
               on the books. Practitioners do excellent work. The tooling

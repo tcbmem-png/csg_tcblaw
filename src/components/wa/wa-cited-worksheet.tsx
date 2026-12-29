@@ -5,14 +5,14 @@
  * confirm each figure against Washington's own open WSCSS calculator.
  *
  * Presentational only: it renders a WaWorksheetModel (built from the byte-checked
- * engine). [VERIFY] lines are shown as statute-only / pending, never as settled.
+ * worksheet). Lines without a confirmed case say so.
  */
 import { useState } from "react";
 import type { WaWorksheetModel, WaWorksheetLine } from "@/lib/calc/states/wa/worksheet-model";
 
 /** Parse a displayed money/share string back to a number for the match-check. */
 function primaryNumber(line: WaWorksheetLine): number | null {
-  const raw = line.combined ?? line.col1;
+  const raw = line.combined ?? line.col1; // two-column lines compare Parent 1
   if (!raw) return null;
   const m = raw.replace(/[$,]/g, "").match(/-?\d+(\.\d+)?/);
   return m ? Number(m[0]) : null;
@@ -38,9 +38,9 @@ function AuthorityCell({ line }: { line: WaWorksheetLine }) {
           )}
         </p>
       ))}
-      {line.verify && (
-        <p className="font-medium text-amber-700">
-          {line.verify} — statute-only; pending professional confirmation.
+      {line.statuteOnly && (
+        <p className="text-muted-foreground">
+          The statute is the authority here. We have not confirmed a published case on this line.
         </p>
       )}
     </div>
@@ -60,7 +60,7 @@ function MatchCheck({ line }: { line: WaWorksheetLine }) {
         inputMode="decimal"
         value={entered}
         onChange={(e) => setEntered(e.target.value)}
-        placeholder="WSCSS tool"
+        placeholder={line.combined ? "State" : "State, P1"}
         aria-label={`WSCSS tool value for line ${line.line}`}
         className="w-24 rounded border border-input bg-background px-2 py-1 text-xs"
       />
@@ -76,12 +76,19 @@ export interface WaCitedWorksheetProps {
 
 export function WaCitedWorksheet({ model }: WaCitedWorksheetProps) {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10 text-ink">
-      <h1 className="font-serif text-3xl">Washington Child Support Worksheet — cited</h1>
-      <p className="mt-2 text-lg font-medium">{model.summary}</p>
+    <div className="mx-auto max-w-6xl px-6 py-10 text-ink">
+      <h2 className="font-serif text-2xl">The worksheet, line by line</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Each line is recomputed independently and matched to the State's open WSCSS calculator.
-        Enter the tool's figure in the last column to confirm.
+        Line numbers follow the State's form. Run the same numbers in{" "}
+        <a
+          href="https://fortress.wa.gov/dshs/dcs/SSGen/Home"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="underline decoration-rule underline-offset-2 hover:text-primary"
+        >
+          the State's calculator
+        </a>{" "}
+        and type its figure in the last column to compare.
       </p>
 
       <div className="mt-6 overflow-x-auto">
@@ -92,7 +99,7 @@ export function WaCitedWorksheet({ model }: WaCitedWorksheetProps) {
               <th className="py-2 pr-2 font-medium">Amount</th>
               <th className="py-2 pr-4 font-medium">How it was derived</th>
               <th className="py-2 pr-4 font-medium">Authority</th>
-              <th className="py-2 font-medium">Check vs. WSCSS</th>
+              <th className="py-2 font-medium">State's figure</th>
             </tr>
           </thead>
           <tbody>
@@ -130,8 +137,6 @@ export function WaCitedWorksheet({ model }: WaCitedWorksheetProps) {
           </tbody>
         </table>
       </div>
-
-      <p className="mt-6 text-xs text-muted-foreground">{model.authorityCaveat}</p>
     </div>
   );
 }

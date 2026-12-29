@@ -70,7 +70,17 @@ export const STATES: StateEntry[] = [
   { code: "NH", name: "New Hampshire", status: "planned", tile: [10, 1], modelKey: "income_shares" },
 
   // Row 2
-  { code: "WA", name: "Washington", status: "planned", tile: [0, 2], modelKey: "income_shares" },
+  {
+    code: "WA",
+    name: "Washington",
+    model: "Income Shares Model",
+    cite: "Ch. 26.19 RCW",
+    status: "available",
+    route: "/wa",
+    tile: [0, 2],
+    modelKey: "income_shares",
+    scheduleEffectiveDate: "2026-01-01",
+  },
   { code: "ID", name: "Idaho", status: "planned", tile: [1, 2], modelKey: "income_shares" },
   { code: "MT", name: "Montana", status: "planned", tile: [2, 2], modelKey: "melson" },
   { code: "ND", name: "North Dakota", status: "planned", tile: [3, 2], modelKey: "percentage" },
@@ -102,7 +112,20 @@ export const STATES: StateEntry[] = [
   { code: "MO", name: "Missouri", status: "planned", tile: [4, 4], modelKey: "income_shares" },
   { code: "KY", name: "Kentucky", status: "planned", tile: [5, 4], modelKey: "income_shares" },
   { code: "WV", name: "West Virginia", status: "planned", tile: [6, 4], modelKey: "income_shares" },
-  { code: "VA", name: "Virginia", status: "planned", tile: [7, 4], modelKey: "income_shares" },
+  {
+    code: "VA",
+    name: "Virginia",
+    model: "Income Shares Model",
+    cite: "Va. Code § 20-108.2",
+    status: "available",
+    route: "/va",
+    tile: [7, 4],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The schedule and rules here come straight from the Code of Virginia. We found no official Virginia calculator to compare against, so the results have not been matched to a state tool yet.",
+    scheduleEffectiveDate: "2025-07-01",
+  },
   { code: "MD", name: "Maryland", status: "planned", tile: [8, 4], modelKey: "income_shares" },
   { code: "DE", name: "Delaware", status: "planned", tile: [9, 4], modelKey: "melson" },
 
@@ -205,6 +228,22 @@ export const STATES: StateEntry[] = [
 ];
 
 export const GITHUB_ISSUES_URL = "https://github.com/tcbmem-png/csg_tcblaw/issues";
+
+/** Live calculators in the order they were added, then by name. */
+const LIVE_ORDER = ["TN", "MS", "AR", "AL", "LA", "GA", "FL"];
+export const LIVE_STATES: StateEntry[] = STATES.filter((s) => s.status === "available").sort(
+  (a, b) => {
+    const [x, y] = [LIVE_ORDER.indexOf(a.code), LIVE_ORDER.indexOf(b.code)];
+    if (x !== -1 || y !== -1) return (x === -1 ? 99 : x) - (y === -1 ? 99 : y);
+    return a.name.localeCompare(b.name);
+  },
+);
+
+/** "Tennessee, Mississippi, ... and Virginia", so page copy never goes stale. */
+export function liveStateNames(): string {
+  const names = LIVE_STATES.map((s) => s.name);
+  return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
+}
 
 export function getStateByCode(code: string): StateEntry | undefined {
   const upper = code.toUpperCase();
