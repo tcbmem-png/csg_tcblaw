@@ -60,8 +60,7 @@ function WhyWeBuiltThis() {
           $28,250/month combined AGI and then continues with a marginal-rate formula above that.
           It cross-references the statutory cap at Tenn. Code Ann. § 36-5-101(e)(1)(B) so that
           high-income cases get judicial review of the children's actual needs rather than
-          automatic wealth transfer. It even folds in case law — <em>Hugger v. Hugger</em>,{" "}
-          <em>Nash v. Mulle</em>, <em>Smith v. Smith</em> — that shapes how the statutory cap
+          automatic wealth transfer. It even folds in case law — <em>Nash v. Mulle</em> — that shapes how the statutory cap
           operates in practice.
         </p>
         <p>
@@ -154,7 +153,7 @@ function WhyWeBuiltThis() {
           And on the other side, the obligor's lawyer, looking at the formula output and a client
           who is about to have a chunk of their income redirected, has a duty to argue for a lower
           number. The mechanisms are available: the statutory cap. The recipient parent's burden.{" "}
-          <em>Hugger</em> and <em>Smith</em>. The children's actual needs versus the recipient
+          <em>Nash v. Mulle</em>. The children's actual needs versus the recipient
           parent's lifestyle preferences.
         </p>
         <p>

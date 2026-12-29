@@ -366,8 +366,7 @@ function HowItWorksIncome() {
       <H2>6. Imputation under § 43-19-101(5) (2022 amendment)</H2>
       <P>
         For decades Mississippi's approach to imputation was almost entirely
-        judicial — built case-by-case on <em>Gillespie v. Gillespie</em>,
-        594 So. 2d 620 (Miss. 1992), and its progeny. That changed on July
+        judicial, decided case by case on a parent's earning capacity. That changed on July
         1, 2022, when House Bill 1067 added a dedicated imputation
         subsection at <strong>Miss. Code Ann. § 43-19-101(5)</strong>.
         Mississippi now has a statutory framework, not just case law.
@@ -412,11 +411,9 @@ function HowItWorksIncome() {
         the foundation alongside the dollar amount.
       </P>
       <P>
-        The older case law has not been displaced — <em>Gillespie</em>{" "}
-        and similar decisions still guide when imputation is appropriate
+        The statute covers how to set the figure. Earlier decisions still guide when imputation is appropriate
         (voluntary underemployment, refusal to provide evidence,
-        substantial non-income-producing assets). HB 1067 layered a
-        statutory how on top of the existing case law about when.
+        substantial non-income-producing assets).
       </P>
 
       <H2>6a. Incarceration: § 43-19-36 (2023 amendment)</H2>
@@ -597,7 +594,8 @@ function HowItWorksIncome() {
       <ul className="mt-3 list-disc space-y-2 pl-6">
         <li>
           <em>Tedford v. Dempsey</em>, 437 So. 2d 410 (Miss. 1983) —
-          foundational on child support presumptions
+          modifying support when a parent's earnings and the children's needs
+          change; decided before the percentage guidelines
         </li>
         <li>
           <em>Knutson v. Knutson</em>, 704 So. 2d 1331 (Miss. 1997) —
@@ -605,11 +603,11 @@ function HowItWorksIncome() {
         </li>
         <li>
           <em>Gillespie v. Gillespie</em>, 594 So. 2d 620 (Miss. 1992) —
-          imputation and earning capacity
+          regular overtime can count toward earning capacity
         </li>
         <li>
           <em>McEachern v. McEachern</em>, 605 So. 2d 809 (Miss. 1992) —
-          high-income deviation analysis
+          a written finding that the guidelines do not fit rebuts the presumption
         </li>
       </ul>
       <P>

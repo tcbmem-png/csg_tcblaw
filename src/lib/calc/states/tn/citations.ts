@@ -318,7 +318,7 @@ export const CITATIONS: Record<CitationKey, Citation> = {
     plain:
       "Above the statutory presumptive maximum the PRP must prove by a preponderance of the evidence that additional support is reasonably necessary. The maximum is 21% / 32% / 41% / 46% / 50% of a $10,000 monthly net-income benchmark, i.e. $2,100 / $3,200 / $4,100 / $4,600 / $5,000 per month for 1–5+ children (Rule .07(2)(g)1.).",
     caseNote:
-      "Case law setting the standard for upward deviation above the statutory presumptive maximum: Nash v. Mulle, 846 S.W.2d 803 (Tenn. 1993); Richardson v. Spanos, 189 S.W.3d 720 (Tenn. Ct. App. 2005); Smallman v. Smallman, 689 S.W.3d 845 (Tenn. Ct. App. 2023).",
+      "Nash v. Mulle, 846 S.W.2d 803 (Tenn. 1993), decided under earlier guidelines: above the top of the schedule the amount is set case by case, balancing the child's need and the parents' means.",
   },
 
   // -------- Line 11 — Self-Support Reserve --------

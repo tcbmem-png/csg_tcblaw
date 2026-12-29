@@ -142,7 +142,7 @@ function HowItWorks() {
       <Step
         n={7}
         title="Above the schedule, and deviations"
-        cite="Rule 32(C)(1) & Editors' Notes; Ex parte Dyas, 683 So. 2d 971 (Ala. 1996)"
+        cite="Rule 32(C)(1) & Editors' Notes; Ex parte Dyas, 683 So. 2d 974 (Ala. 1996)"
       >
         <p>
           Above $30,000 combined monthly income the amount is discretionary — it

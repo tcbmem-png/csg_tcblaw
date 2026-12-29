@@ -769,15 +769,6 @@ function HowItWorksIncome() {
         applied.
       </P>
       <P>
-        Cases that practitioners may want to consult:{" "}
-        <em>Massey v. Casals</em>, 315 S.W.3d 788 (Tenn. Ct. App. 2009),
-        and similar cases addressing the trial court's discretion in
-        selecting averaging periods for variable income. Imputation cases
-        include those interpreting the willful-underemployment standard;
-        readers should verify current treatment of any specific case
-        before relying on it.
-      </P>
-      <P>
         For users who want the rule text directly, the current chapter is
         available through Cornell Legal Information Institute and through
         the Tennessee Secretary of State's rules database.
