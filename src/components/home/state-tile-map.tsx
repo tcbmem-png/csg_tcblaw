@@ -248,8 +248,7 @@ function DetailPanel({ state }: { state: StateEntry | null }) {
     const liveCount = STATES.filter((s) => s.status === "available").length;
     return (
       <div className="min-h-[112px] rounded-lg border border-dashed border-rule bg-cream/60 p-5 text-sm text-muted-foreground">
-        Hover or focus a state tile for details. {liveCount} calculators are
-        live. More states are planned.
+        Hover or focus a state tile for details. {liveCount} calculators are live.
       </div>
     );
   }
