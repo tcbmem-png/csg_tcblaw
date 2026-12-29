@@ -275,7 +275,18 @@ export const STATES: StateEntry[] = [
   { code: "DE", name: "Delaware", status: "planned", tile: [9, 4], modelKey: "melson" },
 
   // Row 5
-  { code: "AZ", name: "Arizona", status: "planned", tile: [1, 5], modelKey: "income_shares" },
+  {
+    code: "AZ",
+    name: "Arizona",
+    model: "Income Shares Model",
+    cite: "Arizona Child Support Guidelines, A.R.S. § 25-320",
+    status: "available",
+    route: "/az",
+    tile: [1, 5],
+    modelKey: "income_shares",
+    reviewNote: "Checked against the court's own calculator on 72 made-up families.",
+    scheduleEffectiveDate: "2022-01-01",
+  },
   { code: "NM", name: "New Mexico", status: "planned", tile: [2, 5], modelKey: "income_shares" },
   { code: "KS", name: "Kansas", status: "planned", tile: [3, 5], modelKey: "income_shares" },
   {
