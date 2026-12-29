@@ -8,7 +8,7 @@ import { defaultCaption } from "@/lib/calc/share";
  *
  * - "State-format worksheet" downloads the worksheet in the layout of Rule
  *   1240-02-04-.08(4) (October 2021), every line from 1 to 17. Rendered by
- *   src/lib/papers/tn/documents.ts.
+ *   src/lib/papers/tn/worksheet-pdf.ts.
  *
  * - "Annotated worksheet" downloads the branded TCB Law worksheet with
  *   rule citations and methodology appendix. Rendered by
@@ -53,7 +53,7 @@ export function PdfDownloadButtons({
     if (busy) return;
     setBusy("aoc");
     try {
-      const { calculatorWorksheet } = await import("@/lib/papers/tn/documents");
+      const { calculatorWorksheet } = await import("@/lib/papers/tn/worksheet-pdf");
       triggerDownload(
         await calculatorWorksheet(inputs, caption),
         `${safeName(caption, "tn-child-support-worksheet")}.pdf`,

@@ -3,7 +3,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf
 export const W = 612;
 export const H = 792;
 export const M = 72;
-const BOTTOM = 64;
+export const BOTTOM = 64;
 const INK = rgb(0, 0, 0);
 
 // The built-in PDF fonts cover Western European letters. Anything else loses

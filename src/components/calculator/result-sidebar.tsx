@@ -57,7 +57,7 @@ export function ResultSidebar({
     if (aocBusy) return;
     setAocBusy(true);
     try {
-      const { calculatorWorksheet } = await import("@/lib/papers/tn/documents");
+      const { calculatorWorksheet } = await import("@/lib/papers/tn/worksheet-pdf");
       const bytes = await calculatorWorksheet(inputs, caption);
       const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
       const base = (caption.matterName || caption.docketNumber || "tn-child-support-worksheet")

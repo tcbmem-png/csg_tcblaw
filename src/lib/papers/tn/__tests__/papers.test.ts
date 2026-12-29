@@ -1,38 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { inflateSync } from "node:zlib";
-import { PDFDocument, PDFName, PDFRawStream, PDFArray } from "pdf-lib";
+import { pages, text } from "./pdf-text";
 import { calculate, defaultInputs } from "@/lib/calc/calc";
 import { defaultCaption } from "@/lib/calc/share";
-import { calculatorWorksheet, DOCS, wholePacket } from "../documents";
+import { DOCS, wholePacket } from "../documents";
 import { sendToPapers, takePapers } from "../handoff";
 import { missing, results, type Papers } from "../packet";
 import { samplePapers } from "../sample";
 import { significantVariance, toMonthly } from "../variance";
 
-/** Every word drawn, page by page. pdf-lib writes text as hex strings. */
-async function pages(bytes: Uint8Array): Promise<string[]> {
-  const doc = await PDFDocument.load(bytes);
-  return doc.getPages().map((pg) => {
-    const c = pg.node.get(PDFName.of("Contents"));
-    const refs = c instanceof PDFArray ? c.asArray() : [c!];
-    const raw = refs
-      .map((r) => doc.context.lookup(r) as PDFRawStream)
-      .map((s) => {
-        const b = Buffer.from(s.getContents());
-        try {
-          return inflateSync(b).toString("latin1");
-        } catch {
-          return b.toString("latin1");
-        }
-      })
-      .join("\n");
-    return [...raw.matchAll(/<([0-9A-Fa-f]+)> Tj/g)]
-      .map((m) => Buffer.from(m[1], "hex").toString("latin1"))
-      .join("")
-      .replace(/\s+/g, " ");
-  });
-}
-const text = async (b: Uint8Array) => (await pages(b)).join(" ");
 const doc = (k: string, p: Papers) => DOCS.find((d) => d.key === k)!.build(p);
 
 describe("the 15 percent test, Rule 1240-02-04-.05", () => {
@@ -128,15 +103,6 @@ describe("the papers", () => {
     const t = await pages(await wholePacket(five));
     expect(t.length).toBeLessThan(16);
     expect(t.every((x) => /Page \d+ of \d+/.test(x))).toBe(true);
-  });
-});
-
-describe("the calculator's own worksheet button", () => {
-  it("prints with no case behind it", async () => {
-    const t = await text(await calculatorWorksheet(defaultInputs(), defaultCaption()));
-    expect(t).toContain("Presumptive Child Support Order (PCSO)");
-    expect(t).not.toContain("Circuit Court");
-    expect(t).not.toContain("Petitioner");
   });
 });
 
