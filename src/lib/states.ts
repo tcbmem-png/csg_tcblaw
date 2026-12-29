@@ -319,7 +319,20 @@ export const STATES: StateEntry[] = [
     scheduleEffectiveDate: "2023-01-01",
   },
   { code: "CO", name: "Colorado", status: "planned", tile: [2, 4], modelKey: "income_shares" },
-  { code: "NE", name: "Nebraska", status: "planned", tile: [3, 4], modelKey: "income_shares" },
+  {
+    code: "NE",
+    name: "Nebraska",
+    model: "Income Shares Model",
+    cite: "Neb. Ct. R. § 4-201",
+    status: "available",
+    route: "/ne",
+    tile: [3, 4],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The calculator the courts link to asks people to sign up, so this page has not been compared against it.",
+    scheduleEffectiveDate: "2026-01-01",
+  },
   {
     code: "MO",
     name: "Missouri",

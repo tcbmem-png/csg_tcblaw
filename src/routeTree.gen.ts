@@ -28,6 +28,7 @@ import { Route as NyRouteImport } from './routes/ny'
 import { Route as NvRouteImport } from './routes/nv'
 import { Route as NmRouteImport } from './routes/nm'
 import { Route as NhRouteImport } from './routes/nh'
+import { Route as NeRouteImport } from './routes/ne'
 import { Route as NdRouteImport } from './routes/nd'
 import { Route as NcRouteImport } from './routes/nc'
 import { Route as MsRouteImport } from './routes/ms'
@@ -90,6 +91,8 @@ import { Route as NmHowItWorksRouteImport } from './routes/nm_.how-it-works'
 import { Route as NmAboutRouteImport } from './routes/nm_.about'
 import { Route as NhHowItWorksRouteImport } from './routes/nh_.how-it-works'
 import { Route as NhAboutRouteImport } from './routes/nh_.about'
+import { Route as NeHowItWorksRouteImport } from './routes/ne_.how-it-works'
+import { Route as NeAboutRouteImport } from './routes/ne_.about'
 import { Route as NdHowItWorksRouteImport } from './routes/nd_.how-it-works'
 import { Route as NdAboutRouteImport } from './routes/nd_.about'
 import { Route as NcHowItWorksRouteImport } from './routes/nc_.how-it-works'
@@ -149,6 +152,7 @@ import { Route as NyHowItWorksIncomeRouteImport } from './routes/ny_.how-it-work
 import { Route as NvHowItWorksIncomeRouteImport } from './routes/nv_.how-it-works_.income'
 import { Route as NmHowItWorksIncomeRouteImport } from './routes/nm_.how-it-works_.income'
 import { Route as NhHowItWorksIncomeRouteImport } from './routes/nh_.how-it-works_.income'
+import { Route as NeHowItWorksIncomeRouteImport } from './routes/ne_.how-it-works_.income'
 import { Route as NdHowItWorksIncomeRouteImport } from './routes/nd_.how-it-works_.income'
 import { Route as NcHowItWorksIncomeRouteImport } from './routes/nc_.how-it-works_.income'
 import { Route as MsHowItWorksIncomeRouteImport } from './routes/ms_.how-it-works_.income'
@@ -264,6 +268,11 @@ const NmRoute = NmRouteImport.update({
 const NhRoute = NhRouteImport.update({
   id: '/nh',
   path: '/nh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeRoute = NeRouteImport.update({
+  id: '/ne',
+  path: '/ne',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NdRoute = NdRouteImport.update({
@@ -576,6 +585,16 @@ const NhAboutRoute = NhAboutRouteImport.update({
   path: '/nh/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeHowItWorksRoute = NeHowItWorksRouteImport.update({
+  id: '/ne_/how-it-works',
+  path: '/ne/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeAboutRoute = NeAboutRouteImport.update({
+  id: '/ne_/about',
+  path: '/ne/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NdHowItWorksRoute = NdHowItWorksRouteImport.update({
   id: '/nd_/how-it-works',
   path: '/nd/how-it-works',
@@ -871,6 +890,11 @@ const NhHowItWorksIncomeRoute = NhHowItWorksIncomeRouteImport.update({
   path: '/nh/how-it-works/income',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeHowItWorksIncomeRoute = NeHowItWorksIncomeRouteImport.update({
+  id: '/ne_/how-it-works_/income',
+  path: '/ne/how-it-works/income',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NdHowItWorksIncomeRoute = NdHowItWorksIncomeRouteImport.update({
   id: '/nd_/how-it-works_/income',
   path: '/nd/how-it-works/income',
@@ -1004,6 +1028,7 @@ export interface FileRoutesByFullPath {
   '/ms': typeof MsRoute
   '/nc': typeof NcRoute
   '/nd': typeof NdRoute
+  '/ne': typeof NeRoute
   '/nh': typeof NhRoute
   '/nm': typeof NmRoute
   '/nv': typeof NvRoute
@@ -1065,6 +1090,8 @@ export interface FileRoutesByFullPath {
   '/nc/how-it-works': typeof NcHowItWorksRoute
   '/nd/about': typeof NdAboutRoute
   '/nd/how-it-works': typeof NdHowItWorksRoute
+  '/ne/about': typeof NeAboutRoute
+  '/ne/how-it-works': typeof NeHowItWorksRoute
   '/nh/about': typeof NhAboutRoute
   '/nh/how-it-works': typeof NhHowItWorksRoute
   '/nm/about': typeof NmAboutRoute
@@ -1122,6 +1149,7 @@ export interface FileRoutesByFullPath {
   '/ms/how-it-works/income': typeof MsHowItWorksIncomeRoute
   '/nc/how-it-works/income': typeof NcHowItWorksIncomeRoute
   '/nd/how-it-works/income': typeof NdHowItWorksIncomeRoute
+  '/ne/how-it-works/income': typeof NeHowItWorksIncomeRoute
   '/nh/how-it-works/income': typeof NhHowItWorksIncomeRoute
   '/nm/how-it-works/income': typeof NmHowItWorksIncomeRoute
   '/nv/how-it-works/income': typeof NvHowItWorksIncomeRoute
@@ -1167,6 +1195,7 @@ export interface FileRoutesByTo {
   '/ms': typeof MsRoute
   '/nc': typeof NcRoute
   '/nd': typeof NdRoute
+  '/ne': typeof NeRoute
   '/nh': typeof NhRoute
   '/nm': typeof NmRoute
   '/nv': typeof NvRoute
@@ -1228,6 +1257,8 @@ export interface FileRoutesByTo {
   '/nc/how-it-works': typeof NcHowItWorksRoute
   '/nd/about': typeof NdAboutRoute
   '/nd/how-it-works': typeof NdHowItWorksRoute
+  '/ne/about': typeof NeAboutRoute
+  '/ne/how-it-works': typeof NeHowItWorksRoute
   '/nh/about': typeof NhAboutRoute
   '/nh/how-it-works': typeof NhHowItWorksRoute
   '/nm/about': typeof NmAboutRoute
@@ -1285,6 +1316,7 @@ export interface FileRoutesByTo {
   '/ms/how-it-works/income': typeof MsHowItWorksIncomeRoute
   '/nc/how-it-works/income': typeof NcHowItWorksIncomeRoute
   '/nd/how-it-works/income': typeof NdHowItWorksIncomeRoute
+  '/ne/how-it-works/income': typeof NeHowItWorksIncomeRoute
   '/nh/how-it-works/income': typeof NhHowItWorksIncomeRoute
   '/nm/how-it-works/income': typeof NmHowItWorksIncomeRoute
   '/nv/how-it-works/income': typeof NvHowItWorksIncomeRoute
@@ -1331,6 +1363,7 @@ export interface FileRoutesById {
   '/ms': typeof MsRoute
   '/nc': typeof NcRoute
   '/nd': typeof NdRoute
+  '/ne': typeof NeRoute
   '/nh': typeof NhRoute
   '/nm': typeof NmRoute
   '/nv': typeof NvRoute
@@ -1392,6 +1425,8 @@ export interface FileRoutesById {
   '/nc_/how-it-works': typeof NcHowItWorksRoute
   '/nd_/about': typeof NdAboutRoute
   '/nd_/how-it-works': typeof NdHowItWorksRoute
+  '/ne_/about': typeof NeAboutRoute
+  '/ne_/how-it-works': typeof NeHowItWorksRoute
   '/nh_/about': typeof NhAboutRoute
   '/nh_/how-it-works': typeof NhHowItWorksRoute
   '/nm_/about': typeof NmAboutRoute
@@ -1449,6 +1484,7 @@ export interface FileRoutesById {
   '/ms_/how-it-works_/income': typeof MsHowItWorksIncomeRoute
   '/nc_/how-it-works_/income': typeof NcHowItWorksIncomeRoute
   '/nd_/how-it-works_/income': typeof NdHowItWorksIncomeRoute
+  '/ne_/how-it-works_/income': typeof NeHowItWorksIncomeRoute
   '/nh_/how-it-works_/income': typeof NhHowItWorksIncomeRoute
   '/nm_/how-it-works_/income': typeof NmHowItWorksIncomeRoute
   '/nv_/how-it-works_/income': typeof NvHowItWorksIncomeRoute
@@ -1496,6 +1532,7 @@ export interface FileRouteTypes {
     | '/ms'
     | '/nc'
     | '/nd'
+    | '/ne'
     | '/nh'
     | '/nm'
     | '/nv'
@@ -1557,6 +1594,8 @@ export interface FileRouteTypes {
     | '/nc/how-it-works'
     | '/nd/about'
     | '/nd/how-it-works'
+    | '/ne/about'
+    | '/ne/how-it-works'
     | '/nh/about'
     | '/nh/how-it-works'
     | '/nm/about'
@@ -1614,6 +1653,7 @@ export interface FileRouteTypes {
     | '/ms/how-it-works/income'
     | '/nc/how-it-works/income'
     | '/nd/how-it-works/income'
+    | '/ne/how-it-works/income'
     | '/nh/how-it-works/income'
     | '/nm/how-it-works/income'
     | '/nv/how-it-works/income'
@@ -1659,6 +1699,7 @@ export interface FileRouteTypes {
     | '/ms'
     | '/nc'
     | '/nd'
+    | '/ne'
     | '/nh'
     | '/nm'
     | '/nv'
@@ -1720,6 +1761,8 @@ export interface FileRouteTypes {
     | '/nc/how-it-works'
     | '/nd/about'
     | '/nd/how-it-works'
+    | '/ne/about'
+    | '/ne/how-it-works'
     | '/nh/about'
     | '/nh/how-it-works'
     | '/nm/about'
@@ -1777,6 +1820,7 @@ export interface FileRouteTypes {
     | '/ms/how-it-works/income'
     | '/nc/how-it-works/income'
     | '/nd/how-it-works/income'
+    | '/ne/how-it-works/income'
     | '/nh/how-it-works/income'
     | '/nm/how-it-works/income'
     | '/nv/how-it-works/income'
@@ -1822,6 +1866,7 @@ export interface FileRouteTypes {
     | '/ms'
     | '/nc'
     | '/nd'
+    | '/ne'
     | '/nh'
     | '/nm'
     | '/nv'
@@ -1883,6 +1928,8 @@ export interface FileRouteTypes {
     | '/nc_/how-it-works'
     | '/nd_/about'
     | '/nd_/how-it-works'
+    | '/ne_/about'
+    | '/ne_/how-it-works'
     | '/nh_/about'
     | '/nh_/how-it-works'
     | '/nm_/about'
@@ -1940,6 +1987,7 @@ export interface FileRouteTypes {
     | '/ms_/how-it-works_/income'
     | '/nc_/how-it-works_/income'
     | '/nd_/how-it-works_/income'
+    | '/ne_/how-it-works_/income'
     | '/nh_/how-it-works_/income'
     | '/nm_/how-it-works_/income'
     | '/nv_/how-it-works_/income'
@@ -1986,6 +2034,7 @@ export interface RootRouteChildren {
   MsRoute: typeof MsRoute
   NcRoute: typeof NcRoute
   NdRoute: typeof NdRoute
+  NeRoute: typeof NeRoute
   NhRoute: typeof NhRoute
   NmRoute: typeof NmRoute
   NvRoute: typeof NvRoute
@@ -2047,6 +2096,8 @@ export interface RootRouteChildren {
   NcHowItWorksRoute: typeof NcHowItWorksRoute
   NdAboutRoute: typeof NdAboutRoute
   NdHowItWorksRoute: typeof NdHowItWorksRoute
+  NeAboutRoute: typeof NeAboutRoute
+  NeHowItWorksRoute: typeof NeHowItWorksRoute
   NhAboutRoute: typeof NhAboutRoute
   NhHowItWorksRoute: typeof NhHowItWorksRoute
   NmAboutRoute: typeof NmAboutRoute
@@ -2104,6 +2155,7 @@ export interface RootRouteChildren {
   MsHowItWorksIncomeRoute: typeof MsHowItWorksIncomeRoute
   NcHowItWorksIncomeRoute: typeof NcHowItWorksIncomeRoute
   NdHowItWorksIncomeRoute: typeof NdHowItWorksIncomeRoute
+  NeHowItWorksIncomeRoute: typeof NeHowItWorksIncomeRoute
   NhHowItWorksIncomeRoute: typeof NhHowItWorksIncomeRoute
   NmHowItWorksIncomeRoute: typeof NmHowItWorksIncomeRoute
   NvHowItWorksIncomeRoute: typeof NvHowItWorksIncomeRoute
@@ -2256,6 +2308,13 @@ declare module '@tanstack/react-router' {
       path: '/nh'
       fullPath: '/nh'
       preLoaderRoute: typeof NhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ne': {
+      id: '/ne'
+      path: '/ne'
+      fullPath: '/ne'
+      preLoaderRoute: typeof NeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nd': {
@@ -2692,6 +2751,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NhAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ne_/how-it-works': {
+      id: '/ne_/how-it-works'
+      path: '/ne/how-it-works'
+      fullPath: '/ne/how-it-works'
+      preLoaderRoute: typeof NeHowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ne_/about': {
+      id: '/ne_/about'
+      path: '/ne/about'
+      fullPath: '/ne/about'
+      preLoaderRoute: typeof NeAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nd_/how-it-works': {
       id: '/nd_/how-it-works'
       path: '/nd/how-it-works'
@@ -3105,6 +3178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NhHowItWorksIncomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ne_/how-it-works_/income': {
+      id: '/ne_/how-it-works_/income'
+      path: '/ne/how-it-works/income'
+      fullPath: '/ne/how-it-works/income'
+      preLoaderRoute: typeof NeHowItWorksIncomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nd_/how-it-works_/income': {
       id: '/nd_/how-it-works_/income'
       path: '/nd/how-it-works/income'
@@ -3282,6 +3362,7 @@ const rootRouteChildren: RootRouteChildren = {
   MsRoute: MsRoute,
   NcRoute: NcRoute,
   NdRoute: NdRoute,
+  NeRoute: NeRoute,
   NhRoute: NhRoute,
   NmRoute: NmRoute,
   NvRoute: NvRoute,
@@ -3343,6 +3424,8 @@ const rootRouteChildren: RootRouteChildren = {
   NcHowItWorksRoute: NcHowItWorksRoute,
   NdAboutRoute: NdAboutRoute,
   NdHowItWorksRoute: NdHowItWorksRoute,
+  NeAboutRoute: NeAboutRoute,
+  NeHowItWorksRoute: NeHowItWorksRoute,
   NhAboutRoute: NhAboutRoute,
   NhHowItWorksRoute: NhHowItWorksRoute,
   NmAboutRoute: NmAboutRoute,
@@ -3400,6 +3483,7 @@ const rootRouteChildren: RootRouteChildren = {
   MsHowItWorksIncomeRoute: MsHowItWorksIncomeRoute,
   NcHowItWorksIncomeRoute: NcHowItWorksIncomeRoute,
   NdHowItWorksIncomeRoute: NdHowItWorksIncomeRoute,
+  NeHowItWorksIncomeRoute: NeHowItWorksIncomeRoute,
   NhHowItWorksIncomeRoute: NhHowItWorksIncomeRoute,
   NmHowItWorksIncomeRoute: NmHowItWorksIncomeRoute,
   NvHowItWorksIncomeRoute: NvHowItWorksIncomeRoute,
