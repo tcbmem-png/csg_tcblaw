@@ -62,7 +62,7 @@ describe("STATE_SITEMAP_ENTRIES", () => {
     for (const p of ["/tn", "/ms", "/ar", "/la", "/al", "/fl", "/ga"]) {
       expect(paths).toContain(p);
     }
-    expect(paths).not.toContain("/tx");
+    expect(paths).not.toContain("/ny");
     expect(STATE_SITEMAP_ENTRIES).toHaveLength(
       STATES.filter((s) => s.status === "available").length,
     );

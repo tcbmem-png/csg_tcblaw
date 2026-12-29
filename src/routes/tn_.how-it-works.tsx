@@ -185,12 +185,10 @@ Direction:    higher-earning parent → lower-earning parent`}
 
       <h3 className="mt-6 font-serif text-xl">Layer 3 — The "actual needs" standard (case law)</h3>
       <p className="mt-2">
-        How "reasonably necessary" gets evaluated under Layer 2 comes from case law:
-        <em> Hugger v. Hugger</em> (Tenn. Ct. App. 1999), <em>Smith v. Smith</em>
-        (Tenn. Ct. App. 2007), and <em>Nash v. Mulle</em>, 846 S.W.2d 803
-        (Tenn. 1993). Courts look to the children's documented needs, their
-        pre-divorce standard of living, and other contributions the obligor is
-        already making — not just the obligor's ability to pay.
+        How "reasonably necessary" gets evaluated under Layer 2 comes from case law. In{" "}
+        <em>Nash v. Mulle</em>, 846 S.W.2d 803 (Tenn. 1993), decided under earlier guidelines, the
+        Tennessee Supreme Court held that above the top of the schedule the amount is set case by
+        case, balancing the child's need and the parents' means.
       </p>
 
       <h3 className="mt-6 font-serif text-xl">Layer 4 — The 50/50 cross-credit mechanic (structural)</h3>
@@ -273,7 +271,7 @@ Direction:    higher-earning parent → lower-earning parent`}
         <div className="mt-3 space-y-3">
           <p><strong>Facts:</strong> Parent A $65,000/mo, Parent B $20,000/mo, 3 children. A pays $300/mo health premium. A pays $5,000/mo private school directly under a parenting-plan provision (handled outside the order per Rule .04(8), like Story 4). Two custody scenarios.</p>
           <p><strong>BCSO (above-cap):</strong> $2,954 + ($56,750 × 7.77%) = <strong>$7,363</strong>. PI: A 76.5% / B 23.5%.</p>
-          <p><strong>2a — Standard parenting (A is ARP):</strong> A's pro-rata BCSO = $5,631. Net health add-on: B owes A B's 23.5% share = $71/mo (reduces A's outflow). <strong>PCSO = $5,560</strong>. Statutory cap (3 kids) = $4,100, so excess <strong>$1,460/mo ($17,520/yr)</strong> — substantial. Recipient bears the <em>Hugger / Smith / Nash</em> burden to show actual need. A's counter: "$4,100 + $5,000 direct private school = $9,100/mo already going to the kids."</p>
+          <p><strong>2a — Standard parenting (A is ARP):</strong> A's pro-rata BCSO = $5,631. Net health add-on: B owes A B's 23.5% share = $71/mo (reduces A's outflow). <strong>PCSO = $5,560</strong>. Statutory cap (3 kids) = $4,100, so excess <strong>$1,460/mo ($17,520/yr)</strong> — substantial. Recipient bears the burden to show actual need. A's counter: "$4,100 + $5,000 direct private school = $9,100/mo already going to the kids."</p>
           <p><strong>2b — 50/50 parenting:</strong> Cross-credit = $7,363 × |76.5%−23.5%| = $3,898. Less B's pro-rata health reimbursement to A ($71). <strong>PCSO = $3,827</strong>. Below the $4,100 cap. The custody choice alone moves the order by ~$1,733/mo.</p>
           <div className="rounded-md border border-accent/40 bg-accent/5 p-3 text-sm">
             <p className="font-semibold">How our engine handles it</p>
@@ -323,7 +321,7 @@ Direction:    higher-earning parent → lower-earning parent`}
         <div className="mt-3 space-y-3">
           <p><strong>Facts:</strong> Parent A $100,000/mo (investment banker), Parent B $25,000/mo (corporate counsel), 3 children, standard parenting (A is ARP). A pays $600/mo health, $9,000/mo private school, $3,000/mo activities/tutoring — all directly under the parenting plan (outside the order per Rule .04(8)).</p>
           <p><strong>Mechanical calculation:</strong> Combined AGI $125,000. BCSO = $2,954 + ($96,750 × 7.77%) = <strong>$10,471</strong>. A's pro-rata (80%) = $8,377. Less B's pro-rata health reimbursement to A: $600 × 20% = $120. <strong>Mechanical PCSO = $8,257/mo ($99,084/yr)</strong>.</p>
-          <p><strong>Statutory cap:</strong> $4,100 for 3 children. Excess <strong>$4,157/mo ($49,884/yr)</strong> — very substantial. Recipient bears the <em>Hugger / Smith / Nash</em> burden to document actual needs beyond what A's $12,600/mo in direct contributions already covers.</p>
+          <p><strong>Statutory cap:</strong> $4,100 for 3 children. Excess <strong>$4,157/mo ($49,884/yr)</strong> — very substantial. Recipient bears the burden to document actual needs beyond what A's $12,600/mo in direct contributions already covers.</p>
           <p><strong>Likely outcomes (highly fact-dependent):</strong></p>
           <ul className="list-disc space-y-1 pl-5">
             <li>Court approves $8,257 with detailed findings — rare without extraordinary documented needs.</li>
@@ -333,15 +331,15 @@ Direction:    higher-earning parent → lower-earning parent`}
           <p><strong>Discretionary trusts:</strong> §36-5-101(e)(1)(B) authorizes the court to direct above-threshold amounts into a 529, college savings account, or trust for the children's benefit — protecting the function of the support without redirecting it to the recipient parent's cash flow. Worth proposing proactively.</p>
           <div className="rounded-md border border-accent/40 bg-accent/5 p-3 text-sm">
             <p className="font-semibold">How our engine handles it</p>
-            <p className="mt-1">The engine doesn't "cap" anything on its own — Tennessee's statutory presumption is rebuttable, so producing a hard cap would be wrong. Instead, when the calculated PCSO exceeds the §36-5-101(e)(1)(B) threshold, the engine sets <code>pcsoExceedsStatutoryMax = true</code> and emits a neutral <em>cap note</em> in the result panel and the PDF, including: the calculated PCSO, the cap, the dollar/annual excess, a severity label tied to the size of the excess (here: "very substantial — detailed evidentiary record of the children's actual needs is typically required"), and the <em>Hugger / Smith / Nash</em> citations. It then surfaces a side-by-side panel so counsel can see calculated vs. cap vs. excess at a glance. The order amount the user sees is still the mechanical $8,257; the judge does the rebuttable-presumption work, and the engine equips both sides to make that argument.</p>
+            <p className="mt-1">The engine doesn't "cap" anything on its own — Tennessee's statutory presumption is rebuttable, so producing a hard cap would be wrong. Instead, when the calculated PCSO exceeds the §36-5-101(e)(1)(B) threshold, the engine sets <code>pcsoExceedsStatutoryMax = true</code> and emits a neutral <em>cap note</em> in the result panel and the PDF, including: the calculated PCSO, the cap, the dollar/annual excess, a severity label tied to the size of the excess (here: "very substantial — detailed evidentiary record of the children's actual needs is typically required"), and the <em>Nash</em> citation. It then surfaces a side-by-side panel so counsel can see calculated vs. cap vs. excess at a glance. The order amount the user sees is still the mechanical $8,257; the judge does the rebuttable-presumption work, and the engine equips both sides to make that argument.</p>
           </div>
-          <p className="text-xs text-muted-foreground">Citations: Rule .09(2)(d); T.C.A. §36-5-101(e)(1)(B); <em>Hugger v. Hugger</em> (Tenn. Ct. App. 1999); <em>Smith v. Smith</em> (Tenn. Ct. App. 2007); <em>Nash v. Mulle</em>, 846 S.W.2d 803 (Tenn. 1993).</p>
+          <p className="text-xs text-muted-foreground">Citations: Rule .09(2)(d); T.C.A. §36-5-101(e)(1)(B); <em>Nash v. Mulle</em>, 846 S.W.2d 803 (Tenn. 1993).</p>
         </div>
       </details>
 
       <h3 className="mt-8 font-serif text-xl">What these stories illustrate together</h3>
       <ol className="mt-3 list-decimal space-y-2 pl-6">
-        <li><strong>The mechanical formula has no upper bound, but the law does.</strong> The above-cap formula would produce roughly $35,000/mo for a couple at $500K/mo combined AGI. The statutory cap and <em>Hugger</em> line exist to prevent absurd outcomes.</li>
+        <li><strong>The mechanical formula has no upper bound, but the law does.</strong> The above-cap formula would produce roughly $35,000/mo for a couple at $500K/mo combined AGI. The statutory cap exists to prevent absurd outcomes.</li>
         <li><strong>Custody arrangement matters as much as income.</strong> Stories 2a and 2b have identical incomes and produce $5,560 vs. $3,827 — a $1,733/mo swing driven purely by the parenting schedule.</li>
         <li><strong>Income parity creates structural protection.</strong> Stories 3 and 4 produce moderate or minimal support at very high combined incomes. The model doesn't redistribute wealth between similarly-situated providers.</li>
         <li><strong>The statutory cap protects the higher earner; case law shapes how it operates.</strong> Trivial excesses are routinely approved; substantial excesses require real evidence.</li>

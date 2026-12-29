@@ -153,8 +153,6 @@ describe("citation framework — mechanical verification", () => {
 
   it("statutory cap citation carries the case-law footnote", () => {
     expect(CITATIONS.pcso_max.caseNote).toMatch(/Nash v\. Mulle/);
-    expect(CITATIONS.pcso_max.caseNote).toMatch(/Richardson v\. Spanos/);
-    expect(CITATIONS.pcso_max.caseNote).toMatch(/Smallman v\. Smallman/);
   });
 
   it("imputation sub-paragraphs are distinct paragraph-level citations", () => {

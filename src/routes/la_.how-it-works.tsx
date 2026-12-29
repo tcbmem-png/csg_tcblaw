@@ -144,7 +144,7 @@ function HowItWorks() {
       <Step
         n={7}
         title="Above the schedule, and deviations"
-        cite="La. R.S. 9:315.13(C)(1); 9:315.1(B); Falterman v. Falterman"
+        cite="La. R.S. 9:315.13(C)(1); 9:315.1(B); Falterman v. Falterman, 702 So. 2d 781 (La. Ct. App. 1997)"
       >
         <p>
           Above $50,000 combined monthly income the highest scheduled amount is a

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/tn_/how-it-works/income")({
+export const Route = createFileRoute("/tn_/how-it-works_/income")({
   head: () => ({
     meta: [
       {
@@ -281,8 +281,7 @@ function HowItWorksIncome() {
           Worked example
         </div>
         <p className="mt-2">
-          Salary: $100,000. 401(k) contribution: $22,500 (2026 limit for
-          under-50).
+          Salary: $100,000. 401(k) contribution: $22,500.
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
@@ -768,15 +767,6 @@ function HowItWorksIncome() {
         plain language and includes worked examples. The Guide is the most
         authoritative narrative source on how the rule is meant to be
         applied.
-      </P>
-      <P>
-        Cases that practitioners may want to consult:{" "}
-        <em>Massey v. Casals</em>, 315 S.W.3d 788 (Tenn. Ct. App. 2009),
-        and similar cases addressing the trial court's discretion in
-        selecting averaging periods for variable income. Imputation cases
-        include those interpreting the willful-underemployment standard;
-        readers should verify current treatment of any specific case
-        before relying on it.
       </P>
       <P>
         For users who want the rule text directly, the current chapter is
