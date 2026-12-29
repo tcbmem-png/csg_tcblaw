@@ -158,7 +158,19 @@ export const STATES: StateEntry[] = [
       "The percentages come straight from the Wisconsin Administrative Code, and the rule's own examples come out the same. We have not found an official online calculator to compare.",
     scheduleEffectiveDate: "2026-03-01",
   },
-  { code: "MI", name: "Michigan", status: "planned", tile: [6, 2], modelKey: "income_shares" },
+  {
+    code: "MI",
+    name: "Michigan",
+    model: "Income Shares Model",
+    cite: "2025 MCSF; MCL 552.605",
+    status: "available",
+    route: "/mi",
+    tile: [6, 2],
+    modelKey: "income_shares",
+    reviewNote:
+      "Matches the state's own calculator on 44 made-up families when worked its way. Where the manual or tax law differs, the page follows them.",
+    scheduleEffectiveDate: "2025-01-01",
+  },
   {
     code: "NY",
     name: "New York",
