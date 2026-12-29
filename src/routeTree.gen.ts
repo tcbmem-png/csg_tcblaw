@@ -38,6 +38,7 @@ import { Route as MsRouteImport } from './routes/ms'
 import { Route as MoRouteImport } from './routes/mo'
 import { Route as MnRouteImport } from './routes/mn'
 import { Route as MiRouteImport } from './routes/mi'
+import { Route as MeRouteImport } from './routes/me'
 import { Route as MdRouteImport } from './routes/md'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MaRouteImport } from './routes/ma'
@@ -117,6 +118,8 @@ import { Route as MnHowItWorksRouteImport } from './routes/mn_.how-it-works'
 import { Route as MnAboutRouteImport } from './routes/mn_.about'
 import { Route as MiHowItWorksRouteImport } from './routes/mi_.how-it-works'
 import { Route as MiAboutRouteImport } from './routes/mi_.about'
+import { Route as MeHowItWorksRouteImport } from './routes/me_.how-it-works'
+import { Route as MeAboutRouteImport } from './routes/me_.about'
 import { Route as MdHowItWorksRouteImport } from './routes/md_.how-it-works'
 import { Route as MdAboutRouteImport } from './routes/md_.about'
 import { Route as MaHowItWorksRouteImport } from './routes/ma_.how-it-works'
@@ -180,6 +183,7 @@ import { Route as MsHowItWorksIncomeRouteImport } from './routes/ms_.how-it-work
 import { Route as MoHowItWorksIncomeRouteImport } from './routes/mo_.how-it-works_.income'
 import { Route as MnHowItWorksIncomeRouteImport } from './routes/mn_.how-it-works_.income'
 import { Route as MiHowItWorksIncomeRouteImport } from './routes/mi_.how-it-works_.income'
+import { Route as MeHowItWorksIncomeRouteImport } from './routes/me_.how-it-works_.income'
 import { Route as MdHowItWorksIncomeRouteImport } from './routes/md_.how-it-works_.income'
 import { Route as MaHowItWorksIncomeRouteImport } from './routes/ma_.how-it-works_.income'
 import { Route as LaHowItWorksIncomeRouteImport } from './routes/la_.how-it-works_.income'
@@ -342,6 +346,11 @@ const MnRoute = MnRouteImport.update({
 const MiRoute = MiRouteImport.update({
   id: '/mi',
   path: '/mi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeRoute = MeRouteImport.update({
+  id: '/me',
+  path: '/me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MdRoute = MdRouteImport.update({
@@ -739,6 +748,16 @@ const MiAboutRoute = MiAboutRouteImport.update({
   path: '/mi/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeHowItWorksRoute = MeHowItWorksRouteImport.update({
+  id: '/me_/how-it-works',
+  path: '/me/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeAboutRoute = MeAboutRouteImport.update({
+  id: '/me_/about',
+  path: '/me/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MdHowItWorksRoute = MdHowItWorksRouteImport.update({
   id: '/md_/how-it-works',
   path: '/md/how-it-works',
@@ -1054,6 +1073,11 @@ const MiHowItWorksIncomeRoute = MiHowItWorksIncomeRouteImport.update({
   path: '/mi/how-it-works/income',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeHowItWorksIncomeRoute = MeHowItWorksIncomeRouteImport.update({
+  id: '/me_/how-it-works_/income',
+  path: '/me/how-it-works/income',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MdHowItWorksIncomeRoute = MdHowItWorksIncomeRouteImport.update({
   id: '/md_/how-it-works_/income',
   path: '/md/how-it-works/income',
@@ -1169,6 +1193,7 @@ export interface FileRoutesByFullPath {
   '/ma': typeof MaRoute
   '/map': typeof MapRoute
   '/md': typeof MdRoute
+  '/me': typeof MeRoute
   '/mi': typeof MiRoute
   '/mn': typeof MnRoute
   '/mo': typeof MoRoute
@@ -1234,6 +1259,8 @@ export interface FileRoutesByFullPath {
   '/ma/how-it-works': typeof MaHowItWorksRoute
   '/md/about': typeof MdAboutRoute
   '/md/how-it-works': typeof MdHowItWorksRoute
+  '/me/about': typeof MeAboutRoute
+  '/me/how-it-works': typeof MeHowItWorksRoute
   '/mi/about': typeof MiAboutRoute
   '/mi/how-it-works': typeof MiHowItWorksRoute
   '/mn/about': typeof MnAboutRoute
@@ -1308,6 +1335,7 @@ export interface FileRoutesByFullPath {
   '/la/how-it-works/income': typeof LaHowItWorksIncomeRoute
   '/ma/how-it-works/income': typeof MaHowItWorksIncomeRoute
   '/md/how-it-works/income': typeof MdHowItWorksIncomeRoute
+  '/me/how-it-works/income': typeof MeHowItWorksIncomeRoute
   '/mi/how-it-works/income': typeof MiHowItWorksIncomeRoute
   '/mn/how-it-works/income': typeof MnHowItWorksIncomeRoute
   '/mo/how-it-works/income': typeof MoHowItWorksIncomeRoute
@@ -1360,6 +1388,7 @@ export interface FileRoutesByTo {
   '/ma': typeof MaRoute
   '/map': typeof MapRoute
   '/md': typeof MdRoute
+  '/me': typeof MeRoute
   '/mi': typeof MiRoute
   '/mn': typeof MnRoute
   '/mo': typeof MoRoute
@@ -1425,6 +1454,8 @@ export interface FileRoutesByTo {
   '/ma/how-it-works': typeof MaHowItWorksRoute
   '/md/about': typeof MdAboutRoute
   '/md/how-it-works': typeof MdHowItWorksRoute
+  '/me/about': typeof MeAboutRoute
+  '/me/how-it-works': typeof MeHowItWorksRoute
   '/mi/about': typeof MiAboutRoute
   '/mi/how-it-works': typeof MiHowItWorksRoute
   '/mn/about': typeof MnAboutRoute
@@ -1499,6 +1530,7 @@ export interface FileRoutesByTo {
   '/la/how-it-works/income': typeof LaHowItWorksIncomeRoute
   '/ma/how-it-works/income': typeof MaHowItWorksIncomeRoute
   '/md/how-it-works/income': typeof MdHowItWorksIncomeRoute
+  '/me/how-it-works/income': typeof MeHowItWorksIncomeRoute
   '/mi/how-it-works/income': typeof MiHowItWorksIncomeRoute
   '/mn/how-it-works/income': typeof MnHowItWorksIncomeRoute
   '/mo/how-it-works/income': typeof MoHowItWorksIncomeRoute
@@ -1552,6 +1584,7 @@ export interface FileRoutesById {
   '/ma': typeof MaRoute
   '/map': typeof MapRoute
   '/md': typeof MdRoute
+  '/me': typeof MeRoute
   '/mi': typeof MiRoute
   '/mn': typeof MnRoute
   '/mo': typeof MoRoute
@@ -1617,6 +1650,8 @@ export interface FileRoutesById {
   '/ma_/how-it-works': typeof MaHowItWorksRoute
   '/md_/about': typeof MdAboutRoute
   '/md_/how-it-works': typeof MdHowItWorksRoute
+  '/me_/about': typeof MeAboutRoute
+  '/me_/how-it-works': typeof MeHowItWorksRoute
   '/mi_/about': typeof MiAboutRoute
   '/mi_/how-it-works': typeof MiHowItWorksRoute
   '/mn_/about': typeof MnAboutRoute
@@ -1691,6 +1726,7 @@ export interface FileRoutesById {
   '/la_/how-it-works_/income': typeof LaHowItWorksIncomeRoute
   '/ma_/how-it-works_/income': typeof MaHowItWorksIncomeRoute
   '/md_/how-it-works_/income': typeof MdHowItWorksIncomeRoute
+  '/me_/how-it-works_/income': typeof MeHowItWorksIncomeRoute
   '/mi_/how-it-works_/income': typeof MiHowItWorksIncomeRoute
   '/mn_/how-it-works_/income': typeof MnHowItWorksIncomeRoute
   '/mo_/how-it-works_/income': typeof MoHowItWorksIncomeRoute
@@ -1745,6 +1781,7 @@ export interface FileRouteTypes {
     | '/ma'
     | '/map'
     | '/md'
+    | '/me'
     | '/mi'
     | '/mn'
     | '/mo'
@@ -1810,6 +1847,8 @@ export interface FileRouteTypes {
     | '/ma/how-it-works'
     | '/md/about'
     | '/md/how-it-works'
+    | '/me/about'
+    | '/me/how-it-works'
     | '/mi/about'
     | '/mi/how-it-works'
     | '/mn/about'
@@ -1884,6 +1923,7 @@ export interface FileRouteTypes {
     | '/la/how-it-works/income'
     | '/ma/how-it-works/income'
     | '/md/how-it-works/income'
+    | '/me/how-it-works/income'
     | '/mi/how-it-works/income'
     | '/mn/how-it-works/income'
     | '/mo/how-it-works/income'
@@ -1936,6 +1976,7 @@ export interface FileRouteTypes {
     | '/ma'
     | '/map'
     | '/md'
+    | '/me'
     | '/mi'
     | '/mn'
     | '/mo'
@@ -2001,6 +2042,8 @@ export interface FileRouteTypes {
     | '/ma/how-it-works'
     | '/md/about'
     | '/md/how-it-works'
+    | '/me/about'
+    | '/me/how-it-works'
     | '/mi/about'
     | '/mi/how-it-works'
     | '/mn/about'
@@ -2075,6 +2118,7 @@ export interface FileRouteTypes {
     | '/la/how-it-works/income'
     | '/ma/how-it-works/income'
     | '/md/how-it-works/income'
+    | '/me/how-it-works/income'
     | '/mi/how-it-works/income'
     | '/mn/how-it-works/income'
     | '/mo/how-it-works/income'
@@ -2127,6 +2171,7 @@ export interface FileRouteTypes {
     | '/ma'
     | '/map'
     | '/md'
+    | '/me'
     | '/mi'
     | '/mn'
     | '/mo'
@@ -2192,6 +2237,8 @@ export interface FileRouteTypes {
     | '/ma_/how-it-works'
     | '/md_/about'
     | '/md_/how-it-works'
+    | '/me_/about'
+    | '/me_/how-it-works'
     | '/mi_/about'
     | '/mi_/how-it-works'
     | '/mn_/about'
@@ -2266,6 +2313,7 @@ export interface FileRouteTypes {
     | '/la_/how-it-works_/income'
     | '/ma_/how-it-works_/income'
     | '/md_/how-it-works_/income'
+    | '/me_/how-it-works_/income'
     | '/mi_/how-it-works_/income'
     | '/mn_/how-it-works_/income'
     | '/mo_/how-it-works_/income'
@@ -2319,6 +2367,7 @@ export interface RootRouteChildren {
   MaRoute: typeof MaRoute
   MapRoute: typeof MapRoute
   MdRoute: typeof MdRoute
+  MeRoute: typeof MeRoute
   MiRoute: typeof MiRoute
   MnRoute: typeof MnRoute
   MoRoute: typeof MoRoute
@@ -2384,6 +2433,8 @@ export interface RootRouteChildren {
   MaHowItWorksRoute: typeof MaHowItWorksRoute
   MdAboutRoute: typeof MdAboutRoute
   MdHowItWorksRoute: typeof MdHowItWorksRoute
+  MeAboutRoute: typeof MeAboutRoute
+  MeHowItWorksRoute: typeof MeHowItWorksRoute
   MiAboutRoute: typeof MiAboutRoute
   MiHowItWorksRoute: typeof MiHowItWorksRoute
   MnAboutRoute: typeof MnAboutRoute
@@ -2458,6 +2509,7 @@ export interface RootRouteChildren {
   LaHowItWorksIncomeRoute: typeof LaHowItWorksIncomeRoute
   MaHowItWorksIncomeRoute: typeof MaHowItWorksIncomeRoute
   MdHowItWorksIncomeRoute: typeof MdHowItWorksIncomeRoute
+  MeHowItWorksIncomeRoute: typeof MeHowItWorksIncomeRoute
   MiHowItWorksIncomeRoute: typeof MiHowItWorksIncomeRoute
   MnHowItWorksIncomeRoute: typeof MnHowItWorksIncomeRoute
   MoHowItWorksIncomeRoute: typeof MoHowItWorksIncomeRoute
@@ -2690,6 +2742,13 @@ declare module '@tanstack/react-router' {
       path: '/mi'
       fullPath: '/mi'
       preLoaderRoute: typeof MiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me': {
+      id: '/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof MeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/md': {
@@ -3245,6 +3304,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MiAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me_/how-it-works': {
+      id: '/me_/how-it-works'
+      path: '/me/how-it-works'
+      fullPath: '/me/how-it-works'
+      preLoaderRoute: typeof MeHowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me_/about': {
+      id: '/me_/about'
+      path: '/me/about'
+      fullPath: '/me/about'
+      preLoaderRoute: typeof MeAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/md_/how-it-works': {
       id: '/md_/how-it-works'
       path: '/md/how-it-works'
@@ -3686,6 +3759,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MiHowItWorksIncomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me_/how-it-works_/income': {
+      id: '/me_/how-it-works_/income'
+      path: '/me/how-it-works/income'
+      fullPath: '/me/how-it-works/income'
+      preLoaderRoute: typeof MeHowItWorksIncomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/md_/how-it-works_/income': {
       id: '/md_/how-it-works_/income'
       path: '/md/how-it-works/income'
@@ -3839,6 +3919,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaRoute: MaRoute,
   MapRoute: MapRoute,
   MdRoute: MdRoute,
+  MeRoute: MeRoute,
   MiRoute: MiRoute,
   MnRoute: MnRoute,
   MoRoute: MoRoute,
@@ -3904,6 +3985,8 @@ const rootRouteChildren: RootRouteChildren = {
   MaHowItWorksRoute: MaHowItWorksRoute,
   MdAboutRoute: MdAboutRoute,
   MdHowItWorksRoute: MdHowItWorksRoute,
+  MeAboutRoute: MeAboutRoute,
+  MeHowItWorksRoute: MeHowItWorksRoute,
   MiAboutRoute: MiAboutRoute,
   MiHowItWorksRoute: MiHowItWorksRoute,
   MnAboutRoute: MnAboutRoute,
@@ -3978,6 +4061,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaHowItWorksIncomeRoute: LaHowItWorksIncomeRoute,
   MaHowItWorksIncomeRoute: MaHowItWorksIncomeRoute,
   MdHowItWorksIncomeRoute: MdHowItWorksIncomeRoute,
+  MeHowItWorksIncomeRoute: MeHowItWorksIncomeRoute,
   MiHowItWorksIncomeRoute: MiHowItWorksIncomeRoute,
   MnHowItWorksIncomeRoute: MnHowItWorksIncomeRoute,
   MoHowItWorksIncomeRoute: MoHowItWorksIncomeRoute,
