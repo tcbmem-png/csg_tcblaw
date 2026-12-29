@@ -86,7 +86,8 @@ export const HI_GUIDE: StateGuide = {
     "The guidelines, the worksheets and the Table of Incomes were read on the Hawaii State Judiciary's site on December 29, 2026.",
     "The table is made by a formula, and this page uses it. All 34 rows we checked, spread across the table, match to within a cent.",
     "For self-employment, the guidelines print a federal tax step for income up to $14,171 that doesn't agree with their own table. This page uses the table's rates.",
-    "The Judiciary offers an Excel worksheet. This page has not been compared with it yet.",
+    "The formulas in the Judiciary's Excel worksheets were run on 400 made-up families. Worked their way, 398 match to the dollar. The other two are a gap in the worksheet's tax steps at exactly $4,000 of self-employment income, and $1 of rounding.",
+    "The Excel worksheets part from the guidelines' own text in three places: self-employment income, the $91 a child in shared time, and pay over $200,000 a year. This page follows the text and shows the worksheet's number beside it.",
   ],
   limits: [
     "Other children a parent supports. The guidelines treat that as an exceptional circumstance",

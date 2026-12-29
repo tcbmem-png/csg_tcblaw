@@ -59,6 +59,7 @@ export interface HiInputs {
 
 const pos = (n: number | undefined) => Math.max(0, n ?? 0);
 const whole = (n: number) => Math.round(n + 1e-9);
+const signedWhole = (n: number) => Math.sign(n) * whole(Math.abs(n));
 const cents = (n: number) => Math.round((n + 1e-9) * 100) / 100;
 const both = (f: (w: Who) => number): Pair => ({ a: f("a"), b: f("b") });
 const other = (w: Who): Who => (w === "a" ? "b" : "a");
@@ -84,11 +85,31 @@ export function hiSelfTax(net: number): number {
   const self = Math.min(earned, HI_WAGE_BASE) * 0.153 + Math.max(0, earned - HI_WAGE_BASE) * 0.029;
   return self + incomeTax(net - self / 2);
 }
+
+/**
+ * The Judiciary's Excel worksheets (Rev. 2/2024), where they part from the guidelines' text. Used
+ * only to show their number beside this page's. For wages: no federal tax over $539,900 a year or
+ * under $10,275, no state tax over $200,000 or under $2,400, and 0.09% more Medicare past
+ * $200,000 (on all of Parent A's wages, on the part above for Parent B).
+ */
+function sheetWageTax(gross: number, who: Who): number {
+  const year = gross * 12;
+  const federal = year > 10275 && year <= 539900 ? monthlyTax(HI_FEDERAL_2022, gross) : 0;
+  const state = year > 2400 && year <= 200000 ? monthlyTax(HI_STATE_2022, gross) : 0;
+  const extra = year > 200000 ? (who === "a" ? gross : gross - 200000 / 12) * 0.0009 : 0;
+  return Math.min(gross, HI_WAGE_BASE) * 0.062 + gross * 0.0145 + federal + state + extra;
+}
+/** Takes off half the self-employment tax, and taxes the income before that half comes off. */
+function sheetSelfTax(net: number): number {
+  const earned = net * 0.9235;
+  const self = Math.min(earned, HI_WAGE_BASE) * 0.153 + Math.max(0, earned - HI_WAGE_BASE) * 0.029;
+  return self / 2 + incomeTax(net);
+}
 /** Table of Incomes, net income column. */
 export const hiNet = (gross: number) =>
   cents(Math.max(0, gross - hiWageTax(gross) - HI_FIGURES.reserve));
 
-export function calculateHi(i: HiInputs) {
+export function calculateHi(i: HiInputs, asSheet = false) {
   const children = Math.max(1, Math.floor(i.children));
   const least = HI_FIGURES.minimum * children;
 
@@ -99,8 +120,13 @@ export function calculateHi(i: HiInputs) {
       pos(i[w].gross) + pos(i[w].selfEmployment) + pos(i[w].untaxed) - pos(i[w].spousalPaid),
     ),
   );
-  const taxes = both((w) => hiWageTax(pos(i[w].gross)) + hiSelfTax(pos(i[w].selfEmployment)));
-  const net = both((w) => cents(Math.max(0, gross[w] - taxes[w] - HI_FIGURES.reserve)));
+  const wageTax = both((w) =>
+    asSheet ? sheetWageTax(pos(i[w].gross), w) : hiWageTax(pos(i[w].gross)),
+  );
+  const selfTax = both((w) => (asSheet ? sheetSelfTax : hiSelfTax)(pos(i[w].selfEmployment)));
+  const taxes = both((w) => wageTax[w] + selfTax[w]);
+  /** Whole dollars, as the Judiciary's worksheet rounds line 2. */
+  const net = both((w) => whole(Math.max(0, gross[w] - taxes[w] - HI_FIGURES.reserve)));
   const combined = net.a + net.b;
   const percent = both((w) => (combined > 0 ? whole((net[w] / combined) * 100) : 0));
 
@@ -109,7 +135,10 @@ export function calculateHi(i: HiInputs) {
   const paid = both((w) => pos(i[w].childCare) + pos(i[w].health));
   const costs = paid.a + paid.b;
   const need = base + costs;
-  const solaIncome = both((w) => Math.max(0, gross[w] - HI_FIGURES.sola));
+  /** § III.D.2: before tax. The Excel worksheet uses self-employment income after tax. */
+  const solaIncome = both((w) =>
+    Math.max(0, gross[w] - (asSheet ? selfTax[w] : 0) - HI_FIGURES.sola),
+  );
   const left = Math.max(0, solaIncome.a + solaIncome.b - need);
   const solaRate = Math.min(3, children) * 10;
   const sola = (left * solaRate) / 100;
@@ -117,15 +146,20 @@ export function calculateHi(i: HiInputs) {
 
   /** Line 14, with the minimum and maximum of §§ V.K and V.M. */
   const share = both((w) => (total * percent[w]) / 100);
-  const bound = both((w) => (net[w] > least ? Math.min(net[w], Math.max(least, share[w])) : least));
+  const bound = both((w) =>
+    net[w] > least ? whole(Math.min(net[w], Math.max(least, share[w]))) : least,
+  );
   /** Line 17. Below zero means a parent already pays more than their share. */
   const owed = both((w) => whole(bound[w] - paid[w]));
   const pays = both((w) => Math.max(0, owed[w]));
 
-  /** Lines 18 to 21: signed, positive when Parent B pays. */
-  const equalOwed = both((w) => Math.max(least, owed[w]));
+  /**
+   * Lines 18 to 21: signed, positive when Parent B pays. § II.B.1.a sets line 18 at $91 a child or
+   * more. The Excel worksheet leaves that out.
+   */
+  const equalOwed = both((w) => (asSheet ? pays[w] : Math.max(least, owed[w])));
   const equalNet = ((equalOwed.b - equalOwed.a) * 6) / 12;
-  const equal = Math.sign(equalNet) * whole(Math.abs(equalNet));
+  const equal = signedWhole(equalNet);
 
   const nightsB = Math.min(365, pos(i.nightsB));
   const fewer: Who = nightsB <= 182.5 ? "b" : "a";
@@ -142,7 +176,10 @@ export function calculateHi(i: HiInputs) {
   let split: Pair | undefined;
   if (withA !== undefined) {
     kind = "split";
-    split = { a: (pays.a / children) * (children - withA), b: (pays.b / children) * withA };
+    split = {
+      a: cents(pays.a / children) * (children - withA),
+      b: cents(pays.b / children) * withA,
+    };
     signed = split.b - split.a;
   } else if (nights >= 182.5) {
     kind = "equal";
@@ -151,7 +188,7 @@ export function calculateHi(i: HiInputs) {
     kind = "extensive";
     /** Lines 23 to 29, from the side of the parent with fewer nights. */
     const line24 = fewer === "b" ? equal : -equal;
-    credit = ((pays[fewer] - line24) / 40) * (nights - HI_NIGHTS);
+    credit = signedWhole(((pays[fewer] - line24) / 40) * (nights - HI_NIGHTS));
     const line29 = pays[fewer] - credit;
     signed = fewer === "b" ? line29 : -line29;
   }
@@ -192,5 +229,22 @@ export function calculateHi(i: HiInputs) {
     perChild: cents(support / children),
     /** The credits took a sole custody amount under $91 a child (§ V.M). */
     under: kind === "sole" && support < least,
+  };
+}
+
+/** The Excel worksheet's number and why it differs, or undefined when the two agree within $2. */
+export function hiSheet(i: HiInputs) {
+  const page = calculateHi(i);
+  const sheet = calculateHi(i, true);
+  const signed = (r: typeof page) => (r.payer === "b" ? r.support : -r.support);
+  if (Math.abs(signed(page) - signed(sheet)) < 2) return undefined;
+  const either = (f: (w: Who) => boolean) => f("a") || f("b");
+  const shared = page.kind === "equal" || page.kind === "extensive";
+  return {
+    support: sheet.support,
+    payer: sheet.payer,
+    self: either((w) => pos(i[w].selfEmployment) > 0),
+    line18: shared && either((w) => page.owed[w] < page.least),
+    high: either((w) => pos(i[w].gross) * 12 > 200000),
   };
 }
