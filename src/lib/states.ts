@@ -195,7 +195,20 @@ export const STATES: StateEntry[] = [
       "Matches the court's own electronic worksheet for all 300 made-up families, to the dollar.",
     scheduleEffectiveDate: "2025-12-01",
   },
-  { code: "RI", name: "Rhode Island", status: "planned", tile: [10, 2], modelKey: "income_shares" },
+  {
+    code: "RI",
+    name: "Rhode Island",
+    model: "Income Shares Model",
+    cite: "Admin. Order 2023-02",
+    status: "available",
+    route: "/ri",
+    tile: [10, 2],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "We found no official online calculator to check against. The page matches eight of the nine worked examples in the court's order. The ninth has a rounding slip.",
+    scheduleEffectiveDate: "2023-07-01",
+  },
 
   // Row 3
   {
