@@ -405,7 +405,20 @@ export const STATES: StateEntry[] = [
     reviewNote: "Checked against the state's own calculator on 59 made-up families.",
     scheduleEffectiveDate: "2023-01-01",
   },
-  { code: "CO", name: "Colorado", status: "planned", tile: [2, 4], modelKey: "income_shares" },
+  {
+    code: "CO",
+    name: "Colorado",
+    model: "Income Shares Model",
+    cite: "C.R.S. § 14-10-115",
+    status: "available",
+    route: "/co",
+    tile: [2, 4],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "This uses the rules that took effect March 1, 2026, with the schedule read from the act itself. Five worked examples published by Colorado law firms match. The calculator the state uses asks for an account, so we have not compared against it.",
+    scheduleEffectiveDate: "2026-03-01",
+  },
   {
     code: "NE",
     name: "Nebraska",
