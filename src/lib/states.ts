@@ -175,9 +175,16 @@ export const STATES: StateEntry[] = [
   {
     code: "NC",
     name: "North Carolina",
-    status: "planned",
+    model: "Income Shares Model",
+    cite: "N.C.G.S. § 50-13.4(c); AOC-A-162",
+    status: "available",
+    route: "/nc",
     tile: [6, 5],
     modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "This uses the new guidelines for cases heard on or after January 1, 2027. The schedule comes straight from the court's own form. We have not found an official calculator on the new schedule to compare against yet.",
+    scheduleEffectiveDate: "2027-01-01",
   },
   {
     code: "SC",

@@ -24,6 +24,8 @@ export interface IncomeSharesSpec {
    * that parent pays from gross (KY, KRS 403.211(7)(b)).
    */
   soleEarnerPremiumOffGross?: boolean;
+  /** Shown when combined income is above the schedule. */
+  aboveCapNote?: string;
   parenting: { model: ParentingModel; params: unknown };
   lowIncome: {
     model: LowIncomeModel;
