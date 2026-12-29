@@ -82,6 +82,7 @@ import { Route as TxHowItWorksRouteImport } from './routes/tx_.how-it-works'
 import { Route as TxAboutRouteImport } from './routes/tx_.about'
 import { Route as TnWhyWeBuiltThisRouteImport } from './routes/tn_.why-we-built-this'
 import { Route as TnHowItWorksRouteImport } from './routes/tn_.how-it-works'
+import { Route as TnChangeRouteImport } from './routes/tn_.change'
 import { Route as TnAboutRouteImport } from './routes/tn_.about'
 import { Route as SdHowItWorksRouteImport } from './routes/sd_.how-it-works'
 import { Route as SdAboutRouteImport } from './routes/sd_.about'
@@ -578,6 +579,11 @@ const TnWhyWeBuiltThisRoute = TnWhyWeBuiltThisRouteImport.update({
 const TnHowItWorksRoute = TnHowItWorksRouteImport.update({
   id: '/tn_/how-it-works',
   path: '/tn/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TnChangeRoute = TnChangeRouteImport.update({
+  id: '/tn_/change',
+  path: '/tn/change',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TnAboutRoute = TnAboutRouteImport.update({
@@ -1381,6 +1387,7 @@ export interface FileRoutesByFullPath {
   '/sd/about': typeof SdAboutRoute
   '/sd/how-it-works': typeof SdHowItWorksRoute
   '/tn/about': typeof TnAboutRoute
+  '/tn/change': typeof TnChangeRoute
   '/tn/how-it-works': typeof TnHowItWorksRoute
   '/tn/why-we-built-this': typeof TnWhyWeBuiltThisRoute
   '/tx/about': typeof TxAboutRoute
@@ -1588,6 +1595,7 @@ export interface FileRoutesByTo {
   '/sd/about': typeof SdAboutRoute
   '/sd/how-it-works': typeof SdHowItWorksRoute
   '/tn/about': typeof TnAboutRoute
+  '/tn/change': typeof TnChangeRoute
   '/tn/how-it-works': typeof TnHowItWorksRoute
   '/tn/why-we-built-this': typeof TnWhyWeBuiltThisRoute
   '/tx/about': typeof TxAboutRoute
@@ -1796,6 +1804,7 @@ export interface FileRoutesById {
   '/sd_/about': typeof SdAboutRoute
   '/sd_/how-it-works': typeof SdHowItWorksRoute
   '/tn_/about': typeof TnAboutRoute
+  '/tn_/change': typeof TnChangeRoute
   '/tn_/how-it-works': typeof TnHowItWorksRoute
   '/tn_/why-we-built-this': typeof TnWhyWeBuiltThisRoute
   '/tx_/about': typeof TxAboutRoute
@@ -2005,6 +2014,7 @@ export interface FileRouteTypes {
     | '/sd/about'
     | '/sd/how-it-works'
     | '/tn/about'
+    | '/tn/change'
     | '/tn/how-it-works'
     | '/tn/why-we-built-this'
     | '/tx/about'
@@ -2212,6 +2222,7 @@ export interface FileRouteTypes {
     | '/sd/about'
     | '/sd/how-it-works'
     | '/tn/about'
+    | '/tn/change'
     | '/tn/how-it-works'
     | '/tn/why-we-built-this'
     | '/tx/about'
@@ -2419,6 +2430,7 @@ export interface FileRouteTypes {
     | '/sd_/about'
     | '/sd_/how-it-works'
     | '/tn_/about'
+    | '/tn_/change'
     | '/tn_/how-it-works'
     | '/tn_/why-we-built-this'
     | '/tx_/about'
@@ -2627,6 +2639,7 @@ export interface RootRouteChildren {
   SdAboutRoute: typeof SdAboutRoute
   SdHowItWorksRoute: typeof SdHowItWorksRoute
   TnAboutRoute: typeof TnAboutRoute
+  TnChangeRoute: typeof TnChangeRoute
   TnHowItWorksRoute: typeof TnHowItWorksRoute
   TnWhyWeBuiltThisRoute: typeof TnWhyWeBuiltThisRoute
   TxAboutRoute: typeof TxAboutRoute
@@ -3206,6 +3219,13 @@ declare module '@tanstack/react-router' {
       path: '/tn/how-it-works'
       fullPath: '/tn/how-it-works'
       preLoaderRoute: typeof TnHowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tn_/change': {
+      id: '/tn_/change'
+      path: '/tn/change'
+      fullPath: '/tn/change'
+      preLoaderRoute: typeof TnChangeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tn_/about': {
@@ -4275,6 +4295,7 @@ const rootRouteChildren: RootRouteChildren = {
   SdAboutRoute: SdAboutRoute,
   SdHowItWorksRoute: SdHowItWorksRoute,
   TnAboutRoute: TnAboutRoute,
+  TnChangeRoute: TnChangeRoute,
   TnHowItWorksRoute: TnHowItWorksRoute,
   TnWhyWeBuiltThisRoute: TnWhyWeBuiltThisRoute,
   TxAboutRoute: TxAboutRoute,

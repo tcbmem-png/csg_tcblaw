@@ -20,6 +20,8 @@ import {
   type CaseCaption,
 } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
+import { FileText } from "lucide-react";
+import { sendToPapers } from "@/lib/papers/tn/handoff";
 
 export const Route = createFileRoute("/tn")({
   head: () => ({
@@ -120,7 +122,7 @@ function TNCalculatorPage() {
             statutory presumptive cap analysis under § 36-5-101(e)(1)(B),
             and any add-ons or deviations you specify. Every computed line
             shows the rule that authorizes it. The worksheet downloads in
-            two formats: AOC-format for chancery filing and an annotated
+            two formats: the state's own layout and an annotated
             version for mediation and analysis. Free, no signup.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
@@ -184,8 +186,8 @@ function TNCalculatorPage() {
                 className="mb-4"
               />
               {/* On-screen annotated worksheet. Both PDFs are generated
-                  directly by the renderers in src/lib/pdf/ — the AOC PDF
-                  is a true replica of the State of Tennessee form, while
+                  in the browser — the state-format PDF follows the layout
+                  in Rule 1240-02-04-.08(4), while
                   the annotated PDF mirrors what's shown here. */}
               <OfficialWorksheet
                 inputs={inputs}
@@ -206,6 +208,19 @@ function TNCalculatorPage() {
             onViewWorksheet={() => setTab("worksheet")}
             onViewComparison={() => setTab("comparison")}
           />
+          {outputs.errors.length === 0 && (
+            <Link
+              to="/tn/change"
+              onClick={() => sendToPapers(inputs, caption)}
+              className="mt-4 flex min-h-12 items-center gap-3 rounded-lg border border-rule bg-card p-4 text-sm text-ink shadow-sm transition-colors hover:border-primary"
+            >
+              <FileText aria-hidden className="size-6 shrink-0 text-primary" />
+              <span>
+                Already have an order?
+                <span className="block font-medium text-primary">Papers to change it →</span>
+              </span>
+            </Link>
+          )}
         </aside>
       </div>
     </div>
