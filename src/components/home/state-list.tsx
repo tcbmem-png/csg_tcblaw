@@ -69,25 +69,27 @@ export function StateList() {
         </Section>
       )}
 
-      <Section title="Planned" count={planned.length}>
-        <div className="space-y-4">
-          {MODEL_ORDER.map((m) => {
-            const list = planned.filter((s) => s.modelKey === m);
-            if (list.length === 0) return null;
-            return (
-              <div key={m}>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {MODEL_HEADER[m]}{" "}
-                  <span className="text-muted-foreground/70">({list.length})</span>
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {list.map((s) => s.name).join(", ")}.
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
+      {planned.length > 0 && (
+        <Section title="Planned" count={planned.length}>
+          <div className="space-y-4">
+            {MODEL_ORDER.map((m) => {
+              const list = planned.filter((s) => s.modelKey === m);
+              if (list.length === 0) return null;
+              return (
+                <div key={m}>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {MODEL_HEADER[m]}{" "}
+                    <span className="text-muted-foreground/70">({list.length})</span>
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {list.map((s) => s.name).join(", ")}.
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+      )}
     </div>
   );
 }
