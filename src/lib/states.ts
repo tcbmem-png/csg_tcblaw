@@ -143,7 +143,20 @@ export const STATES: StateEntry[] = [
       "The percentages come straight from the Idaho court rule, and the rule's own examples come out the same. We have not found an official online calculator to compare.",
     scheduleEffectiveDate: "2026-11-16",
   },
-  { code: "MT", name: "Montana", status: "planned", tile: [2, 2], modelKey: "melson" },
+  {
+    code: "MT",
+    name: "Montana",
+    model: "Melson Formula",
+    cite: "ARM 37.62.101",
+    status: "available",
+    route: "/mt",
+    tile: [2, 2],
+    modelKey: "melson",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The math follows the state's Worksheets A to E line by line, with its 2026 tables. We have not found a working official calculator to compare against.",
+    scheduleEffectiveDate: "2026-02-01",
+  },
   {
     code: "ND",
     name: "North Dakota",
