@@ -242,6 +242,14 @@ export function OfficialWorksheet({
           a={incomeSourceLabel(inputs.parentAIncomeMethodology)}
           b={incomeSourceLabel(inputs.parentBIncomeMethodology)}
         />
+        {(inputs.parentAFederalBenefit > 0 || inputs.parentBFederalBenefit > 0) && (
+          <Line
+            n="+"
+            label="Plus: child's federal benefit, Rule .04(3)(a)5"
+            a={`$${fmt(inputs.parentAFederalBenefit)}`}
+            b={`$${fmt(inputs.parentBFederalBenefit)}`}
+          />
+        )}
         <Line
           n="3a"
           label="Less: self-employment tax credit"

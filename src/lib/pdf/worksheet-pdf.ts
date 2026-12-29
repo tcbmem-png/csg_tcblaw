@@ -172,6 +172,8 @@ export async function renderWorksheetPdf(args: {
   h2(ctx, "I. Adjusted Gross Income");
   row(ctx, { n: "#", label: "Item", a, b, total: "Combined", header: true });
   row(ctx, { n: "1", label: "Monthly gross income", a: fmt(inputs.parentAGrossMonthly), b: fmt(inputs.parentBGrossMonthly) });
+  if (inputs.parentAFederalBenefit > 0 || inputs.parentBFederalBenefit > 0)
+    row(ctx, { n: "+", label: "Child's federal benefit, Rule .04(3)(a)5", a: fmt(inputs.parentAFederalBenefit), b: fmt(inputs.parentBFederalBenefit) });
   row(ctx, { n: "2", label: "Self-employment tax credit", a: fmt(inputs.parentASECredit), b: fmt(inputs.parentBSECredit) });
   row(ctx, { n: "3", label: "Credit: prior support", a: fmt(inputs.parentAPriorSupport), b: fmt(inputs.parentBPriorSupport) });
   row(ctx, { n: "4", label: "Credit: in-home children", a: fmt(inputs.parentAInhomeCredit), b: fmt(inputs.parentBInhomeCredit) });
