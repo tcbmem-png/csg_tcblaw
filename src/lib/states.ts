@@ -83,9 +83,14 @@ export const STATES: StateEntry[] = [
   {
     code: "NH",
     name: "New Hampshire",
-    status: "planned",
+    model: "Income Shares Model",
+    cite: "RSA 458-C",
+    status: "available",
+    route: "/nh",
     tile: [10, 1],
     modelKey: "income_shares",
+    reviewNote: "Checked against the state's own calculator on 46 made-up families.",
+    scheduleEffectiveDate: "2026-04-01",
   },
 
   // Row 2
