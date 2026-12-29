@@ -15,6 +15,7 @@ import { povertyGuidelineReserve } from "./poverty-guideline-reserve";
 import { lowIncomeDeviationTable } from "./low-income-deviation-table";
 import { obligorNetReserve } from "./obligor-net-reserve";
 import { payorAloneLesser } from "./payor-alone-lesser";
+import { payorAloneShaded } from "./payor-alone-shaded";
 import { statutoryMinimum } from "./statutory-minimum";
 
 export const LOW_INCOME_STRATEGIES = {
@@ -33,6 +34,8 @@ export const LOW_INCOME_STRATEGIES = {
   obligor_net_reserve: obligorNetReserve,
   // KY's lesser-of reserve on the payor's income alone (KRS 403.212(5)).
   payor_alone_lesser: payorAloneLesser,
+  // NC's shaded area, worked on the payor's income alone (AOC-A-162).
+  payor_alone_shaded: payorAloneShaded,
   // VA's presumptive minimum after add-ons (Va. Code § 20-108.2(B)).
   statutory_minimum: statutoryMinimum,
 } as const;
@@ -57,5 +60,7 @@ export { obligorNetReserve } from "./obligor-net-reserve";
 export type { ObligorNetReserveParams } from "./obligor-net-reserve";
 export { payorAloneLesser } from "./payor-alone-lesser";
 export type { PayorAloneLesserParams } from "./payor-alone-lesser";
+export { payorAloneShaded } from "./payor-alone-shaded";
+export type { PayorAloneShadedParams } from "./payor-alone-shaded";
 export { statutoryMinimum } from "./statutory-minimum";
 export type { StatutoryMinimumParams } from "./statutory-minimum";

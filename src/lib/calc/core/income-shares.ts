@@ -122,6 +122,7 @@ export function incomeShares(
     return emptyOutputs([...errors, (e as Error).message], warnings);
   }
   const bcso = lookup.bcso;
+  if (lookup.source === "above_cap" && spec.aboveCapNote) warnings.push(spec.aboveCapNote);
 
   // --- Presumptive support: split custody (separate group worksheets) or the
   //     state's parenting-time strategy. ---
@@ -226,6 +227,11 @@ export function incomeShares(
       spec.lowIncome.params,
     );
     guidelineFromA = li.presumptiveAfterAdjustment;
+    if (li.suppressAddOns) {
+      addOnsTotalFromA = 0;
+      presumptiveFromA = guidelineFromA;
+    }
+    if (li.overrideBcso != null) bcsoReported = li.overrideBcso;
     ssrApplied = li.applied;
     if (li.note) warnings.push(li.note);
     if (li.minimumApplied) minimumOrderApplied = true;

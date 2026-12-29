@@ -62,6 +62,8 @@ export const KY_INCOME_SHARES_SPEC: IncomeSharesSpec = {
   model: "income_shares_gross",
   schedule: KY_SCHEDULE_CONFIG,
   soleEarnerPremiumOffGross: true,
+  aboveCapNote:
+    "Combined income is above $30,000 a month, so the amount is up to the court (KRS 403.212(7)). This number uses the $30,000 row.",
   parenting: { model: "day_band_credit", params: KY_PARENTING_PARAMS },
   lowIncome: {
     model: "payor_alone_lesser",
