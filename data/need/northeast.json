@@ -1,0 +1,1199 @@
+{
+ "states": [
+  {
+   "state": "CT",
+   "tool": {
+    "v": "file",
+    "note": "There is a paper worksheet. We found no online calculator from the courts or the agency.",
+    "src": [
+     {
+      "url": "https://forms.justia.com/connecticut/statewide/family/worksheet-for-the-connecticut-child-support-and-63420.html",
+      "title": "Worksheet for the CT guidelines (form listing)",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.jud.ct.gov/childsupport/faq_eng.htm",
+      "title": "CT Judicial Branch: child support FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The courts post the motion and instructions. Support Enforcement Services can prepare forms if the order is 15% off.",
+    "src": [
+     {
+      "url": "https://www.jud.ct.gov/forms/grouped/family/modification.htm",
+      "title": "CT Judicial Branch: family modification forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.jud.ct.gov/childsupport/faq_eng.htm",
+      "title": "CT Judicial Branch: child support FAQ",
+      "as_of": "undated"
+     }
+    ],
+    "names": [
+     {
+      "name": "CT Judicial Branch",
+      "what": "Motion, affidavit and fee waiver forms with instructions",
+      "url": "https://www.jud.ct.gov/forms/grouped/family/modification.htm"
+     },
+     {
+      "name": "Support Enforcement Services",
+      "what": "Reviews orders and can prepare court forms",
+      "url": "https://www.jud.ct.gov/childsupport/faq_eng.htm"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The amount comes from both parents' combined weekly net income.",
+    "src": [
+     {
+      "url": "https://www.cohenandwolf.com/publication-Connecticut-Increases-Net-Income-Schedule-for-Child-Support-Guidelines-Effective-August-1-2026",
+      "title": "Cohen and Wolf: CT schedule change",
+      "as_of": "2026-08"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Motion for Modification, form JD-FM-174, is used statewide.",
+    "src": [
+     {
+      "url": "https://www.jud.ct.gov/forms/grouped/family/modification.htm",
+      "title": "CT Judicial Branch: family modification forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A family support magistrate or a judge can change an order.",
+    "src": [
+     {
+      "url": "https://www.jud.ct.gov/childsupport/faq_eng.htm",
+      "title": "CT Judicial Branch: child support FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "A court form lets parents who agree ask for approval without appearing. Otherwise the parent asking must attend.",
+    "src": [
+     {
+      "url": "https://www.jud.ct.gov/webforms/forms/fm280.pdf",
+      "title": "JD-FM-280, approval of agreement on motion(s)",
+      "as_of": "2021-06"
+     },
+     {
+      "url": "https://www.jud.ct.gov/childsupport/faq_eng.htm",
+      "title": "CT Judicial Branch: child support FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 180,
+    "note": "Listed fee for changing a family judgment. It can be waived. Some support cases may carry no fee.",
+    "src": [
+     {
+      "url": "https://jud.ct.gov/external/super/courtfee.htm",
+      "title": "CT Superior Court fees",
+      "as_of": "2023-09"
+     },
+     {
+      "url": "https://www.jud.ct.gov/forms/grouped/family/modification.htm",
+      "title": "CT Judicial Branch: family modification forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.cga.ct.gov/Current/pub/chap_816.htm",
+      "title": "CT General Statutes ch. 816, sec. 46b-215",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A substantial change. An order 15% or more away from the guideline amount is presumed to be one.",
+    "src": [
+     {
+      "url": "https://www.cga.ct.gov/Current/pub/chap_816.htm",
+      "title": "CT General Statutes ch. 816, sec. 46b-215",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "Since August 1, 2026 the support table covers combined net income up to $6,000 a week, up from $4,000.",
+   "ask": [
+    "Does the $180 fee apply when only child support is at issue, or when a magistrate hears it?",
+    "Do magistrates accept JD-FM-280 for agreed support changes?",
+    "Is any online calculator planned?"
+   ]
+  },
+  {
+   "state": "ME",
+   "tool": {
+    "v": "open",
+    "note": "The state's online worksheet shows no login. It has blanks for names; we did not test leaving them empty.",
+    "src": [
+     {
+      "url": "https://gateway.maine.gov/DHHS/cswswebnew/Applications/csws/index.aspx",
+      "title": "Maine DHHS Child Support WorkSheet",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The courts and Pine Tree Legal post forms and instructions. We could not confirm a guided interview.",
+    "src": [
+     {
+      "url": "https://www.courts.maine.gov/forms/pdf/packets/fm-motion-to-modify-packet.pdf",
+      "title": "Maine motion to modify packet",
+      "as_of": "2020-12"
+     },
+     {
+      "url": "https://ptla.org/self-help/divorce-custody-family/child-spousal-support",
+      "title": "Pine Tree Legal: child support",
+      "as_of": "undated"
+     }
+    ],
+    "names": [
+     {
+      "name": "Maine Judicial Branch",
+      "what": "Motion to modify packet with instructions",
+      "url": "https://www.courts.maine.gov/forms/pdf/packets/fm-motion-to-modify-packet.pdf"
+     },
+     {
+      "name": "Pine Tree Legal Assistance",
+      "what": "Court forms and plain guides",
+      "url": "https://ptla.org/self-help/divorce-custody-family/child-spousal-support"
+     },
+     {
+      "name": "Maine DHHS",
+      "what": "Online form to request an order review",
+      "url": "https://www.maine.gov/dhhs/ofi/programs-services/child-support-services/request-order-review"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' adjusted gross incomes are added together, then split by share.",
+    "src": [
+     {
+      "url": "https://gateway.maine.gov/DHHS/cswswebnew/Applications/csws/index.aspx",
+      "title": "Maine DHHS Child Support WorkSheet",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.maine.gov/courts/family/divorce-separation/child-support.html",
+      "title": "Maine courts: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Motion to Modify, form FM-062, is used statewide.",
+    "src": [
+     {
+      "url": "https://www.courts.maine.gov/courts/family/changing.html",
+      "title": "Maine courts: changing a family order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency can change its own orders through a hearing officer. Court orders go to a family law magistrate.",
+    "src": [
+     {
+      "url": "https://legislature.maine.gov/legis/statutes/19-A/title19-Asec2304.html",
+      "title": "Maine 19-A sec. 2304",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.maine.gov/dhhs/ofi/programs-services/child-support-services/request-order-review",
+      "title": "Maine DHHS: request an order review",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.maine.gov/forms/pdf/packets/fm-motion-to-modify-packet.pdf",
+      "title": "Maine motion to modify packet",
+      "as_of": "2020-12"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "Parents who agree and file the papers early can skip the first conference. Otherwise the court may hold a hearing.",
+    "src": [
+     {
+      "url": "https://www.courts.maine.gov/forms/pdf/packets/fm-motion-to-modify-packet.pdf",
+      "title": "Maine motion to modify packet",
+      "as_of": "2020-12"
+     },
+     {
+      "url": "https://www.courts.maine.gov/courts/family/changing.html",
+      "title": "Maine courts: changing a family order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "free",
+    "usd": 0,
+    "note": "No filing fee if the motion asks only to change child support.",
+    "src": [
+     {
+      "url": "https://www.courts.maine.gov/courts/family/changing.html",
+      "title": "Maine courts: changing a family order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Three years since the order, or sooner if income changes would move support by 15% or more.",
+    "src": [
+     {
+      "url": "https://www.courts.maine.gov/courts/family/changing.html",
+      "title": "Maine courts: changing a family order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.maine.gov/courts/family/divorce-separation/child-support.html",
+      "title": "Maine courts: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Does Pine Tree Legal have a guided form for the motion to modify?",
+    "Will the state worksheet run with the name blanks empty?",
+    "How often does the agency change its own orders without a hearing?"
+   ]
+  },
+  {
+   "state": "MA",
+   "tool": {
+    "v": "file",
+    "note": "The court posts a worksheet to fill in online or as a PDF. We could not confirm that it does the math.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/info-details/probate-and-family-court-2025-child-support-guidelines-worksheet-cjd-304",
+      "title": "Massachusetts worksheet CJD 304",
+      "as_of": "2025-12"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The courts post forms and step-by-step pages. We found no guided interview.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/how-to/file-to-change-your-child-support-if-only-one-person-wants-the-change",
+      "title": "MA: change support, one parent asks",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://mass.gov/lists/probate-and-family-court-forms-for-modifications",
+      "title": "MA forms for modifications",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://masslegalhelp.org/es/node/1236",
+      "title": "MassLegalHelp: changing an order by agreement",
+      "as_of": "undated"
+     }
+    ],
+    "names": [
+     {
+      "name": "Mass. Probate and Family Court",
+      "what": "Forms and steps for changing support",
+      "url": "https://www.mass.gov/how-to/file-to-change-your-child-support-if-only-one-person-wants-the-change"
+     },
+     {
+      "name": "MassLegalHelp",
+      "what": "Guide to changing an order by agreement",
+      "url": "https://masslegalhelp.org/es/node/1236"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "The guideline uses both parents' income and a statewide chart.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/doc/2025-child-support-guidelines-effective-december-1-2025/download",
+      "title": "MA 2025 Child Support Guidelines",
+      "as_of": "2025-12"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Complaint for Modification, CJD 104, or a joint petition, CJD 124, if both agree.",
+    "src": [
+     {
+      "url": "https://mass.gov/lists/probate-and-family-court-forms-for-modifications",
+      "title": "MA forms for modifications",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "Only the court can change the order, and a judge decides.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/service-details/learn-about-changing-a-child-support-order",
+      "title": "MA: about changing a support order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If both agree, the court sets a hearing only if papers are wrong or the judge has questions.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/how-to/file-changes-to-child-support-if-both-parties-agree-to-the-change",
+      "title": "MA: change support, both agree",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "$50 plus $5 for a summons. Parents with low income can ask for a waiver.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/how-to/file-to-change-your-child-support-if-only-one-person-wants-the-change",
+      "title": "MA: change support, one parent asks",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://masslegalhelp.org/es/node/1236",
+      "title": "MassLegalHelp: changing an order by agreement",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "When the order no longer matches the guideline amount, health insurance changes, or another major change happens.",
+    "src": [
+     {
+      "url": "https://www.mass.gov/service-details/learn-about-changing-a-child-support-order",
+      "title": "MA: about changing a support order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "New guidelines and a new worksheet took effect December 1, 2025.",
+   "ask": [
+    "Does the court's online worksheet do the math and work without an account?",
+    "Is a guided interview for support changes planned?",
+    "How long do contested support changes take?"
+   ]
+  },
+  {
+   "state": "NH",
+   "tool": {
+    "v": "open",
+    "note": "The state has a free online calculator. We ran 46 made-up families through it.",
+    "src": [
+     {
+      "url": "https://Www.Dhhs.Nh.Gov/programs-services/childcare-parenting-childbirth/child-support-services/child-support-guidelines",
+      "title": "NH DHHS guidelines and calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The court has a petition form, and 603 Legal Aid and the state offer kits. We found no guided interview.",
+    "src": [
+     {
+      "url": "https://courts.nh.gov/our-courts/circuit-court/family-division/child-support",
+      "title": "NH Circuit Court: child support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.womenslaw.org/laws/nh/child-support",
+      "title": "WomensLaw: NH child support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents/2021-11/css-modificationkit.pdf",
+      "title": "NH DHHS modification kit",
+      "as_of": "2021-11"
+     }
+    ],
+    "names": [
+     {
+      "name": "NH Circuit Court",
+      "what": "Petition to Change Court Order and instructions",
+      "url": "https://courts.nh.gov/our-courts/circuit-court/family-division/child-support"
+     },
+     {
+      "name": "603 Legal Aid",
+      "what": "Kit for changing support, described by WomensLaw",
+      "url": "https://www.womenslaw.org/laws/nh/child-support"
+     },
+     {
+      "name": "NH DHHS",
+      "what": "Kit for changing a support order",
+      "url": "https://Www.Dhhs.Nh.Gov/sites/g/files/ehbemt476/files/documents/2021-11/css-modificationkit.pdf"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The formula uses both parents' net income, after standard tax deductions the state sets each year.",
+    "src": [
+     {
+      "url": "https://gc.nh.gov/rsa/html/XLIII/458-C/458-C-mrg.htm",
+      "title": "NH RSA 458-C",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Petition to Change Court Order is the court's form, filed with a personal data sheet.",
+    "src": [
+     {
+      "url": "https://courts.nh.gov/our-courts/circuit-court/family-division/child-support",
+      "title": "NH Circuit Court: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency can change orders it issued itself. Courts change the rest, sometimes after a hearings officer's recommendation.",
+    "src": [
+     {
+      "url": "https://gc.nh.gov/rsa/html/XLIII/458-C/458-C-mrg.htm",
+      "title": "NH RSA 458-C",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://courts.nh.gov/our-courts/circuit-court/family-division/child-support",
+      "title": "NH Circuit Court: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "unknown",
+    "note": "We could not find whether an agreed or unopposed change can finish without a hearing.",
+    "src": [
+     {
+      "url": "https://courts.nh.gov/our-courts/circuit-court/family-division/child-support",
+      "title": "NH Circuit Court: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 225,
+    "note": "$225, or $135 if both fully agree. An electronic filing surcharge of $30 may be added. Can be waived.",
+    "src": [
+     {
+      "url": "https://www.courtrules.net/new_hampshire/new-hampshire-circuit-family-division/rule-1-3",
+      "title": "NH Family Division Rule 1.3, fees",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Three years since the last order with no reason needed, or any time after a substantial change.",
+    "src": [
+     {
+      "url": "https://gc.nh.gov/rsa/html/XLIII/458-C/458-C-mrg.htm",
+      "title": "NH RSA 458-C",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The state updates the tax deductions and reserve amount each April 1, most recently April 1, 2026.",
+   "ask": [
+    "Can an agreed support change be approved without a hearing?",
+    "Is the fee lower when only child support is at issue?",
+    "How many orders does the agency change itself?"
+   ]
+  },
+  {
+   "state": "NJ",
+   "tool": {
+    "v": "open",
+    "note": "The state's QuickCalc shows no name, email or account fields. It gives an estimate, not a full worksheet.",
+    "src": [
+     {
+      "url": "https://quickcalc.njchildsupport.gov/",
+      "title": "NJ Child Support QuickCalc",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The courts post separate packets for divorced and never-married parents. We found no guided interview.",
+    "src": [
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/11487_fd_appl_mod_kit.pdf",
+      "title": "NJ Courts packet, never-married (FD) cases, CN 11487",
+      "as_of": "2019-09"
+     },
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/10483_post_jdg_kit.pdf",
+      "title": "NJ Courts packet, divorce cases, CN 10483",
+      "as_of": "2020-08"
+     }
+    ],
+    "names": [
+     {
+      "name": "NJ Courts, never-married cases",
+      "what": "Packet to change an existing order",
+      "url": "https://www.njcourts.gov/sites/default/files/forms/11487_fd_appl_mod_kit.pdf"
+     },
+     {
+      "name": "NJ Courts, divorce cases",
+      "what": "Packet to change an order after judgment",
+      "url": "https://www.njcourts.gov/sites/default/files/forms/10483_post_jdg_kit.pdf"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The calculator works out taxes from each parent's gross pay and filing status before setting support.",
+    "src": [
+     {
+      "url": "https://quickcalc.njchildsupport.gov/",
+      "title": "NJ Child Support QuickCalc",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide court packets: CN 11487 for never-married parents, CN 10483 after divorce.",
+    "src": [
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/11487_fd_appl_mod_kit.pdf",
+      "title": "NJ Courts packet, never-married (FD) cases, CN 11487",
+      "as_of": "2019-09"
+     },
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/10483_post_jdg_kit.pdf",
+      "title": "NJ Courts packet, divorce cases, CN 10483",
+      "as_of": "2020-08"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A hearing officer can hear it and recommend an order a judge signs. Either parent can ask for a judge.",
+    "src": [
+     {
+      "url": "https://www.nj.gov/corrections/pdf/OPSS/FRARA/Child%20Support/Child%20Support%20Hearing%20Officer%20Brochure.pdf",
+      "title": "NJ Child Support Hearing Officer brochure",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "judge_choice",
+    "note": "After divorce, a judge can decide on papers. In never-married cases, parents must appear.",
+    "src": [
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/10483_post_jdg_kit.pdf",
+      "title": "NJ Courts packet, divorce cases, CN 10483",
+      "as_of": "2020-08"
+     },
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/11487_fd_appl_mod_kit.pdf",
+      "title": "NJ Courts packet, never-married (FD) cases, CN 11487",
+      "as_of": "2019-09"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "$50 after a divorce, $25 in never-married cases. The courts have a fee waiver form.",
+    "src": [
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/10483_post_jdg_kit.pdf",
+      "title": "NJ Courts packet, divorce cases, CN 10483",
+      "as_of": "2020-08"
+     },
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/11487_fd_appl_mod_kit.pdf",
+      "title": "NJ Courts packet, never-married (FD) cases, CN 11487",
+      "as_of": "2019-09"
+     },
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/11208filingfeewaiver.pdf",
+      "title": "NJ Courts filing fee waiver form, CN 11208",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Important facts must have changed. The agency seeks a change when the new amount differs by 20% or more.",
+    "src": [
+     {
+      "url": "https://www.njcourts.gov/sites/default/files/forms/11487_fd_appl_mod_kit.pdf",
+      "title": "NJ Courts packet, never-married (FD) cases, CN 11487",
+      "as_of": "2019-09"
+     },
+     {
+      "url": "https://regulations.justia.com/states/new-jersey/title-10/chapter-110/subchapter-14/section-10-110-14-2",
+      "title": "N.J.A.C. 10:110-14.2",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "Yearly updates to the guidelines and tax tables took effect June 1, 2026.",
+   "ask": [
+    "Can never-married parents who agree skip the court date?",
+    "How long is the wait for a hearing officer?",
+    "Is an online guided form planned?"
+   ]
+  },
+  {
+   "state": "NY",
+   "tool": {
+    "v": "gated",
+    "note": "The courts' calculator requires the parties' names. New York City's agency has a simpler one covering the paying parent only.",
+    "src": [
+     {
+      "url": "https://www.nycourts.gov/divorce-resources/maintenance-and-child-support-tools",
+      "title": "NY Courts: maintenance and child support tools",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.nyc.gov/site/hra/help/child-support-calculator.page",
+      "title": "NYC HRA child support calculator",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "note": "A free court program asks questions and fills out the petition. No account is required.",
+    "src": [
+     {
+      "url": "https://nycourts.gov/COURTHELP/diy/supportmodification.shtml",
+      "title": "NY CourtHelp: support modification program",
+      "as_of": "undated"
+     }
+    ],
+    "names": [
+     {
+      "name": "NY CourtHelp DIY Forms",
+      "what": "Free interview that fills out the petition",
+      "url": "https://nycourts.gov/COURTHELP/diy/supportmodification.shtml"
+     },
+     {
+      "name": "NY child support program",
+      "what": "Explains changes and helps with the petition",
+      "url": "https://childsupport.ny.gov/order/modify"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "A percentage of both parents' combined income is split by share, with extra low-income limits.",
+    "src": [
+     {
+      "url": "https://www.nyc.gov/site/hra/help/child-support-calculator.page",
+      "title": "NYC HRA child support calculator",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Family Court Form 4-11 is the petition to change support.",
+    "src": [
+     {
+      "url": "https://childsupport.ny.gov/order/modify",
+      "title": "NY child support program: modify an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A support magistrate hears the case. The agency can only make cost of living increases without court.",
+    "src": [
+     {
+      "url": "https://nycourts.gov/courts/nyc/family/faqs_support.shtml",
+      "title": "NYC Family Court: support FAQ",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://childsupport.ny.gov/order/modify",
+      "title": "NY child support program: modify an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "New York City Family Court says it holds a hearing after the petition is served.",
+    "src": [
+     {
+      "url": "https://nycourts.gov/courts/nyc/family/faqs_support.shtml",
+      "title": "NYC Family Court: support FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "free",
+    "usd": 0,
+    "note": "Family Court charges no filing fees.",
+    "src": [
+     {
+      "url": "https://nycourts.gov/courts/nyc/family/faqs_support.shtml",
+      "title": "NYC Family Court: support FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Three years since the order, a 15% change in either parent's income, or another substantial change.",
+    "src": [
+     {
+      "url": "https://childsupport.ny.gov/order/modify",
+      "title": "NY child support program: modify an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "New York City support cases took 6.7 months on average, against 2.8 months elsewhere in the state (2019, 2022 to 2025).",
+     "src": [
+      {
+       "url": "https://herjustice.org/wp-content/uploads/2026/07/Her-Justice-Child-Support-Data-Report-2026-EXEC-SUMMARY-2.pdf",
+       "title": "Her Justice child support court data report",
+       "as_of": "2026-07"
+      }
+     ]
+    }
+   ],
+   "changed": "Poverty and low-income figures changed for 2026: the self-support reserve is now $21,546.",
+   "ask": [
+    "Can parents who agree finish without a hearing?",
+    "How many people complete the court's guided petition each year?",
+    "Will the courts drop the name requirement on their calculator?"
+   ]
+  },
+  {
+   "state": "PA",
+   "tool": {
+    "v": "open",
+    "note": "The state has a free online estimator. We ran 46 made-up families through it. It stops above $30,000 a month.",
+    "src": [
+     {
+      "url": "https://www.humanservices.dhs.pa.gov/CSWS/csws/support_estimator_entry_form_help.aspx",
+      "title": "PA support estimator help",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "A parent with a website password can file the petition online. County offices also give out the petition.",
+    "src": [
+     {
+      "url": "https://www.humanservices.dhs.pa.gov/CSWS/CSWS/forms/Pub%20266%206-22.pdf",
+      "title": "PA child support handbook, Pub 266",
+      "as_of": "2022-06"
+     },
+     {
+      "url": "https://www.courts.phila.gov/pdf/forms/domestic-relations/Petition-to-Modify-Existing-Support-Order.pdf",
+      "title": "Philadelphia petition to modify support",
+      "as_of": "2015-02"
+     }
+    ],
+    "names": [
+     {
+      "name": "PA Child Support Program",
+      "what": "Online petition, needs a website password",
+      "url": "https://www.humanservices.dhs.pa.gov/CSWS/CSWS/forms/Pub%20266%206-22.pdf"
+     },
+     {
+      "name": "Philadelphia Family Court",
+      "what": "County petition and filing instructions",
+      "url": "https://www.courts.phila.gov/pdf/forms/domestic-relations/Petition-to-Modify-Existing-Support-Order.pdf"
+     },
+     {
+      "name": "Delaware County Domestic Relations",
+      "what": "Explains filing in person or online",
+      "url": "https://delcopa.gov/courts/domestic-relations/modifying-support-order"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The amount turns on each parent's monthly net income.",
+    "src": [
+     {
+      "url": "https://regulations.justia.com/states/pennsylvania/title-231/part-i/chapter-1910/rule-1910-19",
+      "title": "Pa.R.Civ.P. 1910.19",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The statewide support rules include a standard petition for modification.",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/title-231/part-I/chapter-1910",
+      "title": "Pa. Code tit. 231 ch. 1910, list of rules",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.humanservices.dhs.pa.gov/CSWS/CSWS/forms/Pub%20266%206-22.pdf",
+      "title": "PA child support handbook, Pub 266",
+      "as_of": "2022-06"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "The county domestic relations office holds a conference first.",
+    "src": [
+     {
+      "url": "https://www.humanservices.dhs.pa.gov/CSWS/CSWS/forms/Pub%20266%206-22.pdf",
+      "title": "PA child support handbook, Pub 266",
+      "as_of": "2022-06"
+     },
+     {
+      "url": "https://www.law.cornell.edu/regulations/pennsylvania/title-231/part-I/chapter-1910",
+      "title": "Pa. Code tit. 231 ch. 1910, list of rules",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If parents agree on an amount at the conference, the court can enter it without a hearing.",
+    "src": [
+     {
+      "url": "https://www.courtrules.net/pennsylvania/pennsylvania-civil-procedure/rule-1910-11",
+      "title": "Pa.R.Civ.P. 1910.11",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "free",
+    "usd": 0,
+    "note": "Philadelphia charges nothing to file. Other counties may differ.",
+    "src": [
+     {
+      "url": "https://www.courts.phila.gov/pdf/forms/domestic-relations/Petition-to-Modify-Existing-Support-Order.pdf",
+      "title": "Philadelphia petition to modify support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A material and substantial change in circumstances. A new guideline amount can count.",
+    "src": [
+     {
+      "url": "https://regulations.justia.com/states/pennsylvania/title-231/part-i/chapter-1910/rule-1910-19",
+      "title": "Pa.R.Civ.P. 1910.19",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "An updated support schedule took effect January 1, 2026.",
+   "ask": [
+    "Does any county charge a fee to ask for a change?",
+    "Can parents who agree skip the conference?",
+    "How many petitions come in through the state website?"
+   ]
+  },
+  {
+   "state": "RI",
+   "tool": {
+    "v": "file",
+    "note": "The state posts a worksheet that parents add up by hand. We found no online calculator.",
+    "src": [
+     {
+      "url": "https://courts.ri.gov/Forms/Family%20Child%20Support%20Guideline%20Worksheet.pdf",
+      "title": "RI guideline worksheet, FC-78",
+      "as_of": "2023-07"
+     },
+     {
+      "url": "https://ocss.ri.gov/attorney-info/child-support-guidelines",
+      "title": "RI OCSS: guidelines",
+      "as_of": "2023-07"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The agency posts request forms and a motion parents can file themselves.",
+    "src": [
+     {
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order",
+      "title": "RI OCSS: modifying an order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ocss.ri.gov/documents/reliefrequestselfrepRI_fill.pdf",
+      "title": "RI Family Court Motion for Relief, FC-REC-6",
+      "as_of": "undated"
+     }
+    ],
+    "names": [
+     {
+      "name": "RI Office of Child Support Services",
+      "what": "Request forms and three-year review packet",
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order"
+     },
+     {
+      "name": "RI Family Court",
+      "what": "Motion for Relief for parents without lawyers",
+      "url": "https://ocss.ri.gov/documents/reliefrequestselfrepRI_fill.pdf"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' gross incomes, less a few deductions, go into one worksheet.",
+    "src": [
+     {
+      "url": "https://courts.ri.gov/Forms/Family%20Child%20Support%20Guideline%20Worksheet.pdf",
+      "title": "RI guideline worksheet, FC-78",
+      "as_of": "2023-07"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Family Court Motion for Relief, form FC-REC-6.",
+    "src": [
+     {
+      "url": "https://ocss.ri.gov/documents/reliefrequestselfrepRI_fill.pdf",
+      "title": "RI Family Court Motion for Relief, FC-REC-6",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order",
+      "title": "RI OCSS: modifying an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A Family Court magistrate hears these motions.",
+    "src": [
+     {
+      "url": "https://ocss.ri.gov/documents/reliefrequestselfrepRI_fill.pdf",
+      "title": "RI Family Court Motion for Relief, FC-REC-6",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order",
+      "title": "RI OCSS: modifying an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "The parent asking must present the case. The motion may be denied if they do not appear.",
+    "src": [
+     {
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order",
+      "title": "RI OCSS: modifying an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "State law sets $130 for family court petitions, and does not say what a motion to change support costs.",
+    "src": [
+     {
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order",
+      "title": "RI OCSS: modifying an order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ocss.ri.gov/documents/reliefrequestselfrepRI_fill.pdf",
+      "title": "RI Family Court Motion for Relief, FC-REC-6",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE9/9-29/9-29-19.htm",
+      "title": "R.I. Gen. Laws 9-29-19",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Three years since the order, or sooner after a substantial change such as losing a job.",
+    "src": [
+     {
+      "url": "https://ocss.ri.gov/custodial-parent-services/modifying-order",
+      "title": "RI OCSS: modifying an order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ocss.ri.gov/documents/reliefrequestselfrepRI_fill.pdf",
+      "title": "RI Family Court Motion for Relief, FC-REC-6",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "What does it cost to file a motion to change support?",
+    "Can parents who agree finish without a hearing?",
+    "Is a new support table due, since the current one dates from July 2023?"
+   ]
+  },
+  {
+   "state": "VT",
+   "tool": {
+    "v": "open",
+    "note": "The state's calculator runs on the web. We have not run it, so a sign-in is possible.",
+    "src": [
+     {
+      "url": "https://www.vtcourts.gov/family/child-support",
+      "title": "Vermont Judiciary, child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Vermont Judiciary",
+      "what": "Forms to request a change or agree",
+      "url": "https://www.vtcourts.gov/family/child-support"
+     },
+     {
+      "name": "VTLawHelp",
+      "what": "Page to prepare a motion to modify",
+      "url": "https://vtlawhelp.org/node/1707/printable/print"
+     }
+    ],
+    "note": "The courts and VTLawHelp post the motion and money forms to fill in and print.",
+    "src": [
+     {
+      "url": "https://vtlawhelp.org/cfp/prepare-motion-modify-child-support",
+      "title": "VTLawHelp, motion to modify child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Income tax and Social Security come off each parent's income before the table.",
+    "src": [
+     {
+      "url": "https://legislature.vermont.gov/statutes/section/15/011/00653",
+      "title": "15 V.S.A. 653",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The courts list statewide forms for requesting a change in support.",
+    "src": [
+     {
+      "url": "https://www.vtcourts.gov/family/child-support",
+      "title": "Vermont Judiciary: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A magistrate, a judge who handles child support, hears these cases.",
+    "src": [
+     {
+      "url": "https://www.vtcourts.gov/family/child-support",
+      "title": "Vermont Judiciary: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "Parents can settle with a case manager, and the magistrate reviews the agreement. Otherwise a hearing is set.",
+    "src": [
+     {
+      "url": "https://www.vtcourts.gov/family/child-support",
+      "title": "Vermont Judiciary: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 45,
+    "note": "$45, or nothing when both parents agree. It can be waived.",
+    "src": [
+     {
+      "url": "https://www.vtcourts.gov/fees",
+      "title": "Vermont Judiciary fees",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A real, substantial and unexpected change. An order more than 10% off the guideline amount counts.",
+    "src": [
+     {
+      "url": "https://legislature.vermont.gov/statutes/section/15/011/00660",
+      "title": "15 V.S.A. sec. 660",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.vtcourts.gov/family/child-support",
+      "title": "Vermont Judiciary: child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Does the state calculator work without an account?",
+    "Is a guided version of the motion planned?"
+   ]
+  }
+ ]
+}

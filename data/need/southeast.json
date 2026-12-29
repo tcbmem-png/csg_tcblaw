@@ -1,0 +1,1257 @@
+{
+ "states": [
+  {
+   "state": "FL",
+   "tool": {
+    "v": "file",
+    "note": "The agency has no calculator and tells parents to search the web. The court form is a worksheet to fill in.",
+    "src": [
+     {
+      "url": "https://www.floridarevenue.com/childsupport/child_support_amounts/Pages/child_support_amounts.aspx",
+      "title": "Florida Dept. of Revenue: Child Support Amounts",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.circuit5.org/wp-content/uploads/2021/10/child-support-guidelines-worksheet.pdf",
+      "title": "Florida child support guidelines worksheet, Form 12.902(e)",
+      "as_of": "2021-10"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Fifth Judicial Circuit",
+      "what": "Free packet to ask to change support",
+      "url": "https://www.circuit5.org/wp-content/uploads/2026/02/supplemental-petition-for-modification-of-child-support.pdf"
+     },
+     {
+      "name": "DIY Florida",
+      "what": "Free online form interviews; support changes not confirmed",
+      "url": "https://www.myorangeclerk.com/News/representing-yourself-in-court-diy-florida-can-help"
+     }
+    ],
+    "note": "Court packets are free. The courts' free DIY Florida interviews cover family cases, but no page we read says they cover changing support.",
+    "src": [
+     {
+      "url": "https://www.circuit5.org/wp-content/uploads/2026/02/supplemental-petition-for-modification-of-child-support.pdf",
+      "title": "Fifth Circuit packet: Supplemental Petition for Modification of Child Support",
+      "as_of": "2026-02"
+     },
+     {
+      "url": "https://www.myorangeclerk.com/News/representing-yourself-in-court-diy-florida-can-help",
+      "title": "Orange County Clerk: DIY Florida can help",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The guideline works from both parents' net income, after taxes and other allowed deductions.",
+    "src": [
+     {
+      "url": "https://flsenate.gov/Laws/Statutes/2019/61.30",
+      "title": "Fla. Stat. 61.30",
+      "as_of": "2019"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide court form 12.905(b), Supplemental Petition for Modification of Child Support.",
+    "src": [
+     {
+      "url": "https://www.circuit5.org/wp-content/uploads/2026/02/supplemental-petition-for-modification-of-child-support.pdf",
+      "title": "Fifth Circuit packet: Supplemental Petition for Modification of Child Support",
+      "as_of": "2026-02"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The Department of Revenue can change support orders it issued itself. Court orders go back to a court.",
+    "src": [
+     {
+      "url": "https://m.flsenate.gov/Statutes/409.2563",
+      "title": "Fla. Stat. 409.2563",
+      "as_of": "2025"
+     },
+     {
+      "url": "https://www.floridarevenue.com/childsupport/change_support_orders/Pages/change_support_orders.aspx",
+      "title": "Florida Dept. of Revenue: Change Support Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "For the agency's own orders, a proposed change becomes final if nobody contests it within 30 days (35 if mailed).",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12E-1-030",
+      "title": "Fla. Admin. Code 12E-1.030",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "Clerks may charge up to $50 to reopen a case; Manatee County charges $50. We did not confirm the waiver rules.",
+    "src": [
+     {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/28.241",
+      "title": "Fla. Stat. 28.241",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://manateeclerk.com/departments/family-law/family-law-filing-fees/",
+      "title": "Manatee County Clerk: Family Law Filing Fees",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Agency test: 15% and at least $50 within three years of the last order or review; after that, 10% and at least $25.",
+    "src": [
+     {
+      "url": "https://www.floridarevenue.com/childsupport/change_support_orders/Pages/change_support_orders.aspx",
+      "title": "Florida Dept. of Revenue: Change Support Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Does DIY Florida include the petition to change child support (Form 12.905(b))?",
+    "Can a parent finish an agreed change in circuit court without a hearing, and does that vary by county?",
+    "Is the $50 reopening fee waived for low-income parents?"
+   ]
+  },
+  {
+   "state": "GA",
+   "tool": {
+    "v": "gated",
+    "note": "The courts' calculator requires an account with your name and email, plus a code sent by email at login.",
+    "src": [
+     {
+      "url": "https://csconlinecalc.georgiacourts.gov/media/userguide2.pdf",
+      "title": "Georgia Child Support Calculator user guide",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://georgiacourts.gov/?p=17086",
+      "title": "Georgia courts: Child Support Calculator",
+      "as_of": "2025"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Fulton Superior Court",
+      "what": "Forms and instructions for changing support",
+      "url": "https://fultonsuperiorcourtga.gov/sites/default/files/family/forms/child-support/Instructions for Modification of Child Support.pdf"
+     },
+     {
+      "name": "Gwinnett Family Law Clinic",
+      "what": "Legal aid packet to change support",
+      "url": "https://gwinnettflc.atlantalegalaid.org/wp-content/uploads/2018/05/Modification-of-child-support-alimony-packet.pdf"
+     },
+     {
+      "name": "Division of Child Support Services",
+      "what": "Form asking the agency for a review",
+      "url": "https://childsupport.georgia.gov/document/form/mod-form/download"
+     }
+    ],
+    "note": "County courts and legal aid clinics post packets. We found no free online interview for changing support.",
+    "src": [
+     {
+      "url": "https://fultonsuperiorcourtga.gov/sites/default/files/family/forms/child-support/Instructions for Modification of Child Support.pdf",
+      "title": "Fulton Superior Court: Instructions for Modification of Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://gwinnettflc.atlantalegalaid.org/wp-content/uploads/2018/05/Modification-of-child-support-alimony-packet.pdf",
+      "title": "Gwinnett Family Law Clinic (Atlanta Legal Aid): modification packet",
+      "as_of": "2018-05"
+     },
+     {
+      "url": "https://childsupport.georgia.gov/document/form/mod-form/download",
+      "title": "Georgia DCSS: Request for Review of Child Support Order",
+      "as_of": "2019-09"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' adjusted gross income and one table, with a parenting-time adjustment since January 2026.",
+    "src": [
+     {
+      "url": "https://georgiacourts.gov/?p=17086",
+      "title": "Georgia courts: Child Support Calculator",
+      "as_of": "2025"
+     },
+     {
+      "url": "https://csc.georgiacourts.gov/wp-content/uploads/2026/01/Using-Parenting-Time-Adj-and-Low-Income-Adj.pdf",
+      "title": "Georgia Child Support Commission: parenting time and low-income adjustments",
+      "as_of": "2026-01"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The agency's review request form is statewide. The court petitions we found are county packets.",
+    "src": [
+     {
+      "url": "https://childsupport.georgia.gov/document/form/mod-form/download",
+      "title": "Georgia DCSS: Request for Review of Child Support Order",
+      "as_of": "2019-09"
+     },
+     {
+      "url": "https://fultonsuperiorcourtga.gov/sites/default/files/family/forms/child-support/Instructions for Modification of Child Support.pdf",
+      "title": "Fulton Superior Court: Instructions for Modification of Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "For agency orders, the agency's proposed change takes effect if nobody objects. Judges decide changes to court orders.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/georgia/title-19/chapter-11/article-1/section-19-11-12",
+      "title": "O.C.G.A. 19-11-12",
+      "as_of": "2025"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In agency cases, if nobody objects in about 30 days, the change is entered without a hearing.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/georgia/title-19/chapter-11/article-1/section-19-11-12",
+      "title": "O.C.G.A. 19-11-12",
+      "as_of": "2025"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 218,
+    "note": "Spalding County charges $218 to file a modification; fees vary by county. Low-income parents can file a poverty affidavit.",
+    "src": [
+     {
+      "url": "https://spaldingcounty.com/wp-content/uploads/2024/07/Fees-for-Superior-court-7-1-24.pdf",
+      "title": "Spalding County Superior Court fees",
+      "as_of": "2024-07"
+     },
+     {
+      "url": "https://fultonsuperiorcourtga.gov/sites/default/files/family/forms/child-support/Instructions for Modification of Child Support.pdf",
+      "title": "Fulton Superior Court: Instructions for Modification of Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Agency: after 36 months if the guideline amount differs significantly; sooner needs a big change. Court: usually one petition per parent every two years.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/georgia/title-19/chapter-11/article-1/section-19-11-12",
+      "title": "O.C.G.A. 19-11-12",
+      "as_of": "2025"
+     },
+     {
+      "url": "https://mtlawoffice.com/news/fathers-petition-for-modification-of-child-support-is-time-barred-under-georgia-law",
+      "title": "Law firm article quoting O.C.G.A. 19-6-15(k)(2)",
+      "as_of": "2012-05"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The state agency says a review may take up to six months, and longer if another state is involved.",
+     "src": [
+      {
+       "url": "https://childsupport.georgia.gov/node/233",
+       "title": "Georgia DCSS: Review & Modification of Support Order",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "January 1, 2026: automatic adjustments for parenting time and low income replaced case-by-case exceptions.",
+   "ask": [
+    "Is there any statewide court petition to change support, or only county packets?",
+    "Will the courts offer the calculator without an account?",
+    "How long do agency reviews take now?"
+   ]
+  },
+  {
+   "state": "NC",
+   "tool": {
+    "v": "open",
+    "note": "The state agency's worksheet calculators run in the browser with no login.",
+    "src": [
+     {
+      "url": "https://ncchildsupport.ncdhhs.gov/ecoa/workSheetA.htm",
+      "title": "NC DHHS: child support calculator, Worksheet A",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://nccourts.gov/help-topics/family-and-children/child-support",
+      "title": "NC Judicial Branch: Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "NC Judicial Branch",
+      "what": "Motion to change support, Form AOC-CV-600",
+      "url": "https://www.nccourts.gov/documents/forms/motion-and-notice-of-hearing-for-modification-of-child-support-order"
+     },
+     {
+      "name": "NC Judicial Branch",
+      "what": "Form for parents who agree, AOC-CV-615",
+      "url": "https://nccourts.gov/documents/forms/consent-agreement-and-order-to-modify-child-support-order"
+     }
+    ],
+    "note": "The courts offer a fill-in motion. Their free Guide & File interviews do not list changing child support.",
+    "src": [
+     {
+      "url": "https://www.nccourts.gov/documents/forms/motion-and-notice-of-hearing-for-modification-of-child-support-order",
+      "title": "NC form AOC-CV-600",
+      "as_of": "2026-05"
+     },
+     {
+      "url": "https://nccourts.gov/ecourts/guide-file-training-and-resources",
+      "title": "NC Judicial Branch: Guide & File case types",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income and one table.",
+    "src": [
+     {
+      "url": "https://nccourts.gov/help-topics/family-and-children/child-support",
+      "title": "NC Judicial Branch: Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.nccourts.gov/news/tag/press-release/north-carolina-child-support-guidelines-updated-for-2027",
+      "title": "NC Judicial Branch: guidelines updated for 2027",
+      "as_of": "2026-10"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide form AOC-CV-600, in English, Spanish and Vietnamese.",
+    "src": [
+     {
+      "url": "https://www.nccourts.gov/documents/forms/motion-and-notice-of-hearing-for-modification-of-child-support-order",
+      "title": "NC form AOC-CV-600",
+      "as_of": "2026-05"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A district court judge hears the motion.",
+    "src": [
+     {
+      "url": "https://nccourts.gov/help-topics/family-and-children/child-support",
+      "title": "NC Judicial Branch: Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "A contested motion gets a hearing. Parents who agree can use a consent order form; local practice may differ.",
+    "src": [
+     {
+      "url": "https://nccourts.gov/help-topics/family-and-children/child-support",
+      "title": "NC Judicial Branch: Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://nccourts.gov/documents/forms/consent-agreement-and-order-to-modify-child-support-order",
+      "title": "NC form AOC-CV-615, Consent Agreement and Order to Modify",
+      "as_of": "2024-10"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 20,
+    "note": "$20 for a motion with a notice of hearing. A Guide & File interview helps low-income parents ask to skip fees.",
+    "src": [
+     {
+      "url": "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_7A/GS_7A-305.html",
+      "title": "N.C.G.S. 7A-305",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://nccourts.gov/ecourts/guide-file-training-and-resources",
+      "title": "NC Judicial Branch: Guide & File case types",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "After three years, a 15% difference from the guideline amount is presumed enough. Otherwise a substantial change in circumstances is needed.",
+    "src": [
+     {
+      "url": "https://nccourts.gov/help-topics/family-and-children/child-support",
+      "title": "NC Judicial Branch: Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "New guidelines apply to cases heard from January 1, 2027: new table, up to $50,000 a month combined, and a new low-income minimum order.",
+   "ask": [
+    "When will the state's online calculator switch to the 2027 table?",
+    "Do judges sign agreed changes (AOC-CV-615) without anyone coming to court?",
+    "Would the courts add changing support to Guide & File?"
+   ]
+  },
+  {
+   "state": "SC",
+   "tool": {
+    "v": "open",
+    "note": "The state agency's calculator is free, with only a checkbox saying the result is an estimate.",
+    "src": [
+     {
+      "url": "https://dss.sc.gov/child-support/calculator/",
+      "title": "SC DSS: Child Support Calculator",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "South Carolina Legal Services",
+      "what": "Online interview that fills in the packet",
+      "url": "https://www.lawhelp.org/sc/resource/self-help-child-modification-forms"
+     },
+     {
+      "name": "SC Judicial Branch",
+      "what": "Word packets for both sides",
+      "url": "https://sccourts.org/forms/indexSRLChildSupport.cfm"
+     }
+    ],
+    "note": "Legal aid runs a free online interview that fills in the modification packet, for raising or lowering support.",
+    "src": [
+     {
+      "url": "https://www.lawhelp.org/sc/resource/self-help-child-modification-forms",
+      "title": "SC Legal Services: Self-Help Automated Child Support Modification Forms",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://sccourts.org/forms/indexSRLChildSupport.cfm",
+      "title": "SC Judicial Branch: self-represented modification packets",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income and one table.",
+    "src": [
+     {
+      "url": "https://dss.sc.gov/child-support/calculator/",
+      "title": "SC DSS: Child Support Calculator",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The state courts publish packets for asking to raise or lower support, and for responding.",
+    "src": [
+     {
+      "url": "https://sccourts.org/forms/indexSRLChildSupport.cfm",
+      "title": "SC Judicial Branch: self-represented modification packets",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The state agency can change support by notice and agreement. Disputes and self-filed cases go to a family court judge.",
+    "src": [
+     {
+      "url": "https://scstatehouse.gov/code/t63c017.php",
+      "title": "S.C. Code Title 63, Chapter 17",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In agency cases, an agreed change can be filed without a hearing. The packet for filing alone includes a hearing request.",
+    "src": [
+     {
+      "url": "https://scstatehouse.gov/code/t63c017.php",
+      "title": "S.C. Code Title 63, Chapter 17",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://sccourts.org/forms/indexSRLChildSupport.cfm",
+      "title": "SC Judicial Branch: self-represented modification packets",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 150,
+    "note": "Usually listed as $150. The packet includes a form asking to file without paying.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/sc/child-support/all",
+      "title": "WomensLaw: South Carolina Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://sccourts.org/clerksCourt/fcFileFee.cfm",
+      "title": "SC Judicial Branch: Family Court Fees",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://sccourts.org/forms/indexSRLChildSupport.cfm",
+      "title": "SC Judicial Branch: self-represented modification packets",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A parent must show changed circumstances. The law sets no percentage or waiting period.",
+    "src": [
+     {
+      "url": "https://scstatehouse.gov/code/t63c017.php",
+      "title": "S.C. Code Title 63, Chapter 17",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "Family court backlogs: Lexington County had about 1,500 cases pending at the end of 2024, across all family cases.",
+     "src": [
+      {
+       "url": "https://www.yahoo.com/news/sc-chief-justice-seeks-extra-232046884.html",
+       "title": "News: SC chief justice seeks extra Family Court judges",
+       "as_of": "2024"
+      }
+     ]
+    }
+   ],
+   "changed": "",
+   "ask": [
+    "Is the fee to change support $150 or $100? The court's fee page shows both.",
+    "How many parents finish the online interview and get a new order?",
+    "How often does the agency change orders without court?"
+   ]
+  },
+  {
+   "state": "VA",
+   "tool": {
+    "v": "file",
+    "note": "The agency points parents to the court's PDF worksheet. We found no state online calculator.",
+    "src": [
+     {
+      "url": "https://dss.virginia.gov/empowering-families/understanding-child-support-amounts/",
+      "title": "Virginia DSS: Understanding Child Support Amounts",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://selfhelp.vacourts.gov/node/46/custody-visitation-child-support-forms",
+      "title": "Virginia Judicial System Self-Help: custody and support forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Virginia Judicial System Self-Help",
+      "what": "Motion to amend and support worksheets",
+      "url": "https://selfhelp.vacourts.gov/node/46/custody-visitation-child-support-forms"
+     },
+     {
+      "name": "Virginia DSS",
+      "what": "Ask for a review through MyChildSupport",
+      "url": "https://dss.virginia.gov/empowering-families/understanding-child-support-amounts/"
+     }
+    ],
+    "note": "The courts post the motion and worksheets. We found no free online interview for changing support.",
+    "src": [
+     {
+      "url": "https://selfhelp.vacourts.gov/node/46/custody-visitation-child-support-forms",
+      "title": "Virginia Judicial System Self-Help: custody and support forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.vacourts.gov/forms/district/dc630.pdf",
+      "title": "Virginia form DC-630, Motion to Amend or Review Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income and one table.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/va/statutes/20-1082-guideline-determination-child-support-quadrennial-review-child-support",
+      "title": "Va. Code 20-108.2",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide form DC-630, Motion to Amend or Review Order.",
+    "src": [
+     {
+      "url": "https://www.vacourts.gov/forms/district/dc630.pdf",
+      "title": "Virginia form DC-630, Motion to Amend or Review Order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://selfhelp.vacourts.gov/node/46/custody-visitation-child-support-forms",
+      "title": "Virginia Judicial System Self-Help: custody and support forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The child support agency can change its own orders directly. Court orders need a judge.",
+    "src": [
+     {
+      "url": "https://dss.virginia.gov/empowering-families/understanding-child-support-amounts/learn-more-about-child-support-orders/",
+      "title": "Virginia DSS: Learn More About Child Support Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "When the agency proposes a change to a court order, the court may enter it if nobody asks for a hearing within 30 days.",
+    "src": [
+     {
+      "url": "https://www.vacourts.gov/courts/jdr/resources/manuals/jdrman/chapter09.pdf",
+      "title": "Virginia J&DR District Court Manual, ch. 9",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "free",
+    "usd": 0,
+    "note": "Arlington's court says filing for child support is free. The $25 state fee covers custody and visitation cases.",
+    "src": [
+     {
+      "url": "https://www.arlingtonva.us/Government/Departments/Courts/Juvenile-Domestic-Relations-Court/Draft-Juvenile-and-Domestic-Relations-Court/Court-Services-Unit-and-Programs/Intake-Services/Custody-Visitation-Support",
+      "title": "Arlington County J&DR Court: Custody, Visitation, Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.womenslaw.org/laws/va/statutes/161-69485-fees-services-juvenile-and-domestic-relations-district-court-judges-and",
+      "title": "Va. Code 16.1-69.48:5",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Agency: review every three years, or sooner for a 25% change in income or certain costs. The amount must move 10% and at least $25.",
+    "src": [
+     {
+      "url": "https://regulations.justia.com/states/virginia/title-22/agency-40/chapter-880/section-22vac40-880-250",
+      "title": "22VAC40-880-250",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The payment table was updated in 2025 (SB 805). A December 2025 state panel recommended new rules on assumed income.",
+   "ask": [
+    "Is a motion to amend support alone free in every county?",
+    "What share of Virginia orders are agency orders rather than court orders?",
+    "Does Virginia legal aid have, or want, an online interview for DC-630?"
+   ]
+  },
+  {
+   "state": "WV",
+   "tool": {
+    "v": "file",
+    "note": "The agency links to a private website's calculator. The state's own version is a worksheet printed in the law.",
+    "src": [
+     {
+      "url": "https://bcse.wv.gov/bcse-income-shares-support-formula",
+      "title": "WV BCSE: Income Shares Support Formula",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://code.wvlegislature.gov/48-13-403/",
+      "title": "W. Va. Code 48-13-403, Worksheet A",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "WV Judiciary",
+      "what": "Regular and expedited modification forms",
+      "url": "https://www.courtswv.gov/public-resources/court-forms/family-court-forms"
+     },
+     {
+      "name": "Legal Aid of West Virginia",
+      "what": "Plain guide and list of needed forms",
+      "url": "https://legalaidwv.org/legal-information/changing-or-modifying-child-support/"
+     }
+    ],
+    "note": "Court forms and legal aid instructions. Legal aid's guided interviews cover divorce and custody, not support alone.",
+    "src": [
+     {
+      "url": "https://www.courtswv.gov/public-resources/court-forms/family-court-forms",
+      "title": "WV Judiciary: Family Court Forms",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://legalaidwv.org/legal-information/changing-or-modifying-child-support/",
+      "title": "Legal Aid of WV: Changing or Modifying Child Support",
+      "as_of": "2026-04"
+     },
+     {
+      "url": "https://legalaidwv.org/legal-information/guided-self-help-forms/",
+      "title": "Legal Aid of WV: Guided Self Help Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' adjusted gross income and one table.",
+    "src": [
+     {
+      "url": "https://code.wvlegislature.gov/48-13-403/",
+      "title": "W. Va. Code 48-13-403, Worksheet A",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://bcse.wv.gov/bcse-income-shares-support-formula",
+      "title": "WV BCSE: Income Shares Support Formula",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide forms: SCA-FC-226 for a job or income change, SCA-FC-201 for other changes.",
+    "src": [
+     {
+      "url": "https://www.courtswv.gov/public-resources/court-forms/family-court-forms",
+      "title": "WV Judiciary: Family Court Forms",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A family court judge recalculates and decides.",
+    "src": [
+     {
+      "url": "https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-225.pdf",
+      "title": "WV form SCA-FC-225, Expedited Modification information",
+      "as_of": "2026-02"
+     },
+     {
+      "url": "https://code.wvlegislature.gov/48-11-106/",
+      "title": "W. Va. Code 48-11-106",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "On the expedited form, the new amount becomes final if nobody asks for a hearing within 14 days.",
+    "src": [
+     {
+      "url": "https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-225.pdf",
+      "title": "WV form SCA-FC-225, Expedited Modification information",
+      "as_of": "2026-02"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 35,
+    "note": "$35 for the expedited form, $85 for the regular petition. Low-income parents can ask for a waiver.",
+    "src": [
+     {
+      "url": "https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-225.pdf",
+      "title": "WV form SCA-FC-225, Expedited Modification information",
+      "as_of": "2026-02"
+     },
+     {
+      "url": "https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-200.pdf",
+      "title": "WV form SCA-FC-200, Modification instructions",
+      "as_of": "2026-02"
+     }
+    ]
+   },
+   "when": {
+    "text": "The new amount generally must differ by 15% or more. The expedited form also needs a job or income change, not a voluntary quit.",
+    "src": [
+     {
+      "url": "https://www.courtswv.gov/sites/default/pubfilesmnt/2026-02/SCA-FC-225.pdf",
+      "title": "WV form SCA-FC-225, Expedited Modification information",
+      "as_of": "2026-02"
+     },
+     {
+      "url": "https://legalaidwv.org/legal-information/changing-or-modifying-child-support/",
+      "title": "Legal Aid of WV: Changing or Modifying Child Support",
+      "as_of": "2026-04"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The state's four-year guideline review was due in April 2026. We found no result yet.",
+   "ask": [
+    "Did the 2026 guideline review change the table?",
+    "Would the agency link to a free calculator that follows West Virginia law?",
+    "How long does an expedited change take in practice?"
+   ]
+  },
+  {
+   "state": "MD",
+   "tool": {
+    "v": "open",
+    "note": "The state agency has a free online calculator that opens with a disclaimer page.",
+    "src": [
+     {
+      "url": "https://www.mdcourts.gov/sites/default/files/import/family/pdfs/familyfactsheetchildsupport.pdf",
+      "title": "Maryland courts: child support fact sheet",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.peoples-law.org/node/261",
+      "title": "People's Law Library of Maryland: Calculating Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Maryland Guide & File",
+      "what": "Court interview that fills in the petition",
+      "url": "https://www.mdcourts.gov/guideandfile"
+     },
+     {
+      "name": "Maryland DHS",
+      "what": "Packet asking the agency to seek a change",
+      "url": "https://dhs.maryland.gov/documents/CSA/CSA Forms/Modification-Packet.pdf"
+     }
+    ],
+    "note": "The courts' free Guide & File interview completes the petition to change child support. Parents then file it themselves.",
+    "src": [
+     {
+      "url": "https://www.mdcourts.gov/guideandfile",
+      "title": "Maryland Guide & File",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' adjusted income and one table.",
+    "src": [
+     {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gfl/12-202.pdf",
+      "title": "Md. Code, Family Law 12-202",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide court form CC-DR-006, Petition to Modify Child Support.",
+    "src": [
+     {
+      "url": "https://www.mdcourts.gov/sites/default/files/court-forms/ccdr006.pdf",
+      "title": "Maryland form CC-DR-006",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.state.md.us/sites/default/files/court-forms/ccdrin006.pdf",
+      "title": "Maryland CC-DRIN-006, instructions for Petition to Modify Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "In courts with a standing magistrate, support changes go to the magistrate first.",
+    "src": [
+     {
+      "url": "https://state-rules.com/maryland/family/9-208",
+      "title": "Maryland Rule 9-208",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "The petition does not move until a parent requests a hearing. Baltimore County holds one even when both parents agree.",
+    "src": [
+     {
+      "url": "https://www.courts.state.md.us/sites/default/files/court-forms/ccdrin006.pdf",
+      "title": "Maryland CC-DRIN-006, instructions for Petition to Modify Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://mdcourts.gov/html/courtoperations/pdf/dcmfamilybaltimorecounty.pdf",
+      "title": "Baltimore County Circuit Court family case plan",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 31,
+    "note": "A 2025 court training lists $31 for a parent filing alone. A fee waiver is available.",
+    "src": [
+     {
+      "url": "https://www.mdcourts.gov/sites/default/files/import/family/pdfs/childsupportsymposium/2025wizardofmods.pdf",
+      "title": "Maryland child support symposium slides on modifications",
+      "as_of": "2025"
+     },
+     {
+      "url": "https://www.mdcourts.gov/guideandfile",
+      "title": "Maryland Guide & File",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A material change in circumstances is required. The law we read sets no percentage or waiting period.",
+    "src": [
+     {
+      "url": "https://www.mdcourts.gov/sites/default/files/import/family/pdfs/childsupportsymposium/2025wizardofmods.pdf",
+      "title": "Maryland child support symposium slides on modifications",
+      "as_of": "2025"
+     },
+     {
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gfl/12-202.pdf",
+      "title": "Md. Code, Family Law 12-202",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The agency's modification packet may take six months to process, and sending it does not count as the filing date.",
+     "src": [
+      {
+       "url": "https://www.mdcourts.gov/sites/default/files/import/family/pdfs/childsupportsymposium/2025wizardofmods.pdf",
+       "title": "Maryland child support symposium slides on modifications",
+       "as_of": "2025"
+      }
+     ]
+    }
+   ],
+   "changed": "October 1, 2025: courts can deduct for other children living in a parent's home more than 92 nights a year.",
+   "ask": [
+    "Do any counties approve an agreed change without a hearing?",
+    "How many people finish the Guide & File support interview each year?",
+    "Is the agency's packet still taking about six months?"
+   ]
+  },
+  {
+   "state": "DC",
+   "tool": {
+    "v": "open",
+    "note": "The Attorney General's calculator asks about income and costs. We saw no name, email or login fields.",
+    "src": [
+     {
+      "url": "https://csgc.oag.dc.gov/application/main/Calc001.aspx/1000",
+      "title": "DC Attorney General: Child Support Guideline Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "DC Superior Court",
+      "what": "Motion to modify child support",
+      "url": "https://www.dccourts.gov/sites/default/files/2019-07/MOTION%20TO%20MODIFY%20CHILD%20SUPPORT.pdf"
+     },
+     {
+      "name": "LawHelp DC",
+      "what": "Plain guide with fillable motion links",
+      "url": "https://www.lawhelp.org/dc/resource/frequently-asked-questions-about-child-suppor"
+     }
+    ],
+    "note": "The court has a motion form, and LawHelp DC links a fillable version. We found no guided interview.",
+    "src": [
+     {
+      "url": "https://www.dccourts.gov/sites/default/files/2019-07/MOTION%20TO%20MODIFY%20CHILD%20SUPPORT.pdf",
+      "title": "DC Superior Court: Motion to Modify Child Support",
+      "as_of": "2019-07"
+     },
+     {
+      "url": "https://www.lawhelp.org/dc/resource/frequently-asked-questions-about-child-suppor",
+      "title": "LawHelp DC: child support questions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' adjusted gross income in one guideline.",
+    "src": [
+     {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/16-916.01",
+      "title": "D.C. Code 16-916.01",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The court's Motion to Modify Child Support.",
+    "src": [
+     {
+      "url": "https://www.dccourts.gov/sites/default/files/2019-07/MOTION%20TO%20MODIFY%20CHILD%20SUPPORT.pdf",
+      "title": "DC Superior Court: Motion to Modify Child Support",
+      "as_of": "2019-07"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "Court rules let a judge or a magistrate judge hear support cases.",
+    "src": [
+     {
+      "url": "https://www.dccourts.gov/sites/default/files/superior-rules/Superior-Court-Rules-Governing-Parentage-and-Support-Proceedings.pdf",
+      "title": "DC Superior Court parentage and support rules",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "A complete motion with sworn facts can be granted without a hearing unless someone asks within 30 days of service.",
+    "src": [
+     {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/16-916.01",
+      "title": "D.C. Code 16-916.01",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 20,
+    "note": "The family court's general motion fee is $20. Parents who can't pay can ask for a waiver.",
+    "src": [
+     {
+      "url": "https://www.dccourts.gov/node/21877",
+      "title": "DC Courts: Filing Fees for the Family Court",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.dccourts.gov/node/12059",
+      "title": "DC Courts: changing a child support order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 15% difference from the guideline amount is presumed enough. A smaller change needs proof that needs or ability to pay changed.",
+    "src": [
+     {
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/16-916.01",
+      "title": "D.C. Code 16-916.01",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "A 2026 reform bill (B26-0572) was before the Council. We did not confirm whether it passed.",
+   "ask": [
+    "Does the $20 motion fee apply to a motion to change support?",
+    "How often does the court decide these motions without a hearing?",
+    "Did the Child Support Improvement Amendment Act pass?"
+   ]
+  },
+  {
+   "state": "DE",
+   "tool": {
+    "v": "file",
+    "note": "The Family Court page offers an Excel calculator and a manual one. We found no calculator that runs on the page.",
+    "src": [
+     {
+      "url": "https://www.courts.delaware.gov/family/support/supportcalculator.aspx",
+      "title": "Delaware Family Court: Child Support Calculation",
+      "as_of": "2025"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Delaware Family Court",
+      "what": "Petition Form 342 and other support forms",
+      "url": "https://courts.delaware.gov/Family/support/forms.aspx"
+     },
+     {
+      "name": "Division of Child Support Services",
+      "what": "Helps parents file a petition",
+      "url": "https://dhss.delaware.gov/dcss/division-of-child-support-services/modification-of-existing-child-support-orders/"
+     }
+    ],
+    "note": "The court posts the petition and instructions, and the agency can help a parent file. We found no online interview.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Family/support/forms.aspx",
+      "title": "Delaware Family Court: Support Forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=122518",
+      "title": "Delaware instructions for Form 342, Petition for Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://dhss.delaware.gov/dcss/division-of-child-support-services/modification-of-existing-child-support-orders/",
+      "title": "Delaware DCSS: Modification of Existing Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Delaware uses its own Melson formula: each parent keeps a basic living allowance before support is worked out.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=109568",
+      "title": "Delaware Form 509i, support formula instructions",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide Form 342, Petition for Child Support Modification.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Family/support/forms.aspx",
+      "title": "Delaware Family Court: Support Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A mediator tries first. If that fails, a Family Court commissioner holds the hearing.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=122518",
+      "title": "Delaware instructions for Form 342, Petition for Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://dhss.delaware.gov/dcss/division-of-child-support-services/modification-of-existing-child-support-orders/",
+      "title": "Delaware DCSS: Modification of Existing Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "Parents who agree can sign a consent order with a calculation attached. Otherwise there is mediation, then a hearing.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=122518",
+      "title": "Delaware instructions for Form 342, Petition for Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=109568",
+      "title": "Delaware Form 509i, support formula instructions",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 100,
+    "note": "Exactly $100: $90 civil filing plus $10 security. Free if the parent receiving support is an agency client. Indigent application available.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=116568",
+      "title": "Delaware Family Court fee schedule",
+      "as_of": "2026-07"
+     },
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=122518",
+      "title": "Delaware instructions for Form 342, Petition for Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://courts.delaware.gov/family/support/",
+      "title": "Delaware Family Court: Child Support Overview",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "After two and a half years, any parent can ask. Sooner needs a substantial change, and the amount must move more than 10%.",
+    "src": [
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=122518",
+      "title": "Delaware instructions for Form 342, Petition for Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://courts.delaware.gov/Forms/Download.aspx?id=109568",
+      "title": "Delaware Form 509i, support formula instructions",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "February 1, 2026: revised formula took effect. The court says the whole formula was due for another review in 2026.",
+   "ask": [
+    "Is the fee exactly $100 for a parent filing alone?",
+    "Does the court plan a calculator that runs in the browser?",
+    "Can parents who agree skip the mediation visit?"
+   ]
+  }
+ ]
+}

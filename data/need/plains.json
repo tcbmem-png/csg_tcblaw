@@ -1,0 +1,1283 @@
+{
+ "states": [
+  {
+   "state": "CO",
+   "tool": {
+    "v": "gated",
+    "note": "The courts send parents to a company's online calculator that needs an account and an email address.",
+    "src": [
+     {
+      "url": "https://www.coloradojudicial.gov/self-help/calculate-support-payments",
+      "title": "Colorado courts: Calculate Support Payments",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Colorado Judicial Branch",
+      "what": "Forms and steps to change support",
+      "url": "https://www.coloradojudicial.gov/self-help/change-court-orders/change-child-support"
+     },
+     {
+      "name": "Judicial Legal Help Center",
+      "what": "Step-by-step guide with fillable forms",
+      "url": "https://lawhelp.colorado.gov/mod/childsupport"
+     },
+     {
+      "name": "Child Support Services",
+      "what": "County office reviews the order on written request",
+      "url": "https://childsupport.colorado.gov/changing-order"
+     }
+    ],
+    "note": "The courts offer fillable forms and written steps; no question-by-question tool was found.",
+    "src": [
+     {
+      "url": "https://www.coloradojudicial.gov/self-help/change-court-orders/change-child-support",
+      "title": "Colorado courts: Change Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://lawhelp.colorado.gov/mod/childsupport",
+      "title": "Judicial Legal Help Center: modify child support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income and one table, now with one worksheet for all overnight schedules.",
+    "src": [
+     {
+      "url": "https://cl.cobar.org/features/modernizing-child-support-in-colorado/",
+      "title": "Colorado Lawyer: Modernizing Child Support in Colorado",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://nebraskajudicial.gov/sites/default/files/publication-report-files/2024-Child-Support-Advisory-Commission-Report.pdf",
+      "title": "Nebraska 2024 Child Support Advisory Commission Report",
+      "as_of": "2024"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide forms: JDF 1403 if one parent asks, JDF 1404 if both agree.",
+    "src": [
+     {
+      "url": "https://www.coloradojudicial.gov/self-help/change-court-orders/change-child-support",
+      "title": "Colorado courts: Change Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://coloradojudicial.gov/media/2936",
+      "title": "JDF 1403 i, How to Modify Child Support",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "Child support units can issue a modification themselves and file it with the court; motions go to a judge or magistrate.",
+    "src": [
+     {
+      "url": "https://colorado.public.law/statutes/crs_26-13.5-112",
+      "title": "C.R.S. 26-13.5-112",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://coloradojudicial.gov/media/2936",
+      "title": "JDF 1403 i, How to Modify Child Support",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "No hearing is needed when both agree; otherwise the court may decide on the papers or set a hearing.",
+    "src": [
+     {
+      "url": "https://coloradojudicial.gov/media/2936",
+      "title": "JDF 1403 i, How to Modify Child Support",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 105,
+    "note": "The filing fee is $105, and a parent can ask for a waiver on form JDF 205.",
+    "src": [
+     {
+      "url": "https://lawhelp.colorado.gov/mod/childsupport",
+      "title": "Judicial Legal Help Center: modify child support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "when": {
+    "text": "The new amount must differ from the current order by at least 10 percent, because of a lasting change.",
+    "src": [
+     {
+      "url": "https://www.coloradojudicial.gov/self-help/change-court-orders/change-child-support",
+      "title": "Colorado courts: Change Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://coloradojudicial.gov/media/2936",
+      "title": "JDF 1403 i, How to Modify Child Support",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The state agency says reviewing and changing an order can take up to six months.",
+     "src": [
+      {
+       "url": "https://childsupport.colorado.gov/changing-order",
+       "title": "Colorado CSS: Changing an Order",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "March 1, 2026: new table up to $40,000 a month, one worksheet, gradual overnight credit, and a low-income reserve (HB 25-1159).",
+   "ask": [
+    "How often do courts decide an unopposed one-parent motion without a hearing?",
+    "Can a parent use the courts' Family Law Software link with no charge at all?",
+    "When the agency modifies an order unchallenged, does a judge still have to sign it?"
+   ]
+  },
+  {
+   "state": "KS",
+   "tool": {
+    "v": "file",
+    "note": "The courts post a fillable PDF worksheet; no court or agency online calculator was found.",
+    "src": [
+     {
+      "url": "https://6jd.kscourts.gov/About-the-Courts/Programs/Child-Support-Guidelines",
+      "title": "Kansas courts: Child Support Guidelines",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://kscourts.gov/KSCourts/media/KsCourts/Child%20Support%20Guidelines/ChildSupportWorksheetFillable.pdf",
+      "title": "Kansas child support worksheet, fillable",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Kansas Legal Services",
+      "what": "Online interview for the motion to modify",
+      "url": "https://www.kansaslegalservices.org/node/1169/instructions-motion-modify-child-support"
+     },
+     {
+      "name": "Kansas Judicial Council",
+      "what": "Blank motion forms and instructions",
+      "url": "https://kjc.ks.gov/legal-forms/child-support-parenting-time/modification-of-child-support"
+     },
+     {
+      "name": "KLS worksheet interview",
+      "what": "Online worksheet, combined income under $50,000",
+      "url": "https://lawhelpinteractive.org/Interview/GenerateInterview/2098/engine"
+     }
+    ],
+    "note": "Legal aid for low-income Kansans lists a free online interview that makes the motion papers; we did not open the interview itself.",
+    "src": [
+     {
+      "url": "https://www.kansaslegalservices.org/node/1169/instructions-motion-modify-child-support",
+      "title": "Kansas Legal Services: Instructions for the Motion to Modify Child Support",
+      "as_of": "2025-09"
+     },
+     {
+      "url": "https://www.kansaslegalservices.org/print/pdf/node/785",
+      "title": "Kansas Legal Services: Free Legal Forms list",
+      "as_of": "2025-04"
+     },
+     {
+      "url": "https://www.kansaslegalservices.org/node/1487",
+      "title": "Kansas Legal Services: interactive interview FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income and shared tables by the child's age.",
+    "src": [
+     {
+      "url": "https://12jd.kscourts.gov/KSCourts/media/KsCourts/Orders/2025-RL-037.pdf?ext=.pdf",
+      "title": "Kansas Administrative Order 2025-RL-037 (guidelines)",
+      "as_of": "2025-05"
+     },
+     {
+      "url": "https://nebraskajudicial.gov/sites/default/files/publication-report-files/2024-Child-Support-Advisory-Commission-Report.pdf",
+      "title": "Nebraska 2024 Child Support Advisory Commission Report",
+      "as_of": "2024"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The Kansas Judicial Council publishes a statewide motion and instructions.",
+    "src": [
+     {
+      "url": "https://kjc.ks.gov/legal-forms/child-support-parenting-time/modification-of-child-support",
+      "title": "Kansas Judicial Council: Modification of Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://kjc.ks.gov/home/showpublisheddocument/1192/638624707144500000",
+      "title": "Judicial Council: Instructions for Pro Se Motion to Modify",
+      "as_of": "2017-03"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A judge decides, though each district may appoint a hearing officer to hear support cases first.",
+    "src": [
+     {
+      "url": "https://11jd.kscourts.gov/Rules-Orders/Rules/Expedited-Judicial-Process;-Support;-Visitation",
+      "title": "Kansas Supreme Court Rule 172",
+      "as_of": "2012-07"
+     },
+     {
+      "url": "https://www.kansaslegalservices.org/sites/kansaslegalservices.org/files/Instructions%20for%20Motion%20for%20Modification%20of%20Child%20Support%202020.pdf",
+      "title": "Kansas Legal Services: motion instructions",
+      "as_of": "2020"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "The instructions have every parent get a hearing date from the clerk; they do not describe skipping it by agreement.",
+    "src": [
+     {
+      "url": "https://kjc.ks.gov/home/showpublisheddocument/1192/638624707144500000",
+      "title": "Judicial Council: Instructions for Pro Se Motion to Modify",
+      "as_of": "2017-03"
+     },
+     {
+      "url": "https://www.kansaslegalservices.org/sites/kansaslegalservices.org/files/Instructions%20for%20Motion%20for%20Modification%20of%20Child%20Support%202020.pdf",
+      "title": "Kansas Legal Services: motion instructions",
+      "as_of": "2020"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 62,
+    "note": "One county lists $62: $40 set by state law plus a $22 surcharge. A poverty affidavit can replace the fee.",
+    "src": [
+     {
+      "url": "https://codes.findlaw.com/ks/chapter-28-fees-and-salaries/ks-st-sect-28-179/",
+      "title": "K.S.A. 28-179",
+      "as_of": "2025-01"
+     },
+     {
+      "url": "https://www.cowleycountyks.gov/CourtCostsFilingFees",
+      "title": "Cowley County court costs and filing fees",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 10 percent change in the basic amount, or the child passing age 6 or 12. After three years, no major change is needed.",
+    "src": [
+     {
+      "url": "https://12jd.kscourts.gov/KSCourts/media/KsCourts/Orders/2025-RL-037.pdf?ext=.pdf",
+      "title": "Kansas Administrative Order 2025-RL-037 (guidelines)",
+      "as_of": "2025-05"
+     },
+     {
+      "url": "https://www.kansaslegalservices.org/sites/kansaslegalservices.org/files/Instructions%20for%20Motion%20for%20Modification%20of%20Child%20Support%202020.pdf",
+      "title": "Kansas Legal Services: motion instructions",
+      "as_of": "2020"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "May 1, 2025: revised guidelines took effect, with new wording on the direct expense formula.",
+   "ask": [
+    "Is Kansas Legal Services' online interview for the motion to modify still working? One of its pages now points to blank forms.",
+    "Is the $62 motion fee still the same in every county?",
+    "Will courts sign an agreed change without a hearing?"
+   ]
+  },
+  {
+   "state": "MT",
+   "tool": {
+    "v": "file",
+    "note": "The agency posts only PDF worksheets and tables; legal aid's online calculator says it is not working now.",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/CSSD/services/Guidelines",
+      "title": "Montana Child Support Guidelines Information",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.montanalawhelp.org/resource/montana-online-child-support-calculator",
+      "title": "MontanaLawHelp: Online Child Support Calculator",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Child Support Services Division",
+      "what": "Review request packet, from your caseworker",
+      "url": "https://dphhs.mt.gov/CSSD/services/modification"
+     },
+     {
+      "name": "MontanaLawHelp",
+      "what": "Explains asking the court or the agency",
+      "url": "https://www.montanalawhelp.org/resource/child-and-medical-support-orders-montana-faq"
+     }
+    ],
+    "note": "The agency has a review request packet from the caseworker; no court forms just for changing support were found.",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/CSSD/services/modification",
+      "title": "Montana CSSD: Support Order Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.montanalawhelp.org/resource/child-and-medical-support-orders-montana-faq",
+      "title": "MontanaLawHelp: Child and Medical Support Orders FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Works from income after taxes and sets aside each parent's own basic needs first (a Melson-type formula).",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/assets/cssd/Final12-27-20242024QuadReviewReport.pdf",
+      "title": "Montana 2024 Quadrennial Guidelines Review Report",
+      "as_of": "2024-12"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The agency's Request for Review packet; a parent must ask the caseworker for it.",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/CSSD/services/modification",
+      "title": "Montana CSSD: Support Order Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency proposes the change and an administrative law judge decides if a parent objects; some cases also need the court.",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/CSSD/services/modification",
+      "title": "Montana CSSD: Support Order Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If both parents consent, or neither answers the notice, the agency finishes the change without a hearing.",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/CSSD/services/modification",
+      "title": "Montana CSSD: Support Order Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "The $120 court fee to amend a parenting plan does not cover support-only cases; no support-only fee is listed.",
+    "src": [
+     {
+      "url": "https://courts.mt.gov/portals/189/dcourt/docs/feeschedule.pdf",
+      "title": "Montana District Court fee schedule",
+      "as_of": "2024-05"
+     }
+    ]
+   },
+   "when": {
+    "text": "Three years since the order or last review; sooner for a big change, such as income changing by 30 percent or more.",
+    "src": [
+     {
+      "url": "https://dphhs.mt.gov/CSSD/services/modification",
+      "title": "Montana CSSD: Support Order Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "In the state's 2024 review, 52 of 91 sampled modification orders (57 percent) were entered by default.",
+     "src": [
+      {
+       "url": "https://dphhs.mt.gov/assets/cssd/Final12-27-20242024QuadReviewReport.pdf",
+       "title": "Montana 2024 Quadrennial Guidelines Review Report",
+       "as_of": "2024-12"
+      }
+     ]
+    }
+   ],
+   "changed": "New tables took effect February 1, 2026. A committee proposed switching to gross income; still not final in February 2026.",
+   "ask": [
+    "When will the legal aid calculator be back, and who is rebuilding it?",
+    "Is there any court fee for a motion that changes only support?",
+    "Do district courts accept any standard form for a support-only change?"
+   ]
+  },
+  {
+   "state": "NE",
+   "tool": {
+    "v": "file",
+    "note": "The state offers only worksheets; the courts link to a private company's calculator on a free trial of days.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/child-support",
+      "title": "Nebraska courts: Child Support",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Nebraska courts self-help",
+      "what": "Forms and steps to raise or lower support",
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support"
+     },
+     {
+      "name": "Nebraska DHHS",
+      "what": "Online request for an agency review",
+      "url": "https://dhhs.ne.gov/Pages/Child-Support-Review-and-Modification.aspx"
+     }
+    ],
+    "note": "The courts have separate forms for raising and lowering support, and the agency takes review requests online.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://dhhs.ne.gov/Pages/Child-Support-Review-and-Modification.aspx",
+      "title": "Nebraska DHHS: Child Support Review and Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Both parents' income after taxes must be worked out before using the table.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/sites/default/files/publication-report-files/2024-Child-Support-Advisory-Commission-Report.pdf",
+      "title": "Nebraska 2024 Child Support Advisory Commission Report",
+      "as_of": "2024"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide complaint forms: DC 6:14.4 to lower support, DC 6:14.5 to raise it.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "The court's instructions send the case to a judge; the law also allows child support referees.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=43-1612",
+      "title": "Neb. Rev. Stat. 43-1612",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "The parent who files must go to the courthouse and testify, or the case may be dismissed.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 65,
+    "note": "The fee to change a support order is $65, and a very low-income parent can ask the judge to waive it.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/rules/administrative-policies-schedules/filing-fees-and-court-costs",
+      "title": "Nebraska filing fees and court costs",
+      "as_of": "2026-07"
+     },
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "when": {
+    "text": "Support must change by 10 percent and at least $25. The new situation must have lasted 3 months and be expected to last 6 more.",
+    "src": [
+     {
+      "url": "https://nebraskajudicial.gov/self-help/families-children/modification-child-support",
+      "title": "Nebraska courts: Modification of Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The state agency says its review may take up to six months.",
+     "src": [
+      {
+       "url": "https://dhhs.ne.gov/Pages/Child-Support-Review-and-Modification.aspx",
+       "title": "Nebraska DHHS: Child Support Review and Modification",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "January 1, 2026: protected income for one person rose to $1,330 a month after taxes.",
+   "ask": [
+    "Which counties use a child support referee for changes?",
+    "Can parents who agree avoid the in-person hearing?",
+    "Is the linked calculator free for 5 days or 30? Two court pages differ."
+   ]
+  },
+  {
+   "state": "NM",
+   "tool": {
+    "v": "open",
+    "note": "The courts run a free online calculator; we ran it on 72 made-up families.",
+    "src": [
+     {
+      "url": "https://csc.nmcourts.gov/",
+      "title": "New Mexico courts: 2024 Child Support Calculator",
+      "as_of": "2024"
+     },
+     {
+      "url": "https://nmcourts.gov/forms-files/child-support",
+      "title": "New Mexico courts: Child Support Forms",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "New Mexico courts",
+      "what": "Statewide form 4A-321, English and bilingual",
+      "url": "https://nmcourts.gov/forms-files/child-support"
+     },
+     {
+      "name": "Sixth Judicial District Court",
+      "what": "Packet with motion and hearing request",
+      "url": "https://www.nmcourts.gov/wp-content/uploads/sites/24/2023/11/Packet-Motion-to-Modify-Child-Support.pdf"
+     },
+     {
+      "name": "Health Care Authority",
+      "what": "Online request for an agency review",
+      "url": "https://hca.nm.gov/lookingforassistance/requesting-a-modification"
+     }
+    ],
+    "note": "The courts post a motion form, and one district has a full packet; no question-by-question tool was found.",
+    "src": [
+     {
+      "url": "https://nmcourts.gov/forms-files/child-support",
+      "title": "New Mexico courts: Child Support Forms",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.nmcourts.gov/wp-content/uploads/sites/24/2023/11/Packet-Motion-to-Modify-Child-Support.pdf",
+      "title": "Sixth Judicial District: Motion to Modify Child Support packet",
+      "as_of": "2023-11"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income and one table.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/nm/statutes/40-4-111-child-support-guidelines",
+      "title": "NMSA 40-4-11.1, child support guidelines",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Form 4A-321, Motion to modify order, is a statewide court form.",
+    "src": [
+     {
+      "url": "https://nmcourts.gov/forms-files/child-support",
+      "title": "New Mexico courts: Child Support Forms",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A judge makes the change, though a court hearing officer may hold the hearing and recommend a result.",
+    "src": [
+     {
+      "url": "https://hca.nm.gov/lookingforassistance/requesting-a-modification",
+      "title": "New Mexico HCA: Requesting a Modification",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ruledex.com/new-mexico/new-mexico-rules-of-civil-procedure-for-the-district-courts/article-6-trials/1-053-2-domestic-relations-hearing-officers-duties/",
+      "title": "Rule 1-053.2 NMRA",
+      "as_of": "2022-12"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If both parents agree, a signed agreed order is filed with the court; otherwise there is a hearing.",
+    "src": [
+     {
+      "url": "https://hca.nm.gov/lookingforassistance/requesting-a-modification",
+      "title": "New Mexico HCA: Requesting a Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 137,
+    "note": "One district charges $137 to reopen a case closed more than 90 days; free process can remove it.",
+    "src": [
+     {
+      "url": "https://www.nmcourts.gov/wp-content/uploads/sites/24/2023/11/Packet-Motion-to-Modify-Child-Support.pdf",
+      "title": "Sixth Judicial District: Motion to Modify Child Support packet",
+      "as_of": "2023-11"
+     }
+    ]
+   },
+   "when": {
+    "text": "Support would change by more than 20 percent and the order is over a year old, or another major change is shown.",
+    "src": [
+     {
+      "url": "https://codes.findlaw.com/nm/chapter-40-domestic-affairs/nm-st-sect-40-4-11-4/",
+      "title": "NMSA 40-4-11.4",
+      "as_of": "2024-01"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Is the $137 reopening fee the same in every district?",
+    "Which districts send support changes to a hearing officer first?",
+    "Is a statewide online form tool planned?"
+   ]
+  },
+  {
+   "state": "ND",
+   "tool": {
+    "v": "file",
+    "note": "The state's calculator is an Excel file to download, so a parent needs Excel.",
+    "src": [
+     {
+      "url": "https://www.ndcourts.gov/Media/Default/Legal%20Resources/Legal%20Self%20Help/Child%20Support%20Amend/Instructions.pdf",
+      "title": "ND courts: instructions to amend child support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.hhs.nd.gov/childsupport/partners/lawyers/child-support-guidelines/current-child-support-guidelines",
+      "title": "ND HHS: current guidelines and calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "ND Legal Self Help Center",
+      "what": "Motion packet for income changes only",
+      "url": "https://www.ndcourts.gov/legal-self-help/amend-child-support"
+     },
+     {
+      "name": "ND Child Support",
+      "what": "Review request form, generally every 18 months",
+      "url": "https://hhs.nd.gov/childsupport/services/review-and-adjustment-orders"
+     }
+    ],
+    "note": "The court self-help center has a fill-in packet, including a legal brief the parent must write.",
+    "src": [
+     {
+      "url": "https://www.ndcourts.gov/legal-self-help/amend-child-support",
+      "title": "ND Legal Self Help Center: Amend/Review Child Support",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.ndcourts.gov/Media/Default/Legal%20Resources/Legal%20Self%20Help/Child%20Support%20Amend/Instructions.pdf",
+      "title": "ND courts: instructions to amend child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "A percentage table for the paying parent, but income after taxes must be worked out first.",
+    "src": [
+     {
+      "url": "https://ndlegis.gov/api/acdata/pdf/75-02-04.1.pdf",
+      "title": "N.D. Admin. Code ch. 75-02-04.1",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.ndcourts.gov/Media/Default/Legal%20Resources/Legal%20Self%20Help/Child%20Support%20Amend/Instructions.pdf",
+      "title": "ND courts: instructions to amend child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide court self-help forms, though the site warns that courts do not have to accept them.",
+    "src": [
+     {
+      "url": "https://www.ndcourts.gov/legal-self-help/amend-child-support",
+      "title": "ND Legal Self Help Center: Amend/Review Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A district judge or a court referee holds the hearing, and only a court can change the amount.",
+    "src": [
+     {
+      "url": "https://www.ndcourts.gov/Media/Default/Legal%20Resources/Legal%20Self%20Help/Child%20Support%20Amend/Instructions.pdf",
+      "title": "ND courts: instructions to amend child support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://hhs.nd.gov/childsupport/services/review-and-adjustment-orders",
+      "title": "ND HHS: Changing a child support order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "The court's instructions say a hearing will be held before a judge or referee.",
+    "src": [
+     {
+      "url": "https://www.ndcourts.gov/Media/Default/Legal%20Resources/Legal%20Self%20Help/Child%20Support%20Amend/Instructions.pdf",
+      "title": "ND courts: instructions to amend child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 30,
+    "note": "The filing fee is $30, and a judge can waive it.",
+    "src": [
+     {
+      "url": "https://www.ndcourts.gov/Media/Default/Legal%20Resources/Legal%20Self%20Help/Child%20Support%20Amend/Instructions.pdf",
+      "title": "ND courts: instructions to amend child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "After one year, no change in circumstances is needed. Sooner than that, the parent must also show a major change.",
+    "src": [
+     {
+      "url": "https://codes.findlaw.com/nd/title-14-domestic-relations-and-persons/nd-cent-code-sect-14-09-08-4/",
+      "title": "N.D.C.C. 14-09-08.4",
+      "as_of": "2024-01"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Is the $30 fee still current?",
+    "Can parents who agree skip the hearing?",
+    "When is the next guideline review, and are changes coming in 2027?"
+   ]
+  },
+  {
+   "state": "OK",
+   "tool": {
+    "v": "file",
+    "note": "The state's calculator is an Excel file to download, with a PDF for working it out by hand.",
+    "src": [
+     {
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/computation.html",
+      "title": "OKDHS: Child Support Computation",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "OKDHS administrative court packet",
+      "what": "Forms to ask an administrative judge",
+      "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/03ra302e.pdf"
+     },
+     {
+      "name": "OKDHS district court packet",
+      "what": "Forms to file in district court",
+      "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/03ra303e.pdf"
+     },
+     {
+      "name": "OKDHS review request",
+      "what": "Agency reviews an open case",
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/modifications.html"
+     }
+    ],
+    "note": "The agency posts do-it-yourself packets for its own court and for district court; no question-by-question tool was found.",
+    "src": [
+     {
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/info-for-parents/gi.html",
+      "title": "OKDHS: Information for Parents and Guardians",
+      "as_of": "2026-10"
+     },
+     {
+      "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/03ra302e.pdf",
+      "title": "Form 03RA302E, Motion to Modify in Administrative Court",
+      "as_of": "2026-05"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Uses both parents' gross income, lightly adjusted, and one table.",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/oklahoma/OAC-340-25-5-178",
+      "title": "Okla. Admin. Code 340:25-5-178",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/computation.html",
+      "title": "OKDHS: Child Support Computation",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Statewide agency forms: 03RA302E for administrative court, 03RA303E for district court.",
+    "src": [
+     {
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/info-for-parents/gi.html",
+      "title": "OKDHS: Information for Parents and Guardians",
+      "as_of": "2026-10"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "An administrative law judge can change orders in agency cases; other cases go to a district judge.",
+    "src": [
+     {
+      "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/03ra302e.pdf",
+      "title": "Form 03RA302E, Motion to Modify in Administrative Court",
+      "as_of": "2026-05"
+     },
+     {
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/modifications.html",
+      "title": "OKDHS: Modifications",
+      "as_of": "2026-12"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If the parents and the agency agree, the agency writes the order and the judge signs it; otherwise there is a hearing.",
+    "src": [
+     {
+      "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/03ra302e.pdf",
+      "title": "Form 03RA302E, Motion to Modify in Administrative Court",
+      "as_of": "2026-05"
+     },
+     {
+      "url": "https://oklahoma.gov/okdhs/services/child-support-services/modifications.html",
+      "title": "OKDHS: Modifications",
+      "as_of": "2026-12"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 43,
+    "note": "District court charges $43 by statute; other charges may apply. The administrative form lists no filing fee. Waiver not confirmed.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/oklahoma/title-28/section-28-152/",
+      "title": "28 O.S. 152",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/03ra302e.pdf",
+      "title": "Form 03RA302E, Motion to Modify in Administrative Court",
+      "as_of": "2026-05"
+     }
+    ]
+   },
+   "when": {
+    "text": "State law asks for a major change and sets no percentage. The agency looks for 20 percent and at least $30.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/oklahoma/title-43/section-43-118i/",
+      "title": "43 O.S. 118I",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.law.cornell.edu/regulations/oklahoma/OAC-340-25-5-198.2",
+      "title": "Okla. Admin. Code 340:25-5-198.2",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "May 1, 2026: current guidelines took effect. Next full review is due May 1, 2030.",
+   "ask": [
+    "Does the posted Excel calculator match the May 1, 2026 guidelines? Its file name suggests May 2025.",
+    "Can a parent without an agency case use administrative court?",
+    "What does a district court motion cost in total, and can it be waived?"
+   ]
+  },
+  {
+   "state": "SD",
+   "tool": {
+    "v": "open",
+    "note": "The state's free online calculator asks only for money and children, with no name, email or account.",
+    "src": [
+     {
+      "url": "https://apps.sd.gov/SS17PC02CAL/Calculator.aspx",
+      "title": "SD DSS Child Support Calculator",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ujs.sd.gov/self-help/family-law-help/child-support/",
+      "title": "SD courts: Child Support self-help",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "SD Guide and File",
+      "what": "Interview that makes the petition to print",
+      "url": "https://southdakota.tylertech.cloud/SRL/SRL/Start?legalProcessKey=Petition_for_Modification_of_Child_Support"
+     },
+     {
+      "name": "SD Division of Child Support",
+      "what": "Paper petition, form SE415, and instructions",
+      "url": "https://dss.sd.gov/childsupport/modifysupportorder.aspx"
+     }
+    ],
+    "note": "The courts' free Guide and File tool asks questions and makes a printable petition to change support.",
+    "src": [
+     {
+      "url": "https://ujs.sd.gov/self-help/family-law-help/child-support/",
+      "title": "SD courts: Child Support self-help",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Both parents' income after taxes is used, though the state's calculator works out the taxes.",
+    "src": [
+     {
+      "url": "https://apps.sd.gov/SS17PC02CAL/Calculator.aspx",
+      "title": "SD DSS Child Support Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Form SE415, Petition for Modification, is used statewide.",
+    "src": [
+     {
+      "url": "https://dss.sd.gov/childsupport/modifysupportorder.aspx",
+      "title": "SD DSS: Modify a Support Order",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://ujs.sd.gov/self-help/family-law-help/child-support/",
+      "title": "SD courts: Child Support self-help",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "A court-appointed referee holds the hearing and recommends an amount; a circuit judge signs the final order.",
+    "src": [
+     {
+      "url": "https://dss.sd.gov/childsupport/modifysupportorder.aspx",
+      "title": "SD DSS: Modify a Support Order",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "always",
+    "note": "State law requires a hearing, but it is usually by phone.",
+    "src": [
+     {
+      "url": "https://ujs.sd.gov/files/child-support-referees-brochure",
+      "title": "SD courts: Child Support Referees brochure",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://dss.sd.gov/childsupport/modifysupportorder.aspx",
+      "title": "SD DSS: Modify a Support Order",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "The fee is $50; parents on SNAP, Medicaid, TANF and similar help do not pay, and others can ask for a waiver.",
+    "src": [
+     {
+      "url": "https://dss.sd.gov/childsupport/modifysupportorder.aspx",
+      "title": "SD DSS: Modify a Support Order",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "when": {
+    "text": "Orders from before July 1, 2026 can be changed any time. Newer orders need three years or a major change.",
+    "src": [
+     {
+      "url": "https://dss.sd.gov/childsupport/modifysupportorder.aspx",
+      "title": "SD DSS: Modify a Support Order",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://ujs.sd.gov/self-help/family-law-help/child-support/",
+      "title": "SD courts: Child Support self-help",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The state's 2025 commission said referees are swamped with bulky evidence sent in many formats.",
+     "src": [
+      {
+       "url": "https://boardsandcommissions.sd.gov/bcuploads/PublicDocs/SD_Commission_Report_Dec_11.pdf",
+       "title": "SD Commission on Child Support report",
+       "as_of": "2025-12"
+      }
+     ]
+    }
+   ],
+   "changed": "July 1, 2026: orders entered before that date can be changed without showing a change in circumstances.",
+   "ask": [
+    "How many parents finish the Guide and File petition, and where do they stop?",
+    "Can parents who agree skip the referee hearing?",
+    "Did referee waits grow after July 1, 2026?"
+   ]
+  },
+  {
+   "state": "WY",
+   "tool": {
+    "v": "open",
+    "note": "The state runs a free online calculator; we ran it on 23 made-up families.",
+    "src": [
+     {
+      "url": "https://childsupport.wyoming.gov/calculator/index.html",
+      "title": "Wyoming Child Support Calculator",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.wyocourts.gov/legal-help-by-topic/child-support/",
+      "title": "Wyoming courts: Child Support help",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Wyoming courts Packet 5",
+      "what": "Papers for the parent asking for a change",
+      "url": "https://www.wyocourts.gov/app/uploads/2025/12/Entire-Packet-5-Child-Support-Modification-Petitioner.pdf"
+     },
+     {
+      "name": "Wyoming courts Packet 6",
+      "what": "Papers for the parent who responds",
+      "url": "https://www.wyocourts.gov/app/uploads/2025/12/Entire-Packet-6-Child-Support-Modification-Respondent.pdf"
+     },
+     {
+      "name": "Court Navigators",
+      "what": "Help with some forms, Natrona and Uinta Counties",
+      "url": "https://www.wyocourts.gov/legal-help-by-topic/child-support/"
+     }
+    ],
+    "note": "The courts post full packets for each side; no question-by-question tool was found.",
+    "src": [
+     {
+      "url": "https://www.wyocourts.gov/legal-help-by-topic/child-support/",
+      "title": "Wyoming courts: Child Support help",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/02/CSMP-02-Child-Support-Modification-Information-and-Instructions-Petitioner-05-25.pdf",
+      "title": "Wyoming courts: Child Support Modification Instructions",
+      "as_of": "2025-05"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Both parents' income after taxes must be known before the calculator will work.",
+    "src": [
+     {
+      "url": "https://www.wyocourts.gov/legal-help-by-topic/child-support/",
+      "title": "Wyoming courts: Child Support help",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/12/DIVCP-13-Child-Support-Computation-Net-Income-Calc-05-25-fillable.pdf",
+      "title": "Wyoming courts: net income worksheet",
+      "as_of": "2025-05"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Packet 5 is a statewide court packet for a parent filing alone.",
+    "src": [
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/02/CSMP-02-Child-Support-Modification-Information-and-Instructions-Petitioner-05-25.pdf",
+      "title": "Wyoming courts: Child Support Modification Instructions",
+      "as_of": "2025-05"
+     },
+     {
+      "url": "https://www.wyocourts.gov/legal-help-by-topic/child-support/",
+      "title": "Wyoming courts: Child Support help",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A district court judge signs every change, including ones the agency prepares.",
+    "src": [
+     {
+      "url": "https://wychildsupportpolicymanual.wyo.gov/10-review-and-adjustment/10-6-adjustment",
+      "title": "Wyoming Child Support policy manual 10.6",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/02/CSMP-02-Child-Support-Modification-Information-and-Instructions-Petitioner-05-25.pdf",
+      "title": "Wyoming courts: Child Support Modification Instructions",
+      "as_of": "2025-05"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "judge_choice",
+    "note": "It depends on the court: some judges sign agreed or unanswered cases without a hearing, and others require one.",
+    "src": [
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/02/CSMP-02-Child-Support-Modification-Information-and-Instructions-Petitioner-05-25.pdf",
+      "title": "Wyoming courts: Child Support Modification Instructions",
+      "as_of": "2025-05"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 160,
+    "note": "Reopening a case costs $160 in the counties checked; Packet 10 has papers to ask for a waiver.",
+    "src": [
+     {
+      "url": "https://uintacountywy.gov/116/Fees",
+      "title": "Uinta County District Court fees",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://parkcounty-wy.gov/?p=1387",
+      "title": "Park County District Court fees",
+      "as_of": "2017-07"
+     },
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/02/CSMP-02-Child-Support-Modification-Information-and-Instructions-Petitioner-05-25.pdf",
+      "title": "Wyoming courts: Child Support Modification Instructions",
+      "as_of": "2025-05"
+     }
+    ]
+   },
+   "when": {
+    "text": "Support would change by 20 percent or more and the order is over six months old; a major change works any time.",
+    "src": [
+     {
+      "url": "https://www.wyocourts.gov/app/uploads/2025/02/CSMP-02-Child-Support-Modification-Information-and-Instructions-Petitioner-05-25.pdf",
+      "title": "Wyoming courts: Child Support Modification Instructions",
+      "as_of": "2025-05"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "January 13, 2026: the low-income reserve shown by the courts is $1,330.",
+   "ask": [
+    "Which district courts still require a hearing when nobody objects?",
+    "Is the fee $160 in every county?",
+    "Do any districts send support changes to a commissioner?"
+   ]
+  }
+ ]
+}

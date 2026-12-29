@@ -1,0 +1,1117 @@
+{
+ "states": [
+  {
+   "state": "IL",
+   "tool": {
+    "v": "open",
+    "note": "The state agency's estimator runs on the web and shows no sign-in, name or email box.",
+    "src": [
+     {
+      "url": "https://hfs.illinois.gov/childsupport/parents/childsupportestimator.html",
+      "title": "HFS Child Support Estimator",
+      "as_of": "2026-03"
+     },
+     {
+      "url": "https://cscwebext.hfs.illinois.gov/CscWebEx/views/cscExt.xhtml",
+      "title": "HFS Income Shares Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Illinois Legal Aid Online Easy Form",
+      "what": "Interview that completes the motion and court papers",
+      "url": "https://easyforms.illinoislegalaid.org/start/ChildSupportModification/request_child_support_change"
+     },
+     {
+      "name": "HFS Child Support Services",
+      "what": "Free review; agency may seek the change",
+      "url": "https://hfs.illinois.gov/childsupport/parents/modifications.html"
+     }
+    ],
+    "note": "Illinois Legal Aid Online's free Easy Form asks questions and makes the court papers in 10 to 20 minutes. English only.",
+    "src": [
+     {
+      "url": "https://www.illinoislegalaid.org/legal-information/child-support-modification",
+      "title": "Illinois Legal Aid Online, Child support modification",
+      "as_of": "2026-01"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Both parents' after-tax incomes are combined. A published table usually converts gross pay to net.",
+    "src": [
+     {
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/incomesharesfaq.pdf",
+      "title": "HFS Income Shares FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "some",
+    "note": "Legal aid has a motion made for this. The court's own page points to general motion forms and legal aid's interview.",
+    "src": [
+     {
+      "url": "https://illinoiscourts.gov/forms/approved-forms/forms-circuit-court/divorce-child-support-maintenance",
+      "title": "Illinois Courts, Divorce, Child Support and Maintenance forms",
+      "as_of": "2025-09"
+     },
+     {
+      "url": "https://www.illinoislegalaid.org/legal-information/motion-modify-child-support",
+      "title": "Illinois Legal Aid Online, Motion to Modify Child Support",
+      "as_of": "2025-09"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The state agency can change orders it issued itself. Orders made by a judge must go back to court.",
+    "src": [
+     {
+      "url": "https://ilga.gov/ftp/JCAR/AdminCode/089/089001600C00650R.html",
+      "title": "89 Ill. Adm. Code 160.65",
+      "as_of": "2014-01"
+     },
+     {
+      "url": "https://hfs.illinois.gov/content/dam/soi/en/web/hfs/sitecollectiondocuments/incomesharesfaq.pdf",
+      "title": "HFS Income Shares FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "For agency orders, a hearing happens only if a parent asks within 30 days. The court route needs a hearing date.",
+    "src": [
+     {
+      "url": "https://ilga.gov/ftp/JCAR/AdminCode/089/089001600C00650R.html",
+      "title": "89 Ill. Adm. Code 160.65",
+      "as_of": "2014-01"
+     },
+     {
+      "url": "https://www.illinoislegalaid.org/legal-information/starting-case-change-child-support-payments",
+      "title": "Illinois Legal Aid Online, Starting a case to change child support",
+      "as_of": "2025-09"
+     }
+    ]
+   },
+   "cost": {
+    "v": "free",
+    "usd": 0,
+    "note": "A 2016 law exempts these requests from the fee to change a judgment. Counties vary; low-income parents can ask for a waiver.",
+    "src": [
+     {
+      "url": "https://ilga.gov/ftp/Public%20Acts/99/099-0859.htm",
+      "title": "Public Act 99-0859 (circuit clerk fees)",
+      "as_of": "2016"
+     },
+     {
+      "url": "https://marioncountyil.gov/circuit-clerk/court-fees",
+      "title": "Marion County Circuit Clerk court fees",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.illinoislegalaid.org/legal-information/starting-case-change-child-support-payments",
+      "title": "Illinois Legal Aid Online, Starting a case to change child support",
+      "as_of": "2025-09"
+     }
+    ]
+   },
+   "when": {
+    "text": "Agency: at least 20 percent and $10 a month different, with a review every three years. Court: a substantial change in circumstances.",
+    "src": [
+     {
+      "url": "https://ilga.gov/ftp/JCAR/AdminCode/089/089001600C00650R.html",
+      "title": "89 Ill. Adm. Code 160.65",
+      "as_of": "2014-01"
+     },
+     {
+      "url": "https://hfs.illinois.gov/childsupport/parents/modifications.html",
+      "title": "HFS Modifications",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.illinoislegalaid.org/legal-information/starting-case-change-child-support-payments",
+      "title": "Illinois Legal Aid Online, Starting a case to change child support",
+      "as_of": "2025-09"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "From January 1, 2027, support drops to $0 when a parent will be jailed over 180 days, unless someone objects within 45 days.",
+   "ask": [
+    "Does the current clerk fee law still exempt motions to change child support in every county, including Cook?",
+    "What share of orders in the state program are agency orders rather than court orders?",
+    "How long does an agency review take from request to new order?"
+   ]
+  },
+  {
+   "state": "IN",
+   "tool": {
+    "v": "open",
+    "note": "The courts run a public web calculator, which we ran on 50 made-up families. A sign-in link appears.",
+    "src": [
+     {
+      "url": "https://www.in.gov/courts/services/child-support-calculator/",
+      "title": "Indiana Courts, Child Support Calculator",
+      "as_of": "2026-05"
+     },
+     {
+      "url": "https://public.courts.in.gov/csc/#/parents-home",
+      "title": "Indiana Child Support Calculator, parents page",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Indiana Legal Help, no agreement",
+      "what": "Forms and instructions when parents disagree",
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyNoAgreement_032020INSTRUCTIONS.pdf"
+     },
+     {
+      "name": "Indiana Legal Help, agreement",
+      "what": "Joint petition and agreed order, with instructions",
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyCSWithAgreement_INSTRUCTIONS0620.pdf"
+     }
+    ],
+    "note": "Indiana Legal Help has separate packets for parents who agree and who do not. We found no interview that fills them.",
+    "src": [
+     {
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyNoAgreement_032020INSTRUCTIONS.pdf",
+      "title": "Indiana Legal Help, change support without agreement",
+      "as_of": "2020-03"
+     },
+     {
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyCSWithAgreement_INSTRUCTIONS0620.pdf",
+      "title": "Indiana Legal Help, change support with agreement",
+      "as_of": "2020-06"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "The guidelines start from each parent's weekly gross income.",
+    "src": [
+     {
+      "url": "https://rules.incourts.gov/Content/child-support/default.htm",
+      "title": "Indiana Child Support Rules and Guidelines",
+      "as_of": "2024-05"
+     }
+    ]
+   },
+   "form": {
+    "v": "some",
+    "note": "Statewide packets come from Indiana Legal Help. The courts' calculator page sends parents there.",
+    "src": [
+     {
+      "url": "https://www.in.gov/courts/services/child-support-calculator/",
+      "title": "Indiana Courts, Child Support Calculator",
+      "as_of": "2026-05"
+     },
+     {
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyNoAgreement_032020INSTRUCTIONS.pdf",
+      "title": "Indiana Legal Help, change support without agreement",
+      "as_of": "2020-03"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A court decides. In state-program cases the local prosecutor's office reviews the order and files the request.",
+    "src": [
+     {
+      "url": "https://www.in.gov/dcs/files/Ch_13_Sec._2_Review_and_Adjustment_Procedures_2021_.pdf",
+      "title": "Indiana DCS, Review and Adjustment Procedures",
+      "as_of": "2021"
+     },
+     {
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyNoAgreement_032020INSTRUCTIONS.pdf",
+      "title": "Indiana Legal Help, change support without agreement",
+      "as_of": "2020-03"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "When parents agree, the agreed order waives the hearing. Without agreement, the packet asks the court to set one.",
+    "src": [
+     {
+      "url": "https://indianalegalhelp.org/wp-content/uploads/2023/08/ModifyCSWithAgreement_INSTRUCTIONS0620.pdf",
+      "title": "Indiana Legal Help, change support with agreement",
+      "as_of": "2020-06"
+     },
+     {
+      "url": "https://www.in.gov/dcs/files/Ch_13_Sec._2_Review_and_Adjustment_Procedures_2021_.pdf",
+      "title": "Indiana DCS, Review and Adjustment Procedures",
+      "as_of": "2021"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "The county fee lists and court packets we read give no fee for changing an existing order.",
+    "src": [
+     {
+      "url": "https://lakecountyin.gov/departments/clerk/court-costs-and-filing-fees/Clerk_Filing_Fees_-_Effective_March_10_2026.pdf",
+      "title": "Lake County Clerk filing fees",
+      "as_of": "2026-03"
+     },
+     {
+      "url": "https://www.in.gov/counties/monroe/justice/clerk-of-court/civil-division/court-costs/",
+      "title": "Monroe County Clerk court costs",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "At least 20 percent different from the guideline and the order is 12 months old, or a substantial, lasting change.",
+    "src": [
+     {
+      "url": "https://rules.incourts.gov/Content/child-support/guideline4/current.htm",
+      "title": "Indiana Child Support Guideline 4, Modification",
+      "as_of": "2020-01"
+     },
+     {
+      "url": "https://www.in.gov/dcs/files/Ch_13_Sec._2_Review_and_Adjustment_Procedures_2021_.pdf",
+      "title": "Indiana DCS, Review and Adjustment Procedures",
+      "as_of": "2021"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Do clerks charge anything to file a request to change support in an existing case?",
+    "Can a parent use every part of the courts' calculator without signing in?",
+    "Is a guideline update planned for 2027, and will Indiana Legal Help turn its packets into an interview?"
+   ]
+  },
+  {
+   "state": "IA",
+   "tool": {
+    "v": "file",
+    "note": "We found no official web calculator for parents. The court rules require a worksheet, and agency staff use an internal tool.",
+    "src": [
+     {
+      "url": "https://www.legis.iowa.gov/docs/ACO/CR/LINC/07-31-2026.chapter.9.pdf",
+      "title": "Iowa Court Rules ch. 9, Child Support Guidelines",
+      "as_of": "2026-07"
+     },
+     {
+      "url": "https://hhs.iowa.gov/media/3766/download",
+      "title": "Iowa HHS employees' manual, guidelines application",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Iowa Interactive Court Forms",
+      "what": "Court interview for child support changes",
+      "url": "https://www.iowacourts.gov/for-the-public/representing-yourself/iowa-interactive-court-forms/"
+     },
+     {
+      "name": "Iowa Court Rules forms 301 to 328",
+      "what": "Full statewide form set for changing support",
+      "url": "https://www.legis.iowa.gov/docs/ACO/CR/LINC/09-30-2026.chapter.17.pdf"
+     }
+    ],
+    "note": "The courts' free Interactive Court Forms include child support changes.",
+    "src": [
+     {
+      "url": "https://www.iowacourts.gov/for-the-public/court-forms",
+      "title": "Iowa Judicial Branch, Court Forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.peopleslawiowa.org/index.php?cID=279",
+      "title": "People's Law Library of Iowa, Modifying Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Each parent's net monthly income must be worked out after income tax, Social Security and Medicare.",
+    "src": [
+     {
+      "url": "https://www.legis.iowa.gov/docs/ACO/CR/LINC/07-31-2026.chapter.9.pdf",
+      "title": "Iowa Court Rules ch. 9, Child Support Guidelines",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Court rule 17.300 has a full statewide set, from the application to a settlement agreement.",
+    "src": [
+     {
+      "url": "https://www.legis.iowa.gov/docs/ACO/CR/LINC/09-30-2026.chapter.17.pdf",
+      "title": "Iowa Court Rules ch. 17, self-represented forms",
+      "as_of": "2026-09"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "Child Support Services can issue a new order itself. Disputes go to district court.",
+    "src": [
+     {
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/02-18-2026.441.101.pdf",
+      "title": "Iowa Admin. Code 441-101, Adjustment and Modification of Support",
+      "as_of": "2026-02"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In the agency process, no hearing takes place unless someone asks for one in time.",
+    "src": [
+     {
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/02-18-2026.441.101.pdf",
+      "title": "Iowa Admin. Code 441-101, Adjustment and Modification of Support",
+      "as_of": "2026-02"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 130,
+    "note": "The court lists $130 for changing a divorce order. A parent can apply to put off the cost.",
+    "src": [
+     {
+      "url": "https://iowacourts.gov/for-the-public/representing-yourself/civil-court-fees/",
+      "title": "Iowa Judicial Branch, Civil Court Fees",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.legis.iowa.gov/docs/ACO/CR/LINC/09-30-2026.chapter.17.pdf",
+      "title": "Iowa Court Rules ch. 17, self-represented forms",
+      "as_of": "2026-09"
+     }
+    ]
+   },
+   "when": {
+    "text": "Court: 10 percent off the guideline. Agency: over 20 percent and two years, or sooner if net income changes 50 percent.",
+    "src": [
+     {
+      "url": "https://www.legis.iowa.gov/docs/code/2024/598.21C.pdf",
+      "title": "Iowa Code 598.21C",
+      "as_of": "2024"
+     },
+     {
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/02-18-2026.441.101.pdf",
+      "title": "Iowa Admin. Code 441-101, Adjustment and Modification of Support",
+      "as_of": "2026-02"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "New guidelines took effect January 1, 2026. The agency's rules on changing orders were rewritten in 2025.",
+   "ask": [
+    "Does the court's interview work out the guideline amount, or must parents bring it?",
+    "Does the state plan a public calculator for parents?",
+    "Does a judge sign an agreed change without a hearing?"
+   ]
+  },
+  {
+   "state": "MI",
+   "tool": {
+    "v": "open",
+    "note": "The state offers a free public web calculator, and Michigan Legal Help sends parents to it. We could not check for a sign-in.",
+    "src": [
+     {
+      "url": "https://www.michigan.gov/mdhhs/inside-mdhhs/newsroom/2017/04/06/michigan-office-of-child-support-releases-free-online-child-support-calculator",
+      "title": "MDHHS, free online child support calculator",
+      "as_of": "2017-04"
+     },
+     {
+      "url": "https://michiganlegalhelp.org/node/15294",
+      "title": "Michigan Legal Help, support amounts and the MiChildSupport Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Michigan Legal Help",
+      "what": "Free interview that completes the motion",
+      "url": "https://michiganlegalhelp.org/resources/family/do-it-yourself-motion-change-or-get-child-support"
+     },
+     {
+      "name": "Friend of the court",
+      "what": "Free review of the order every 36 months",
+      "url": "https://www.courts.michigan.gov/siteassets/publications/pamphletsbrochures/focb/web-view/childsupportmodification_final.pdf"
+     }
+    ],
+    "note": "Michigan Legal Help's free tool asks questions and leaves finished forms ready to print.",
+    "src": [
+     {
+      "url": "https://michiganlegalhelp.org/resources/family/do-it-yourself-motion-change-or-get-child-support",
+      "title": "Michigan Legal Help, Do-It-Yourself Motion to Change or Get Child Support",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The formula uses net income after actual or estimated income taxes.",
+    "src": [
+     {
+      "url": "https://www.courts.michigan.gov/siteassets/court-administration/standardsguidelines/foc/2025-child-support-formula-manual-responsive-html5.zip/2025_Child_Support_Formula_Manual/Ch_2_Determining_Income/Ch_2_Determining_Income.htm",
+      "title": "2025 Michigan Child Support Formula Manual, ch. 2",
+      "as_of": "2025"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Form FOC 50, Motion Regarding Support, is used statewide.",
+    "src": [
+     {
+      "url": "https://www.courts.michigan.gov/siteassets/publications/pamphletsbrochures/focb/web-view/childsupportmodification_final.pdf",
+      "title": "Michigan Courts, Child Support Modification",
+      "as_of": "2025-03"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "The friend of the court office or its referee can work up a recommended order. A judge makes it final.",
+    "src": [
+     {
+      "url": "https://michiganlegalhelp.org/resources/family/changing-child-support-order",
+      "title": "Michigan Legal Help, Changing a Child Support Order",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.courts.michigan.gov/siteassets/publications/pamphletsbrochures/focb/web-view/childsupportmodification_final.pdf",
+      "title": "Michigan Courts, Child Support Modification",
+      "as_of": "2025-03"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If neither parent objects to the friend of the court's amount, it replaces the old order. Objections go to a hearing.",
+    "src": [
+     {
+      "url": "https://www.courts.michigan.gov/siteassets/publications/pamphletsbrochures/focb/web-view/childsupportmodification_final.pdf",
+      "title": "Michigan Courts, Child Support Modification",
+      "as_of": "2025-03"
+     },
+     {
+      "url": "https://michiganlegalhelp.org/resources/family/changing-child-support-order",
+      "title": "Michigan Legal Help, Changing a Child Support Order",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 60,
+    "note": "A motion costs up to $60, and a parent can ask for a waiver. A friend of the court review is free.",
+    "src": [
+     {
+      "url": "https://www.courts.michigan.gov/siteassets/publications/pamphletsbrochures/focb/web-view/childsupportmodification_final.pdf",
+      "title": "Michigan Courts, Child Support Modification",
+      "as_of": "2025-03"
+     }
+    ]
+   },
+   "when": {
+    "text": "Friend of the court seeks a change at 10 percent or $50 a month, whichever is more. Reviews every 36 months, or a substantial change.",
+    "src": [
+     {
+      "url": "https://michiganlegalhelp.org/resources/family/changing-child-support-order",
+      "title": "Michigan Legal Help, Changing a Child Support Order",
+      "as_of": "2026"
+     },
+     {
+      "url": "https://www.courts.michigan.gov/siteassets/publications/pamphletsbrochures/focb/web-view/childsupportmodification_final.pdf",
+      "title": "Michigan Courts, Child Support Modification",
+      "as_of": "2025-03"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The 2025 Michigan Child Support Formula replaced the 2021 version.",
+   "ask": [
+    "Does the state calculator ask for a sign-in, name or email today?",
+    "How long do friend of the court reviews take in Wayne, Oakland and Macomb? The guide says up to 180 days."
+   ]
+  },
+  {
+   "state": "MN",
+   "tool": {
+    "v": "open",
+    "note": "The state runs a public web calculator. We ran 44 made-up families through it.",
+    "src": [
+     {
+      "url": "https://dcyf.mn.gov/child-support-calculator",
+      "title": "Minnesota DCYF, Child Support Calculator",
+      "as_of": "2025-11"
+     },
+     {
+      "url": "https://childsupportcalculator.dhs.state.mn.us/instructions.aspx",
+      "title": "Minnesota Child Support Guidelines Calculator, instructions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Court packet, county involved",
+      "what": "Forms to change support, expedited process",
+      "url": "https://mncourts.gov/getforms/child-support/forms-packet-motion-to-modify-child-support"
+     },
+     {
+      "name": "Court packet, county not involved",
+      "what": "Forms to change support in district court",
+      "url": "https://mncourts.gov/getforms/child-support/forms-packet-motion-to-modify-child-support-andor-spousal-maintenance"
+     }
+    ],
+    "note": "The courts post full packets for county-involved cases and for others. We found no interview that fills them.",
+    "src": [
+     {
+      "url": "https://mncourts.gov/help-topics/child-support/forms",
+      "title": "Minnesota Judicial Branch, Child Support Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "It starts from both parents' monthly gross income, less support already paid for others.",
+    "src": [
+     {
+      "url": "https://childsupportcalculator.dhs.state.mn.us/instructions.aspx",
+      "title": "Minnesota Child Support Guidelines Calculator, instructions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The state courts publish the motion, instructions and response forms.",
+    "src": [
+     {
+      "url": "https://mncourts.gov/help-topics/child-support/forms",
+      "title": "Minnesota Judicial Branch, Child Support Forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.mncourts.gov/mncourtsgov/media/CourtForms/CSX201.pdf",
+      "title": "CSX201, Instructions, Motion to Modify Support",
+      "as_of": "2024-07"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "In cases with the county agency, a child support magistrate hears the change.",
+    "src": [
+     {
+      "url": "https://www.revisor.mn.gov/court_rules/gp/id/353",
+      "title": "Minn. Gen. R. Prac. 353",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In agency cases, parents who agree can sign an order that gives up the hearing.",
+    "src": [
+     {
+      "url": "https://www.revisor.mn.gov/court_rules/gp/id/362",
+      "title": "Minn. Gen. R. Prac. 362",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "The motion fee is $50, and a parent can ask for a waiver. Older cases with no first filing fee may owe more.",
+    "src": [
+     {
+      "url": "https://mncourts.gov/help-topics/court-fees/district-court-fees",
+      "title": "Minnesota Judicial Branch, District Court Fees",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.mncourts.gov/mncourtsgov/media/CourtForms/CSX201.pdf",
+      "title": "CSX201, Instructions, Motion to Modify Support",
+      "as_of": "2024-07"
+     }
+    ]
+   },
+   "when": {
+    "text": "The guideline amount is at least 20 percent and $75 a month different, or gross income fell 20 percent through no fault.",
+    "src": [
+     {
+      "url": "https://www.revisor.mn.gov/statutes?id=518A.39",
+      "title": "Minn. Stat. 518A.39",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Do the courts or LawHelpMN plan an interview that fills this packet?",
+    "How long does the expedited process take?"
+   ]
+  },
+  {
+   "state": "MO",
+   "tool": {
+    "v": "file",
+    "note": "The courts publish Form 14 as a worksheet, not a web calculator. We found no state-run online version.",
+    "src": [
+     {
+      "url": "https://www2.courts.mo.gov/file.jsp?id=8301",
+      "title": "Missouri Form 14 worksheet and directions",
+      "as_of": "2026-01"
+     },
+     {
+      "url": "https://www2.courts.mo.gov/page.jsp?id=638",
+      "title": "Missouri Courts, Child Support Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Missouri Courts forms",
+      "what": "Fillable forms for parents who agree",
+      "url": "https://www.courts.mo.gov/page.jsp?id=38397"
+     },
+     {
+      "name": "Family Support Division",
+      "what": "Agency review, requested online, by mail or fax",
+      "url": "https://test.dss.mo.gov/child-support/pdf/changing-child-support-order.pdf"
+     },
+     {
+      "name": "Missouri State Public Defender guide",
+      "what": "Plain steps for agency and court routes",
+      "url": "https://publicdefender.mo.gov/wp-content/uploads/2024/04/Modify-Child-Support.pdf"
+     }
+    ],
+    "note": "The courts post fillable forms for parents who agree. The state agency takes requests to review an order.",
+    "src": [
+     {
+      "url": "https://www.courts.mo.gov/page.jsp?id=38397",
+      "title": "Missouri Courts, Motion to Modify Child Support Forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://publicdefender.mo.gov/wp-content/uploads/2024/04/Modify-Child-Support.pdf",
+      "title": "Missouri State Public Defender, Modify Child Support",
+      "as_of": "2024-04"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Form 14 adds both parents' monthly gross incomes.",
+    "src": [
+     {
+      "url": "https://www2.courts.mo.gov/file.jsp?id=8301",
+      "title": "Missouri Form 14 worksheet and directions",
+      "as_of": "2026-01"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The state courts publish the motion forms, but the page says they are for parents who agree.",
+    "src": [
+     {
+      "url": "https://www.courts.mo.gov/page.jsp?id=38397",
+      "title": "Missouri Courts, Motion to Modify Child Support Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency can change its own orders. For orders made by a court, a judge must approve the change.",
+    "src": [
+     {
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=454.500",
+      "title": "RSMo 454.500",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://test.dss.mo.gov/child-support/pdf/changing-child-support-order.pdf",
+      "title": "Missouri DSS, Changing a Child Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In the agency process, if the other side does not respond within 30 days, an order can issue without a hearing.",
+    "src": [
+     {
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=454.500",
+      "title": "RSMo 454.500",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 137.5,
+    "note": "St. Louis County charges $137.50; fees vary by county. We did not confirm the waiver rule. Some courts charge nothing for agreed changes.",
+    "src": [
+     {
+      "url": "https://www.stlcountycourts.com/sites/default/assets/pdfs/CCOPR101-WS---Schedule-of-Deposit-and-Fees.1.26.pdf",
+      "title": "St. Louis County Circuit Court fees",
+      "as_of": "2026-01"
+     },
+     {
+      "url": "https://publicdefender.mo.gov/wp-content/uploads/2024/04/Modify-Child-Support.pdf",
+      "title": "Missouri State Public Defender, Modify Child Support",
+      "as_of": "2024-04"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 20 percent difference counts as enough change in court. The agency reviews every three years, sooner for a 50 percent income change.",
+    "src": [
+     {
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=452.370",
+      "title": "RSMo 452.370",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://test.dss.mo.gov/child-support/pdf/changing-child-support-order.pdf",
+      "title": "Missouri DSS, Changing a Child Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "A new Form 14 took effect January 1, 2026.",
+   "ask": [
+    "Does the state offer any online Form 14 calculator we missed?",
+    "What form can a parent use when the other parent does not agree?",
+    "How long does an agency review take, and can court fees be waived?"
+   ]
+  },
+  {
+   "state": "OH",
+   "tool": {
+    "v": "open",
+    "note": "Parents only tick a box to start. It stops at $336,000 a year combined income.",
+    "src": [
+     {
+      "url": "https://ohiochildsupportcalculator.ohio.gov/pages/acknowledgement.html",
+      "title": "Ohio Child Support Calculator, acknowledgement",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ohiochildsupportcalculator.ohio.gov/home.html",
+      "title": "Ohio Child Support Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Ohio Legal Help Form Assistant",
+      "what": "Interview that completes the agency review request",
+      "url": "https://www.ohiolegalhelp.org/letters-forms/request-review-child-support-form-assistant"
+     },
+     {
+      "name": "Cuyahoga County self-help center",
+      "what": "Interview that completes the court motion",
+      "url": "https://ccdrc.ohiolegalhelp.org/topic/changing-child-support"
+     },
+     {
+      "name": "Ohio Legal Help motion forms",
+      "what": "Uniform court forms to fill in yourself",
+      "url": "https://www.ohiolegalhelp.org/node/3001"
+     }
+    ],
+    "note": "Ohio Legal Help's interview completes the agency review form statewide. Guided court forms exist in three counties.",
+    "src": [
+     {
+      "url": "https://www.ohiolegalhelp.org/letters-forms/request-review-child-support-form-assistant",
+      "title": "Ohio Legal Help, Request to Review Child Support Form Assistant",
+      "as_of": "2026-07"
+     },
+     {
+      "url": "https://www.ohiolegalhelp.org/node/3001",
+      "title": "Ohio Legal Help, Motion to Modify Child Support",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "The calculator starts from gross yearly income and combines the parents' incomes.",
+    "src": [
+     {
+      "url": "https://ohiochildsupportcalculator.ohio.gov/home.html",
+      "title": "Ohio Child Support Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The agency has a statewide review form, JFS 01849, and the courts have uniform motion forms.",
+    "src": [
+     {
+      "url": "https://www.ohiolegalhelp.org/letters-forms/request-review-child-support-form-assistant",
+      "title": "Ohio Legal Help, Request to Review Child Support Form Assistant",
+      "as_of": "2026-07"
+     },
+     {
+      "url": "https://www.ohiolegalhelp.org/node/3001",
+      "title": "Ohio Legal Help, Motion to Modify Child Support",
+      "as_of": "2026-07"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The county child support agency works out the new amount. For court orders, it sends that amount to the court.",
+    "src": [
+     {
+      "url": "https://codes.ohio.gov/orc/section-3119.63",
+      "title": "R.C. 3119.63",
+      "as_of": "2019-03"
+     },
+     {
+      "url": "https://ohiochildsupportcalculator.ohio.gov/pages/acknowledgement.html",
+      "title": "Ohio Child Support Calculator, acknowledgement",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If neither parent asks for a hearing within 14 days, the agency's amount goes to the court for a new order.",
+    "src": [
+     {
+      "url": "https://codes.ohio.gov/orc/section-3119.63",
+      "title": "R.C. 3119.63",
+      "as_of": "2019-03"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "Cuyahoga County charges $50 for the motion and accepts fee waivers. Other counties vary. An agency review has no court cost.",
+    "src": [
+     {
+      "url": "https://ccdrc.ohiolegalhelp.org/topic/changing-child-support",
+      "title": "Cuyahoga County self-help center, Changing Child Support",
+      "as_of": "2024-03"
+     },
+     {
+      "url": "https://ohiolegalhelp.org/node/3000",
+      "title": "Ohio Legal Help, Changing child support in Ohio",
+      "as_of": "2026-09"
+     }
+    ]
+   },
+   "when": {
+    "text": "Agency: 36 months since the last order or review, or sooner for a 30 percent income change. Court: at least 10 percent different.",
+    "src": [
+     {
+      "url": "https://ohiolegalhelp.org/node/3000",
+      "title": "Ohio Legal Help, Changing child support in Ohio",
+      "as_of": "2026-09"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "What do other large counties charge to file a motion to change support?",
+    "When will the state next update its schedule? The current one uses 2023 figures.",
+    "How long do county agency reviews take?"
+   ]
+  },
+  {
+   "state": "WI",
+   "tool": {
+    "v": "file",
+    "note": "The state offers Excel files and PDF worksheets for six special situations, not a web calculator.",
+    "src": [
+     {
+      "url": "https://dcf.wisconsin.gov/cs/order/tools",
+      "title": "Wisconsin DCF, tools to estimate child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Wisconsin Courts FA-5008V",
+      "what": "Statewide instructions for changing an order",
+      "url": "https://www.wicourts.gov/forms1/circuit/ccform.jsp?FormNumber=FA-5008V"
+     },
+     {
+      "name": "Local child support agency",
+      "what": "Can review an order or draft an agreement",
+      "url": "https://dcf.wisconsin.gov/cs/review"
+     }
+    ],
+    "note": "The courts have statewide instructions and forms. Their online assistant covers divorce; its pages do not mention later changes.",
+    "src": [
+     {
+      "url": "https://www.wicourts.gov/forms1/circuit/ccform.jsp?FormNumber=FA-5008V",
+      "title": "Wisconsin Courts, FA-5008V Modification Instructions",
+      "as_of": "2024-09"
+     },
+     {
+      "url": "https://www.wicourts.gov/ecourts/prose.htm",
+      "title": "Wisconsin Courts, Family law forms assistant",
+      "as_of": "2026-09"
+     }
+    ]
+   },
+   "rule": {
+    "v": "simple",
+    "note": "Support is a set percentage of the paying parent's income. Shared placement and low income have special steps.",
+    "src": [
+     {
+      "url": "https://docs.legis.wisconsin.gov/code/admin_code/dcf/101_199/150_b.pdf",
+      "title": "Wis. Admin. Code DCF 150, percentage worksheet",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://dcf.wisconsin.gov/cs/review",
+      "title": "Wisconsin DCF, Changing Court Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The state courts publish the motion to change and the agreement form for use statewide.",
+    "src": [
+     {
+      "url": "https://www.wicourts.gov/forms1/circuit/ccform.jsp?FormNumber=FA-5008V",
+      "title": "Wisconsin Courts, FA-5008V Modification Instructions",
+      "as_of": "2024-09"
+     },
+     {
+      "url": "https://dcf.wisconsin.gov/cs/review",
+      "title": "Wisconsin DCF, Changing Court Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "In Dane County a court commissioner hears support changes. The child support agency cannot change an order itself.",
+    "src": [
+     {
+      "url": "https://courts.danecounty.gov/documents/Family-Forms/FA-4170V-Instructions-for-Motion-to-Change-Custody--Placement--Support-or-Maintenance.pdf",
+      "title": "Dane County, FA-4170V instructions",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://dcf.wisconsin.gov/cs/review",
+      "title": "Wisconsin DCF, Changing Court Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "Parents who agree can sign a written agreement for the court to approve. Otherwise there is a court date.",
+    "src": [
+     {
+      "url": "https://dcf.wisconsin.gov/cs/review",
+      "title": "Wisconsin DCF, Changing Court Orders",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://courts.danecounty.gov/documents/Family-Forms/FA-4170V-Instructions-for-Motion-to-Change-Custody--Placement--Support-or-Maintenance.pdf",
+      "title": "Dane County, FA-4170V instructions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 30,
+    "note": "The state fee is $30, or nothing if parents agree. Dane County lists $45 and has a waiver form.",
+    "src": [
+     {
+      "url": "https://www.wicourts.gov/courts/circuit/docs/fees.pdf",
+      "title": "Wisconsin circuit court fee table",
+      "as_of": "2026-09"
+     },
+     {
+      "url": "https://courts.danecounty.gov/documents/Family-Forms/FA-4170V-Instructions-for-Motion-to-Change-Custody--Placement--Support-or-Maintenance.pdf",
+      "title": "Dane County, FA-4170V instructions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A substantial change in circumstances, presumed once 33 months have passed. The agency also looks for a change of $50 a month.",
+    "src": [
+     {
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/767/VI/59",
+      "title": "Wis. Stat. 767.59",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://dcf.wisconsin.gov/cs/review",
+      "title": "Wisconsin DCF, Changing Court Orders",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "Parents advising the state called setting and changing an order \"confusing and time consuming.\"",
+     "src": [
+      {
+       "url": "https://dcf.wisconsin.gov/files/cs/guidance-documents/pdf/2025-guidelines-report.pdf",
+       "title": "2025 Wisconsin Guidelines Review",
+       "as_of": "2025"
+      }
+     ]
+    }
+   ],
+   "changed": "The state's 2025 guideline review advised applying the January 2024 changes before making more.",
+   "ask": [
+    "Does the courts' online assistant complete the motion to change support after a divorce?",
+    "Do court commissioners hear these cases first in every county, including Milwaukee?"
+   ]
+  }
+ ]
+}
