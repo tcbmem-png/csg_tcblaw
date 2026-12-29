@@ -102,7 +102,20 @@ export const STATES: StateEntry[] = [
   },
   { code: "ID", name: "Idaho", status: "planned", tile: [1, 2], modelKey: "income_shares" },
   { code: "MT", name: "Montana", status: "planned", tile: [2, 2], modelKey: "melson" },
-  { code: "ND", name: "North Dakota", status: "planned", tile: [3, 2], modelKey: "percentage" },
+  {
+    code: "ND",
+    name: "North Dakota",
+    model: "Percentage of Income Model",
+    cite: "N.D. Admin. Code ch. 75-02-04.1",
+    status: "available",
+    route: "/nd",
+    tile: [3, 2],
+    modelKey: "percentage",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The schedule and rules come straight from the North Dakota Administrative Code. The state offers a spreadsheet calculator, and we have not compared the two yet.",
+    scheduleEffectiveDate: "2023-07-01",
+  },
   { code: "MN", name: "Minnesota", status: "planned", tile: [4, 2], modelKey: "income_shares" },
   {
     code: "WI",
