@@ -98,7 +98,7 @@
      "status": "verified"
     }
    ],
-   "note": "Six-tier imputation order in RCW 26.19.071(6)(a)(i)-(vi); full-time-student rule (6)(b). INCARCERATION imputation: now addressed by statute (EHB 1014 abatement to $10/mo for 6+ months' incarceration); [VERIFY: no published WA case located this pass \u2014 Taylor to confirm if a case pick is wanted]."
+   "note": "Six-tier imputation order in RCW 26.19.071(6)(a)(i)-(vi); full-time-student rule (6)(b). INCARCERATION imputation: now addressed by statute (EHB 1014 abatement to $10/mo for 6+ months' incarceration); [VERIFY: no published WA case located this pass — Taylor to confirm if a case pick is wanted]."
   },
   {
    "line": "1g",
@@ -270,7 +270,7 @@
     {
      "cite": "In re Marriage of McCausland, 159 Wn.2d 607, 152 P.3d 1013 (2007) (en banc)",
      "parenthetical": "a court may exceed the economic table only on written findings of fact and may NOT mechanically extrapolate; must at minimum consider the Daubert/Rusch factors. NOTE: decided under the former $5,000/$7,000 thresholds; the no-extrapolation / written-findings holding remains good law for amounts above the current $50,000 ceiling, but McCausland's dollar figures are superseded by EHB 1014 (2026)",
-     "pin": "159 Wn.2d at 620-22 (\u00b6\u00b626-29)",
+     "pin": "159 Wn.2d at 620-22 (¶¶26-29)",
      "status": "verified"
     },
     {
@@ -547,11 +547,12 @@
    "line": "19",
    "label": "25% of each parent's basic support obligation (informational; health-coverage reasonable-cost ceiling)",
    "rcw": [
-    "RCW 26.09.105"
+    "RCW 26.09.105(2)(b)(i)",
+    "RCW 26.09.105(8)(b)"
    ],
    "wac": [],
    "cases": [],
-   "note": "Required health-coverage cost is 'reasonable' / can be ordered if it does not exceed 25% of the parent's basic support obligation (RCW 26.09.105). [VERIFY: exact subsection of 26.09.105 for the 25% figure.]"
+   "note": "A parent's contribution to a premium, and coverage through work or a union, are limited to 25% of that parent's basic support obligation. The court may order more in the child's best interests (26.09.105(11)). Subsections read December 29, 2026."
   },
   {
    "line": "20",
@@ -585,7 +586,7 @@
   },
   {
    "line": "deviation-residential",
-   "label": "Deviation \u2014 residential schedule (significant time with the obligor parent)",
+   "label": "Deviation — residential schedule (significant time with the obligor parent)",
    "rcw": [
     "RCW 26.19.075(1)(d)"
    ],
@@ -598,7 +599,7 @@
      "status": "verified"
     }
    ],
-   "note": "Discretionary, NOT a formula; barred where it leaves the receiving household short of the child's basic needs or the child receives TANF (statutory). Graham supplies the written-findings requirement. [VERIFY: a residential-schedule-specific published holding was not confirmed this pass \u2014 Taylor may add one.]"
+   "note": "Discretionary, NOT a formula; barred where it leaves the receiving household short of the child's basic needs or the child receives TANF (statutory). Graham supplies the written-findings requirement. [VERIFY: a residential-schedule-specific published holding was not confirmed this pass — Taylor may add one.]"
   },
   {
    "line": "postsecondary",

@@ -6,20 +6,16 @@
  * clone (the State's own open WSCSS tool is good) but the cited, independently
  * recomputed worksheet the State tool never shows.
  *
- * MATH is taken straight from the merged, byte-checked engine (WA_INCOME_SHARES_SPEC,
- * 11/11 fixtures vs the live open WSCSS calculator, 2026-06-16): per-child × N
- * (RCW 26.19.020 table is per child), nearest_100 lookup, 3-decimal income share,
- * SSR $2,394, whole-dollar order. This module only EXPOSES the per-line
- * intermediates the engine already computes; it never re-derives or forces a value.
+ * MATH comes from ./worksheet.ts, which runs the form line by line and matches
+ * the State's calculator. This module only words it; it never derives a number.
  *
  * AUTHORITY comes verbatim from ./authority.json (verified 2026-06-16). A line
- * whose authority note carries a "[VERIFY …]" tag is surfaced as statute-only /
- * pending confirmation — never silently presented as settled. Per the WA rule,
+ * whose authority note carries a "[VERIFY …]" tag is shown as statute only. Per the WA rule,
  * a citation never sits next to a number we haven't independently recomputed.
  */
 import authorityData from "./authority.json";
-import { WA_INCOME_SHARES_SPEC } from "./spec";
-import type { IncomeSharesInputs, IncomeSharesOutputs } from "../../core/types";
+import { WA_SELF_SUPPORT_RESERVE, waWorksheet, type WaWorksheetInputs } from "./worksheet";
+import type { Pair, WaLimit } from "./worksheet";
 
 export interface WaAuthorityCase {
   cite: string;
@@ -49,8 +45,8 @@ export interface WaWorksheetLine {
   derivation: string;
   /** Governing authority for this line (verbatim from authority.json). */
   authority: { rcw: string[]; wac: string[]; cases: WaAuthorityCase[]; note?: string };
-  /** Verbatim "[VERIFY …]" label when the authority is statute-only / pending. */
-  verify?: string;
+  /** No published case was confirmed for this line; the statute is the authority. */
+  statuteOnly: boolean;
   /** Informational limit (lines 18/19), not part of the transfer total. */
   informational?: boolean;
 }
@@ -61,30 +57,21 @@ export interface WaWorksheetModel {
   transfer: number;
   summary: string;
   lines: WaWorksheetLine[];
-  /** Verbatim caveat from the verified authority pack. */
-  authorityCaveat: string;
 }
 
-const AUTH = authorityData as { caveat: string; lines: WaAuthority[] };
+const AUTH = authorityData as { lines: WaAuthority[] };
 const authFor = (line: string): WaAuthority | undefined => AUTH.lines.find((l) => l.line === line);
-
-// Self-support reserve from the verified spec (180% of the 2026 one-person FPG).
-const WA_SSR =
-  (WA_INCOME_SHARES_SPEC.lowIncome?.params as { reserve?: number } | undefined)?.reserve ?? 2394;
 
 const money = (n: number): string => `$${Math.round(n).toLocaleString("en-US")}`;
 /** Income share as the worksheet shows it: a 3-decimal proportion (e.g. 0.667). */
 const share3 = (f: number): string => f.toFixed(3);
 
-/** Pull the verbatim "[VERIFY …]" tag out of an authority note, if present. */
-function verifyTag(note?: string): string | undefined {
-  const m = note?.match(/\[VERIFY[^\]]*\]/);
-  return m ? m[0] : undefined;
-}
+/** True when the pack flags the line's authority as statute only. */
+const isStatuteOnly = (note?: string): boolean => /\[VERIFY/.test(note ?? "");
 
 function attach(
   line: string,
-  base: Omit<WaWorksheetLine, "authority" | "verify" | "label" | "line">,
+  base: Omit<WaWorksheetLine, "authority" | "statuteOnly" | "label" | "line">,
 ): WaWorksheetLine {
   const a = authFor(line);
   return {
@@ -92,119 +79,111 @@ function attach(
     ...base,
     label: a?.label ?? line,
     authority: { rcw: a?.rcw ?? [], wac: a?.wac ?? [], cases: a?.cases ?? [], note: a?.note },
-    verify: verifyTag(a?.note),
+    statuteOnly: isStatuteOnly(a?.note),
   };
 }
 
-/**
- * Build the cited worksheet model from engine inputs + outputs. Pure; the
- * numbers are exactly the engine's (the byte-checked oracle), only re-exposed
- * per line. Throws on split custody (not a WA path).
- */
-export function buildWaWorksheetModel(
-  i: IncomeSharesInputs,
-  o: IncomeSharesOutputs,
-): WaWorksheetModel {
-  if (i.splitCustody) {
-    throw new Error("WA cited worksheet does not model split custody.");
-  }
-  const obligorIsA = o.allInDirection !== "parent_b_to_a";
-  const obligor: "parent_a" | "parent_b" = obligorIsA ? "parent_a" : "parent_b";
+const LIMIT_TEXT: Record<WaLimit, string> = {
+  "8a": "combined net is under $2,200, so $50 per child (8a)",
+  "8b": "net income is under the reserve, so $50 per child (8b)",
+  "8c": "net income less the reserve is lower than line 7 (8c)",
+};
 
-  const N = i.numChildren;
-  // Line 5 — the table is PER CHILD; total = per-child × N. Exact (bcso is the integer total).
-  const perChild = N > 0 ? o.bcso / N : 0;
-  const capNote =
-    o.bcsoSource === "above_cap"
-      ? " Combined net is above the $50,000 economic-table ceiling; the $50,000-row amount is the presumptive floor (a court may exceed it only on written findings — McCausland/Graham)."
-      : "";
-
-  // Line 7 — each parent's basic obligation = 3-decimal share × total, whole dollars.
-  const l7a = Math.round(o.piA * o.bcso);
-  const l7b = Math.round(o.piB * o.bcso);
+/** Word the worksheet. Returns null until there is income to work with. */
+export function buildWaWorksheetModel(input: WaWorksheetInputs): WaWorksheetModel | null {
+  const r = waWorksheet(input);
+  if (!r) return null;
+  const n = input.numChildren;
+  const kids = `${n} ${n === 1 ? "child" : "children"}`;
+  const cols = (p: Pair) => ({ col1: money(p[0]), col2: money(p[1]) });
+  const limits = ([0, 1] as const)
+    .filter((i) => r.limit[i])
+    .map((i) => `Parent ${i + 1}: ${LIMIT_TEXT[r.limit[i]!]}.`)
+    .join(" ");
 
   const lines: WaWorksheetLine[] = [
     attach("3", {
-      derivation: "Each parent's gross monthly income minus the RCW 26.19.071(5) deductions.",
-      col1: money(o.parentAAGI),
-      col2: money(o.parentBAGI),
+      derivation: "Gross monthly income less the deductions RCW 26.19.071(5) allows.",
+      ...cols(r.net),
     }),
-    attach("4", {
-      derivation: "Line 3 (Parent 1) + Line 3 (Parent 2).",
-      combined: money(o.combinedAGI),
-    }),
+    attach("4", { derivation: "Line 3, both parents.", combined: money(r.combinedNet) }),
     attach("5", {
       derivation:
-        `Economic table (combined net rounded to the nearest $100 row) = ${money(perChild)} per child ` +
-        `× ${N} ${N === 1 ? "child" : "children"} = ${money(o.bcso)}.${capNote}`,
-      combined: money(o.bcso),
+        `Economic table, combined net to the nearest $100: ${money(r.perChild)} per child × ${kids} = ${money(r.basic)}.` +
+        (r.aboveTable
+          ? " Combined net is above $50,000, where the table ends. A court may go higher on written findings."
+          : ""),
+      combined: money(r.basic),
     }),
     attach("6", {
-      derivation: "Each parent's Line 3 net ÷ Line 4 combined net, rounded to 3 decimals.",
-      col1: share3(o.piA),
-      col2: share3(o.piB),
+      derivation: "Line 3 ÷ line 4, to 3 decimals.",
+      col1: share3(r.share[0]),
+      col2: share3(r.share[1]),
     }),
-    attach("7", {
-      derivation: "Line 6 proportional share × Line 5 basic obligation, to the whole dollar.",
-      col1: money(l7a),
-      col2: money(l7b),
-    }),
+    attach("7", { derivation: "Line 6 × line 5, to the dollar.", ...cols(r.line7) }),
     attach("8 (SSR)", {
       derivation:
-        `${money(WA_SSR)} (180% of the 2026 one-person federal poverty guideline). ` +
-        (o.ssrApplied
-          ? "This reserve limited the obligor's basic obligation (reflected in Line 17)."
-          : o.minimumOrderApplied
-            ? "The obligor's net is at/under the reserve, so the $50-per-child presumptive minimum applies (Line 17)."
-            : "Did not bind on these incomes."),
-      combined: money(WA_SSR),
+        "180 percent of the 2026 federal poverty guideline for one person. " +
+        (limits || "It did not change either amount here."),
+      combined: money(WA_SELF_SUPPORT_RESERVE),
+    }),
+    ...(r.line8d.some((x) => x != null)
+      ? [
+          attach("8d", {
+            derivation:
+              "Net income less the reserve, divided by all of that parent's children, times the children in this case, never under $50 per child. The form asks for this figure but its line 9 uses only 7 and 8a to 8c. Whether to apply it is for the court (RCW 26.19.065(2)(c)(ii)).",
+            col1: r.line8d[0] == null ? "none" : money(r.line8d[0]),
+            col2: r.line8d[1] == null ? "none" : money(r.line8d[1]),
+            informational: true,
+          }),
+        ]
+      : []),
+    attach("9", {
+      derivation: "The lowest of lines 7 and 8a to 8c, never under $50 per child.",
+      ...cols(r.line9),
     }),
   ];
-
-  // Add-on lines only when the case has work-related child care / health / etc.
-  const combinedAddOns = (i.addOns ?? []).reduce((t, a) => t + (a.monthly || 0), 0);
-  if (combinedAddOns > 0) {
+  if (r.line13 > 0) {
     lines.push(
       attach("13", {
-        derivation: "Combined monthly health care + day care + special child-rearing expenses.",
-        combined: money(combinedAddOns),
+        derivation: "Health care, day care and special expenses, both parents.",
+        combined: money(r.line13),
       }),
-      attach("14", {
-        derivation: "Line 6 proportional share × Line 13 combined add-ons, to the whole dollar.",
-        col1: money(Math.round(o.piA * combinedAddOns)),
-        col2: money(Math.round(o.piB * combinedAddOns)),
+      attach("14", { derivation: "Line 6 × line 13, to the dollar.", ...cols(r.line14) }),
+      attach("15", { derivation: "Line 9 + line 14.", ...cols(r.line15) }),
+      attach("16", {
+        derivation: "What each parent already pays directly toward line 13.",
+        ...cols(r.line16),
       }),
     );
   }
-
   lines.push(
     attach("17", {
       derivation:
-        "Obligor's basic obligation (after the low-income limitations) plus their proportional " +
-        "share of add-ons, less credit for add-on amounts the obligor pays directly. " +
-        "This is the presumptive transfer payment.",
-      combined: `${money(o.allInMonthly)} (${obligorIsA ? "Parent 1 → Parent 2" : "Parent 2 → Parent 1"})`,
+        (r.line13 > 0 ? "Line 15 less line 16" : "Line 9") +
+        `, or $50 per child if that is more.` +
+        (r.raisedToMinimum[input.payor] ? " The $50 per child applied here." : "") +
+        ` Parent ${input.payor + 1} makes the transfer payment.`,
+      ...cols(r.line17),
     }),
     attach("18", {
       derivation:
-        "45% of each parent's Line 3 net income — an informational ceiling, not added to the transfer.",
-      col1: money(0.45 * o.parentAAGI),
-      col2: money(0.45 * o.parentBAGI),
+        "Line 3 × 45 percent. Support for all of a parent's children may not go over this except for good cause. The form shows it and does not apply it." +
+        (r.line9[input.payor] > r.line18[input.payor] ? " Line 9 is over it here." : ""),
+      ...cols(r.line18),
       informational: true,
     }),
     attach("19", {
-      derivation:
-        "25% of each parent's Line 7 basic obligation — informational; the reasonable-cost ceiling for required health-coverage.",
-      col1: money(0.25 * l7a),
-      col2: money(0.25 * l7b),
+      derivation: "Line 9 × 25 percent, the cost limit for required health coverage.",
+      ...cols(r.line19),
       informational: true,
     }),
   );
-
-  const summary =
-    o.allInMonthly > 0
-      ? `${obligorIsA ? "Parent 1" : "Parent 2"} pays ${obligorIsA ? "Parent 2" : "Parent 1"} ${money(o.allInMonthly)} per month (standard calculation, Line 17).`
-      : "No transfer payment on these inputs.";
-
-  return { obligor, transfer: o.allInMonthly, summary, lines, authorityCaveat: AUTH.caveat };
+  const [from, to] = input.payor === 0 ? [1, 2] : [2, 1];
+  return {
+    obligor: input.payor === 0 ? "parent_a" : "parent_b",
+    transfer: r.transfer,
+    summary: `Parent ${from} pays Parent ${to} ${money(r.transfer)} a month (line 17).`,
+    lines,
+  };
 }

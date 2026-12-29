@@ -1,5 +1,5 @@
 /**
- * Washington — honest-assessment intro screen (the "front door").
+ * Washington — honest assessment, shown at /wa/about.
  *
  * Copy is sourced from CSG/06_State_Forms/WA/WA_Pro_Se_Experience.md and
  * CSG/04_Agent_Pipeline/Honest_Assessment_Brief_WA_CA.md. Tone (per the brief):
@@ -44,12 +44,7 @@ const CREDITS: Credit[] = [
   },
 ];
 
-export interface WaHonestAssessmentProps {
-  /** Flow into the cited worksheet. */
-  onContinue: () => void;
-}
-
-export function WaHonestAssessment({ onContinue }: WaHonestAssessmentProps) {
+export function WaHonestAssessment() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 leading-relaxed text-ink">
       <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
@@ -81,8 +76,8 @@ export function WaHonestAssessment({ onContinue }: WaHonestAssessmentProps) {
       <ol className="mt-4 list-decimal space-y-3 pl-6">
         <li>
           <strong>No rule on the line.</strong> The calculator never shows the governing authority.
-          We put the RCW, the WAC, and the verified case law on each line — and we label anything
-          still pending confirmation rather than dress it up as settled.
+          We put the RCW, the WAC, and the case law on each line, and say so where we have not
+          confirmed a case.
         </li>
         <li>
           <strong>It doesn't show the math.</strong> A parent sees outputs, not derivation. We show
@@ -93,18 +88,18 @@ export function WaHonestAssessment({ onContinue }: WaHonestAssessmentProps) {
       </ol>
 
       <p className="mt-8 text-sm text-muted-foreground">
-        This is a worksheet, not legal advice, and not a substitute for the State's tool. Every
-        number here is recomputed independently and matched to Washington's open WSCSS calculator to
-        the dollar; the citation next to a line is there only because we recomputed that line.
+        This is a worksheet, not legal advice, and not a substitute for the State's tool. We ran 19
+        test cases through Washington's own calculator, 11 on June 16, 2026 and 8 on December 29,
+        2026, and every result matched to the dollar. The self-support reserve follows the federal
+        poverty guideline and changes each year.
       </p>
 
-      <button
-        type="button"
-        onClick={onContinue}
-        className="mt-8 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-background hover:opacity-90"
+      <a
+        href="/wa"
+        className="mt-8 inline-block rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-background hover:opacity-90"
       >
-        See the cited worksheet →
-      </button>
+        Open the cited worksheet →
+      </a>
     </div>
   );
 }

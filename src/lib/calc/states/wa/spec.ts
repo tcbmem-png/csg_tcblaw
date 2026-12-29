@@ -6,11 +6,9 @@
  * sign-off on WA_ByteCheck_Log.md, all 11 fixtures byte-checked against the live
  * open WSCSS calculator); not re-derived.
  *
- * PUBLIC SURFACE HELD DARK: the engine is verified and merge-cleared, but WA must
- * NOT surface as a standalone public calculator tile/route until the cited,
- * independently-checked worksheet ships. Keep WA `status: "planned"` in
- * src/lib/states.ts and add no src/routes/wa.tsx until then; its public surface
- * is the worksheet, not a bare calculator.
+ * The public page (/wa) is the cited worksheet. It runs on ./worksheet.ts, which
+ * uses this file's schedule and low-income figures and follows the form's own
+ * order, including the $50 per child floor on line 17 after credits.
  *
  * WA's structural firsts vs. the existing income-shares states:
  *  - PER-CHILD economic table (schedule.valuesArePerChild): the cell is the

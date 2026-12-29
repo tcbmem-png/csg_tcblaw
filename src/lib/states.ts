@@ -70,7 +70,17 @@ export const STATES: StateEntry[] = [
   { code: "NH", name: "New Hampshire", status: "planned", tile: [10, 1], modelKey: "income_shares" },
 
   // Row 2
-  { code: "WA", name: "Washington", status: "planned", tile: [0, 2], modelKey: "income_shares" },
+  {
+    code: "WA",
+    name: "Washington",
+    model: "Income Shares Model",
+    cite: "Ch. 26.19 RCW",
+    status: "available",
+    route: "/wa",
+    tile: [0, 2],
+    modelKey: "income_shares",
+    scheduleEffectiveDate: "2026-01-01",
+  },
   { code: "ID", name: "Idaho", status: "planned", tile: [1, 2], modelKey: "income_shares" },
   { code: "MT", name: "Montana", status: "planned", tile: [2, 2], modelKey: "melson" },
   { code: "ND", name: "North Dakota", status: "planned", tile: [3, 2], modelKey: "percentage" },
