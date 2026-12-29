@@ -410,7 +410,20 @@ export const STATES: StateEntry[] = [
     reviewNote: "Checked against the courts' own calculator on 72 made-up families.",
     scheduleEffectiveDate: "2024-01-01",
   },
-  { code: "KS", name: "Kansas", status: "planned", tile: [3, 5], modelKey: "income_shares" },
+  {
+    code: "KS",
+    name: "Kansas",
+    model: "Income Shares Model",
+    cite: "Kansas Child Support Guidelines, Order 2025-RL-121",
+    status: "available",
+    route: "/ks",
+    tile: [3, 5],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The court prints its schedules as pictures. All 1,200 rows were copied and checked against its own ratios, and the math follows the worksheet line by line. We have not found a free official calculator to compare.",
+    scheduleEffectiveDate: "2025-07-01",
+  },
   {
     code: "AR",
     name: "Arkansas",
