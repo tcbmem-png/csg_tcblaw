@@ -99,7 +99,20 @@ export const STATES: StateEntry[] = [
 
   // Row 3
   { code: "OR", name: "Oregon", status: "planned", tile: [0, 3], modelKey: "income_shares" },
-  { code: "NV", name: "Nevada", status: "planned", tile: [1, 3], modelKey: "percentage" },
+  {
+    code: "NV",
+    name: "Nevada",
+    model: "Percentage of Income Model",
+    cite: "NAC 425.140",
+    status: "available",
+    route: "/nv",
+    tile: [1, 3],
+    modelKey: "percentage",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The percentages come straight from the Nevada Administrative Code. We have not compared results with the state's own calculator, which asks for a name and an email address.",
+    scheduleEffectiveDate: "2025-07-07",
+  },
   { code: "WY", name: "Wyoming", status: "planned", tile: [2, 3], modelKey: "income_shares" },
   { code: "SD", name: "South Dakota", status: "planned", tile: [3, 3], modelKey: "income_shares" },
   { code: "IA", name: "Iowa", status: "planned", tile: [4, 3], modelKey: "income_shares" },
