@@ -613,7 +613,20 @@ export const STATES: StateEntry[] = [
   },
 
   // Row 6
-  { code: "HI", name: "Hawaii", status: "planned", tile: [0, 6], modelKey: "melson" },
+  {
+    code: "HI",
+    name: "Hawaii",
+    model: "Melson Formula",
+    cite: "HRS § 576D-7",
+    status: "available",
+    route: "/hi",
+    tile: [0, 6],
+    modelKey: "melson",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The math follows the Judiciary's 2024 worksheets line by line and rebuilds its income table to the cent. It has not been compared with the Judiciary's own Excel worksheet yet.",
+    scheduleEffectiveDate: "2024-04-01",
+  },
   {
     code: "OK",
     name: "Oklahoma",
@@ -700,6 +713,11 @@ export const STATES: StateEntry[] = [
     scheduleEffectiveDate: "2023-07-01",
   },
 ];
+
+/** A page whose banner says "Being verified" says so on the map and list too. */
+for (const s of STATES) {
+  if (s.reviewStatus === "under_review") s.verifyStatus = "in_verification";
+}
 
 export const GITHUB_ISSUES_URL = "https://github.com/tcbmem-png/csg_tcblaw/issues";
 

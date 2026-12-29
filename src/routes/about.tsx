@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LIVE_STATES, liveStateNames } from "@/lib/states";
+import { LIVE_STATES } from "@/lib/states";
 
 const GITHUB_URL = "https://github.com/tcbmem-png/csg_tcblaw";
 const GITHUB_ISSUES_URL = "https://github.com/tcbmem-png/csg_tcblaw/issues";
@@ -39,8 +39,7 @@ function About() {
 
       <p className="mt-6 text-lg text-muted-foreground">
         The TCB child support calculators are open-source implementations of
-        state child support guidelines — {LIVE_STATES.length} so far:{" "}
-        {liveStateNames()}. Free to use,
+        child support guidelines for all {LIVE_STATES.length} states. Free to use,
         free to fork, free to audit. No signup, no paywall, no telemetry.
       </p>
 
@@ -120,16 +119,15 @@ function About() {
         about pages.
       </p>
 
-      <h2 className="mt-10 font-serif text-2xl">Roadmap</h2>
+      <h2 className="mt-10 font-serif text-2xl">What is next</h2>
       <p className="mt-3">
-        {LIVE_STATES.length} states are live: {liveStateNames()}. The rest of
-        the country is next. Nearly every state runs one of three models — income shares
-        (the large majority), a percentage of one parent's income (a handful),
-        or the Melson formula (three states: Delaware, Hawaii, and Montana).
-        The engines already cover the first two; adding a state is mostly
-        data, fixtures, and verification against that state's own tool, not new
-        code. The one new engine — Melson — gets built when those three
-        states come up.
+        All {LIVE_STATES.length} states are live. Nearly every state runs one of
+        three models: income shares (the large majority), a percentage of one
+        parent's income (a handful), or the Melson formula (three states:
+        Delaware, Hawaii, and Montana). What is left is checking. A state marked
+        "In verification" has not been compared in full with that state's own
+        tool. Tables and tax figures change
+        every year, and the pages change with them.
       </p>
 
       <h2 className="mt-10 font-serif text-2xl">Contact</h2>
