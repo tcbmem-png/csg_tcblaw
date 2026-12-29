@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/ms_/how-it-works/income")({
+export const Route = createFileRoute("/ms_/how-it-works_/income")({
   head: () => ({
     meta: [
       {
@@ -317,10 +317,8 @@ function HowItWorksIncome() {
           Schedule C is the starting point, not the ending point.
         </strong>{" "}
         Like Tennessee, Mississippi does not accept the taxpayer's
-        Schedule C bottom line as definitive. Mississippi chancellors,
-        drawing on a body of case law including <em>Strickland v. Day</em>{" "}
-        and similar decisions, have consistently scrutinized
-        self-employment income claims for non-cash deductions and personal
+        Schedule C bottom line as definitive. Chancellors look
+        at self-employment income claims for non-cash deductions and personal
         expenses dressed up as business expenses.
       </P>
       <P>
@@ -612,10 +610,6 @@ function HowItWorksIncome() {
         <li>
           <em>McEachern v. McEachern</em>, 605 So. 2d 809 (Miss. 1992) —
           high-income deviation analysis
-        </li>
-        <li>
-          <em>Strickland v. Day</em> and related cases on self-employment
-          income scrutiny
         </li>
       </ul>
       <P>

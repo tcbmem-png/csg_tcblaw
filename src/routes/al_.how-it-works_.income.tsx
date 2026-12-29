@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/al_/how-it-works/income")({
+export const Route = createFileRoute("/al_/how-it-works_/income")({
   head: () => ({
     meta: [
       { title: "Determining income — AL Child Support Calculator" },

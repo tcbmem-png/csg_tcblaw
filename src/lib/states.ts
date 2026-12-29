@@ -67,7 +67,13 @@ export const STATES: StateEntry[] = [
 
   // Row 1
   { code: "VT", name: "Vermont", status: "planned", tile: [9, 1], modelKey: "income_shares" },
-  { code: "NH", name: "New Hampshire", status: "planned", tile: [10, 1], modelKey: "income_shares" },
+  {
+    code: "NH",
+    name: "New Hampshire",
+    status: "planned",
+    tile: [10, 1],
+    modelKey: "income_shares",
+  },
 
   // Row 2
   {
@@ -156,8 +162,20 @@ export const STATES: StateEntry[] = [
     modelKey: "income_shares",
     scheduleEffectiveDate: "2021-10-01",
   },
-  { code: "NC", name: "North Carolina", status: "planned", tile: [6, 5], modelKey: "income_shares" },
-  { code: "SC", name: "South Carolina", status: "planned", tile: [7, 5], modelKey: "income_shares" },
+  {
+    code: "NC",
+    name: "North Carolina",
+    status: "planned",
+    tile: [6, 5],
+    modelKey: "income_shares",
+  },
+  {
+    code: "SC",
+    name: "South Carolina",
+    status: "planned",
+    tile: [7, 5],
+    modelKey: "income_shares",
+  },
 
   // Row 6
   { code: "HI", name: "Hawaii", status: "planned", tile: [0, 6], modelKey: "melson" },
@@ -212,7 +230,17 @@ export const STATES: StateEntry[] = [
   },
 
   // Row 7
-  { code: "TX", name: "Texas", status: "planned", tile: [3, 7], modelKey: "percentage" },
+  {
+    code: "TX",
+    name: "Texas",
+    model: "Percentage of Income Model",
+    cite: "Tex. Fam. Code ch. 154",
+    status: "available",
+    route: "/tx",
+    tile: [3, 7],
+    modelKey: "percentage",
+    scheduleEffectiveDate: "2025-09-01",
+  },
   {
     code: "FL",
     name: "Florida",

@@ -1,0 +1,426 @@
+[
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 4204.83,
+      "percentage": 25,
+      "guideline": 1051.21
+    }
+  },
+  {
+    "inputs": {
+      "income": 1000,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 62,
+      "medicare": 14.5,
+      "federalIncomeTax": 0,
+      "netResources": 923.5,
+      "percentage": 15,
+      "guideline": 138.53
+    }
+  },
+  {
+    "inputs": {
+      "income": 1100,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 68.2,
+      "medicare": 15.95,
+      "federalIncomeTax": 0,
+      "netResources": 1015.85,
+      "percentage": 20,
+      "guideline": 203.17
+    }
+  },
+  {
+    "inputs": {
+      "income": 1256.67,
+      "selfEmployed": false,
+      "numChildren": 3,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 77.91,
+      "medicare": 18.22,
+      "federalIncomeTax": 0,
+      "netResources": 1160.54,
+      "percentage": 30,
+      "guideline": 348.16
+    }
+  },
+  {
+    "inputs": {
+      "income": 2000,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 124,
+      "medicare": 29,
+      "federalIncomeTax": 61.67,
+      "netResources": 1785.33,
+      "percentage": 20,
+      "guideline": 357.07
+    }
+  },
+  {
+    "inputs": {
+      "income": 8000,
+      "selfEmployed": false,
+      "numChildren": 3,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 496,
+      "medicare": 116,
+      "federalIncomeTax": 1000.79,
+      "netResources": 6387.21,
+      "percentage": 30,
+      "guideline": 1916.16
+    }
+  },
+  {
+    "inputs": {
+      "income": 12000,
+      "selfEmployed": false,
+      "numChildren": 4,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 744,
+      "medicare": 174,
+      "federalIncomeTax": 1911.25,
+      "netResources": 9170.75,
+      "percentage": 35,
+      "guideline": 3209.76
+    }
+  },
+  {
+    "inputs": {
+      "income": 15000,
+      "selfEmployed": false,
+      "numChildren": 5,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 930,
+      "medicare": 217.5,
+      "federalIncomeTax": 2631.25,
+      "netResources": 11221.25,
+      "percentage": 40,
+      "guideline": 4488.5
+    }
+  },
+  {
+    "inputs": {
+      "income": 15773,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 977.93,
+      "medicare": 228.71,
+      "federalIncomeTax": 2816.77,
+      "netResources": 11749.59,
+      "percentage": 20,
+      "guideline": 2340
+    }
+  },
+  {
+    "inputs": {
+      "income": 16000,
+      "selfEmployed": false,
+      "numChildren": 6,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 992,
+      "medicare": 232,
+      "federalIncomeTax": 2871.25,
+      "netResources": 11904.75,
+      "percentage": 40,
+      "guideline": 4680
+    }
+  },
+  {
+    "inputs": {
+      "income": 30000,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 993.54,
+      "medicare": 435,
+      "federalIncomeTax": 7328.87,
+      "netResources": 21242.59,
+      "percentage": 20,
+      "guideline": 2340
+    }
+  },
+  {
+    "inputs": {
+      "income": 60000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 993.54,
+      "medicare": 870,
+      "federalIncomeTax": 17898.92,
+      "netResources": 40237.54,
+      "percentage": 25,
+      "guideline": 2925
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": true,
+      "numChildren": 1,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 572.57,
+      "medicare": 133.91,
+      "federalIncomeTax": 370.28,
+      "netResources": 3923.24,
+      "percentage": 20,
+      "guideline": 784.65
+    }
+  },
+  {
+    "inputs": {
+      "income": 16000,
+      "selfEmployed": true,
+      "numChildren": 2,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 1832.22,
+      "medicare": 428.5,
+      "federalIncomeTax": 2599.96,
+      "netResources": 11139.32,
+      "percentage": 25,
+      "guideline": 2784.83
+    }
+  },
+  {
+    "inputs": {
+      "income": 30000,
+      "selfEmployed": true,
+      "numChildren": 2,
+      "otherChildren": 0
+    },
+    "expected": {
+      "socialSecurity": 1987.09,
+      "medicare": 803.45,
+      "federalIncomeTax": 6840.53,
+      "netResources": 20368.93,
+      "percentage": 25,
+      "guideline": 2925
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 1
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 4204.83,
+      "percentage": 22.5,
+      "guideline": 946.09
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 2
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 4204.83,
+      "percentage": 16,
+      "guideline": 672.77
+    }
+  },
+  {
+    "inputs": {
+      "income": 1000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 1
+    },
+    "expected": {
+      "socialSecurity": 62,
+      "medicare": 14.5,
+      "federalIncomeTax": 0,
+      "netResources": 923.5,
+      "percentage": 18.33,
+      "guideline": 169.28
+    }
+  },
+  {
+    "inputs": {
+      "income": 30000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 3
+    },
+    "expected": {
+      "socialSecurity": 993.54,
+      "medicare": 435,
+      "federalIncomeTax": 7328.87,
+      "netResources": 21242.59,
+      "percentage": 19,
+      "guideline": 2223
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 8,
+      "otherChildren": 1
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 4204.83,
+      "percentage": 38.22,
+      "guideline": 1607.09
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 8
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 4204.83,
+      "percentage": 12.89,
+      "guideline": 542
+    }
+  },
+  {
+    "inputs": {
+      "income": 1000,
+      "selfEmployed": true,
+      "numChildren": 3,
+      "otherChildren": 2
+    },
+    "expected": {
+      "socialSecurity": 114.51,
+      "medicare": 26.78,
+      "federalIncomeTax": 0,
+      "netResources": 858.71,
+      "percentage": 21.5,
+      "guideline": 184.62
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 0,
+      "healthInsurance": 300,
+      "dentalInsurance": 40,
+      "unionDues": 50,
+      "stateIncomeTax": 100
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 3714.83,
+      "percentage": 25,
+      "guideline": 928.71
+    }
+  },
+  {
+    "inputs": {
+      "income": 5000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 0,
+      "healthInsurance": 900,
+      "dentalInsurance": 200
+    },
+    "expected": {
+      "socialSecurity": 310,
+      "medicare": 72.5,
+      "federalIncomeTax": 412.67,
+      "netResources": 3104.83,
+      "percentage": 25,
+      "guideline": 776.21
+    }
+  },
+  {
+    "inputs": {
+      "income": 1100,
+      "selfEmployed": false,
+      "numChildren": 1,
+      "otherChildren": 0,
+      "unionDues": 50
+    },
+    "expected": {
+      "socialSecurity": 68.2,
+      "medicare": 15.95,
+      "federalIncomeTax": 0,
+      "netResources": 965.85,
+      "percentage": 15,
+      "guideline": 144.88
+    }
+  },
+  {
+    "inputs": {
+      "income": 16000,
+      "selfEmployed": false,
+      "numChildren": 2,
+      "otherChildren": 0,
+      "healthInsurance": 300
+    },
+    "expected": {
+      "socialSecurity": 992,
+      "medicare": 232,
+      "federalIncomeTax": 2871.25,
+      "netResources": 11604.75,
+      "percentage": 25,
+      "guideline": 2901.19
+    }
+  }
+]

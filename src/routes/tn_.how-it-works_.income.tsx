@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/tn_/how-it-works/income")({
+export const Route = createFileRoute("/tn_/how-it-works_/income")({
   head: () => ({
     meta: [
       {
@@ -281,8 +281,7 @@ function HowItWorksIncome() {
           Worked example
         </div>
         <p className="mt-2">
-          Salary: $100,000. 401(k) contribution: $22,500 (2026 limit for
-          under-50).
+          Salary: $100,000. 401(k) contribution: $22,500.
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
