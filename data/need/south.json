@@ -1,0 +1,879 @@
+{
+ "states": [
+  {
+   "state": "AL",
+   "tool": {
+    "v": "file",
+    "note": "The courts publish an Excel worksheet (CS-42) to download. We found no state web calculator.",
+    "src": [
+     {
+      "url": "https://eforms.alacourt.gov/child-support-forms/",
+      "title": "Alabama courts child support forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Alabama courts e-forms",
+      "what": "Petition CS-10, income statement, worksheets",
+      "url": "https://eforms.alacourt.gov/child-support-forms/"
+     },
+     {
+      "name": "Legal Services Alabama",
+      "what": "Explains changing an order; links the court form",
+      "url": "https://legalservicesalabama.org/domestic-violence/child-support/"
+     },
+     {
+      "name": "DHR child support",
+      "what": "Review on written request",
+      "url": "https://dhr.alabama.gov/wp-content/uploads/2020/08/Ala-CS-Guide-11.2021-Revision.pdf"
+     }
+    ],
+    "note": "A two-paragraph court petition form (CS-10) and worksheets. We found no guided interview.",
+    "src": [
+     {
+      "url": "https://eforms.alacourt.gov/child-support-forms/",
+      "title": "Alabama courts child support forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://legalservicesalabama.org/domestic-violence/child-support/",
+      "title": "Legal Services Alabama, child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' monthly income, less existing support and alimony, goes into one table.",
+    "src": [
+     {
+      "url": "https://www.alacourt.gov/docs/JA32after6-1-23.pdf",
+      "title": "Rule 32, child support guidelines",
+      "as_of": "2023-06"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Form CS-10, Modification Petition for Support, is a statewide court form either parent can use.",
+    "src": [
+     {
+      "url": "https://eforms.alacourt.gov/media/j5nctm12/modification-petition-for-support.pdf",
+      "title": "Form CS-10",
+      "as_of": "2019-07"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "The judge makes the final decision. In some juvenile court cases a referee hears it first and a judge signs off.",
+    "src": [
+     {
+      "url": "https://dhr.alabama.gov/wp-content/uploads/2020/08/Ala-CS-Guide-11.2021-Revision.pdf",
+      "title": "DHR child support guide",
+      "as_of": "2021-11"
+     },
+     {
+      "url": "https://cases.justia.com/alabama/court-of-appeals-civil/2017-2160955.pdf",
+      "title": "J.P.T. v. H.T., Court of Civil Appeals",
+      "as_of": "2017-12"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "No hearing is required when parents file a written agreement, but the court still checks it against the guidelines.",
+    "src": [
+     {
+      "url": "https://www.alacourt.gov/docs/JA32after6-1-23.pdf",
+      "title": "Rule 32, child support guidelines",
+      "as_of": "2023-06"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 248,
+    "note": "State law sets $248 to change an order; local add-ons raise it (Cullman lists $361). A hardship form can ask for relief.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/alabama/title-12/chapter-19/article-3/division-2/section-12-19-71",
+      "title": "Alabama Code 12-19-71",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://cullman.alacourt.gov/domestic-relations/",
+      "title": "Cullman County clerk, domestic relations",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://eforms.alacourt.gov/media/4y5p35kw/affidavit-of-substantial-hardship-and-order.pdf",
+      "title": "Affidavit of substantial hardship",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "when": {
+    "text": "More than 10% off the guideline amount is presumed enough. The agency generally reviews at most every 36 months unless something significant changes.",
+    "src": [
+     {
+      "url": "https://www.alacourt.gov/docs/JA32after6-1-23.pdf",
+      "title": "Rule 32, child support guidelines",
+      "as_of": "2023-06"
+     },
+     {
+      "url": "https://dhr.alabama.gov/wp-content/uploads/2020/08/Ala-CS-Guide-11.2021-Revision.pdf",
+      "title": "DHR child support guide",
+      "as_of": "2021-11"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "A state committee has been reviewing the guidelines since 2025 and scheduled another meeting for October 9, 2026. We found no new table yet.",
+   "ask": [
+    "What did the October 2026 committee meeting recommend, and when could a new table start?",
+    "What is the total fee to file CS-10 in Jefferson, Mobile and Madison counties?",
+    "Do clerks accept CS-10 from a parent with no lawyer?"
+   ]
+  },
+  {
+   "state": "AR",
+   "tool": {
+    "v": "open",
+    "note": "The courts run a web worksheet. The page mentions no login; it has spaces for both parents' names and a case number.",
+    "src": [
+     {
+      "url": "https://www.arcourts.gov/child-support-calculator/ChildSupp.html",
+      "title": "Arkansas courts child support calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Office of Child Support Enforcement",
+      "what": "Review request through an agency case",
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/OCSE_Request_for_Child_Support_Services_021126.pdf"
+     },
+     {
+      "name": "Arkansas Law Help",
+      "what": "Legal aid self-help forms; support change form unconfirmed",
+      "url": "https://a.arlawhelp.org/self-help-forms"
+     }
+    ],
+    "note": "The agency takes review requests, with a $25 application fee for many. Legal aid's own form list was not checked.",
+    "src": [
+     {
+      "url": "https://www.dfa.arkansas.gov/wp-content/uploads/OCSE_Request_for_Child_Support_Services_021126.pdf",
+      "title": "Request for Child Support Services",
+      "as_of": "2026-02"
+     },
+     {
+      "url": "https://www.arlawhelp.org/",
+      "title": "Arkansas Law Help",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "The worksheet uses both parents' monthly income, less other court-ordered support.",
+    "src": [
+     {
+      "url": "https://www.arcourts.gov/child-support-calculator/ChildSupp.html",
+      "title": "Arkansas courts child support calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "unknown",
+    "note": "No form for changing support showed in the part of the court forms page we read; legal aid's list was not checked.",
+    "src": [
+     {
+      "url": "https://www.arcourts.gov/forms-and-publications/court-forms",
+      "title": "Arkansas courts, court forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "The agency can review and file, but every change must be signed by a judge.",
+    "src": [
+     {
+      "url": "https://www.dfa.arkansas.gov/office/child-support-enforcement/general-information/changing-an-order/",
+      "title": "Child support office, changing an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "unknown",
+    "note": "Sources we read do not say whether agreed changes need a hearing.",
+    "src": [
+     {
+      "url": "https://www.dfa.arkansas.gov/office/child-support-enforcement/general-information/changing-an-order/",
+      "title": "Child support office, changing an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 50,
+    "note": "$50 to reopen a case with the same parties and issues, otherwise $150 (2020 text). A court fee-waiver affidavit exists.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/arkansas/2020/title-21/chapter-6/subchapter-4/section-21-6-403/",
+      "title": "Arkansas Code 21-6-403",
+      "as_of": "2020"
+     },
+     {
+      "url": "https://www.arcourts.gov/forms-and-publications/court-forms",
+      "title": "Arkansas courts, court forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 20% change in either parent's gross income, or three years since the last order or agency review.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/ar/statutes/9-14-107-change-payor-income-warranting-modification",
+      "title": "Arkansas Code 9-14-107",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.dfa.arkansas.gov/office/child-support-enforcement/general-information/changing-an-order/",
+      "title": "Child support office, changing an order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Does Arkansas Law Help have a form or guided interview to change support?",
+    "Do clerks charge $50 or $150 for a request to change support?",
+    "Will judges sign an agreed change without a hearing?"
+   ]
+  },
+  {
+   "state": "KY",
+   "tool": {
+    "v": "open",
+    "note": "The state's web estimator opens after you click Agree. No login for it was described.",
+    "src": [
+     {
+      "url": "https://kentuckychildsupport.ky.gov/ObCalc/EstimateSupportDisclaimer",
+      "title": "Kentucky child support estimator",
+      "as_of": "2021"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "names": [
+     {
+      "name": "Kentucky courts Self-Help Portal",
+      "what": "Free guided interview: Modify Child Support",
+      "url": "https://www.kycourts.gov/Legal-Help/Pages/Self-Help-Portal.aspx"
+     },
+     {
+      "name": "Fayette County Legal Help Center",
+      "what": "In-person help, Thursdays, Lexington",
+      "url": "https://kycourts.gov/Courts/County-Information/Fayette/Pages/Legal-Help-Center.aspx"
+     }
+    ],
+    "note": "The courts offer a free guided interview, Modify Child Support, that makes the court papers from your answers.",
+    "src": [
+     {
+      "url": "https://www.kycourts.gov/Legal-Help/Pages/Self-Help-Portal.aspx",
+      "title": "Kentucky courts Self-Help Portal",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://kycourts.gov/Courts/County-Information/Fayette/Pages/Legal-Help-Center.aspx",
+      "title": "Fayette County Legal Help Center",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Kentucky uses one table for both parents' income; each parent files a worksheet and proof of income.",
+    "src": [
+     {
+      "url": "https://www.courtrules.net/kentucky/kentucky-family-court/rule-9",
+      "title": "Kentucky family court rule 9",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The court's own guided interview produces the papers. We did not find a separate blank form.",
+    "src": [
+     {
+      "url": "https://www.kycourts.gov/Legal-Help/Pages/Self-Help-Portal.aspx",
+      "title": "Kentucky courts Self-Help Portal",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://kycourts.gov/Courts/County-Information/Fayette/Pages/Legal-Help-Center.aspx",
+      "title": "Fayette County Legal Help Center",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency can change its own administrative orders. It cannot change an order a court made; that takes a court motion.",
+    "src": [
+     {
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/040/011/040/",
+      "title": "40 KAR 11:040, review and modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "For the agency's own orders, a new amount stands unless a parent asks for a hearing within 30 days.",
+    "src": [
+     {
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56592",
+      "title": "Kentucky statute on support reviews",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "We did not find the fee for reopening a case to change support. The courts have a fee-waiver form (AOC-026).",
+    "src": [
+     {
+      "url": "https://kycourts.gov/Legal-Forms/Legal Forms/026.pdf",
+      "title": "Form AOC-026, waiver of costs and fees",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 15% or larger change under the guidelines is presumed enough; less than 15% is presumed not enough.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/kentucky/chapter-403/section-403-213",
+      "title": "KRS 403.213",
+      "as_of": "2024"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "Child support moved from the health cabinet to the Attorney General's office on July 1, 2025.",
+   "ask": [
+    "What does it cost to file a motion to change support in Jefferson and Fayette counties?",
+    "How many parents finish the Modify Child Support interview, and do all counties accept it?",
+    "Can an agreed change be signed without a hearing?"
+   ]
+  },
+  {
+   "state": "LA",
+   "tool": {
+    "v": "open",
+    "note": "The state has web worksheets for sole and shared custody. The page mentions no login, and calls the result a rough idea.",
+    "src": [
+     {
+      "url": "https://dcfs.louisiana.gov/page/louisiana-child-support-estimator",
+      "title": "DCFS Louisiana Child Support Estimator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "DCFS Rule to Modify form",
+      "what": "Form SES 668 to file with the court",
+      "url": "https://dcfs.louisiana.gov/page/child-support-modification-process"
+     },
+     {
+      "name": "DCFS Request for Review",
+      "what": "Review request for open agency cases",
+      "url": "https://dcfs.louisiana.gov/form/109"
+     },
+     {
+      "name": "Law Library of Louisiana",
+      "what": "Guide to changing support and legal aid links",
+      "url": "https://lasc.libguides.com/modificationchildsupport"
+     }
+    ],
+    "note": "The state offers a form for court (SES 668) and a review request form for open agency cases.",
+    "src": [
+     {
+      "url": "https://dcfs.louisiana.gov/page/child-support-modification-process",
+      "title": "DCFS child support modification process",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' incomes go into one state table, using state worksheets A and B.",
+    "src": [
+     {
+      "url": "https://legis.la.gov/legis/Law.aspx?d=179356",
+      "title": "R.S. 9:315.20, worksheets",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "DCFS publishes a Rule to Modify Child Support form (SES 668) parents can file with the court clerk.",
+    "src": [
+     {
+      "url": "https://dcfs.louisiana.gov/page/child-support-modification-process",
+      "title": "DCFS child support modification process",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "Courts can use a hearing officer who hears support changes first. A judge signs the result.",
+    "src": [
+     {
+      "url": "https://legis.la.gov/legis/Law.aspx?d=100634",
+      "title": "R.S. 46:236.5",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "A hearing officer can accept an agreement between the parents. A judge still signs it.",
+    "src": [
+     {
+      "url": "https://legis.la.gov/legis/Law.aspx?d=100634",
+      "title": "R.S. 46:236.5",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "Fees and procedures differ by court, so the state tells parents to call the clerk.",
+    "src": [
+     {
+      "url": "https://dcfs.louisiana.gov/page/child-support-modification-process",
+      "title": "DCFS child support modification process",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "Agency review: order over three years old, amount at least 25% off the guideline, or a major change in circumstances.",
+    "src": [
+     {
+      "url": "https://dcfs.louisiana.gov/page/child-support-modification-process",
+      "title": "DCFS child support modification process",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "A new support table took effect January 1, 2025.",
+   "ask": [
+    "Does the state estimator run the full guideline, and is it kept current?",
+    "Which parishes send support changes to a hearing officer first?",
+    "What do the Orleans, East Baton Rouge and Jefferson clerks charge to file SES 668?"
+   ]
+  },
+  {
+   "state": "MS",
+   "tool": {
+    "v": "none",
+    "note": "The state's child support page names the guideline but links no calculator, and we found none.",
+    "src": [
+     {
+      "url": "https://www.mdhs.ms.gov/?p=463",
+      "title": "MDHS Division of Child Support Enforcement",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "MDHS child support",
+      "what": "Review questionnaires for each parent",
+      "url": "https://www.mdhs.ms.gov/?p=463"
+     }
+    ],
+    "note": "The agency posts a review questionnaire for each parent. We found no papers for a parent to file in court.",
+    "src": [
+     {
+      "url": "https://www.mdhs.ms.gov/?p=463",
+      "title": "MDHS Division of Child Support Enforcement",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "A percentage of the paying parent's income, after income tax and Social Security come off.",
+    "src": [
+     {
+      "url": "https://www.mdhs.ms.gov/wp-content/uploads/2020/05/Child-Support-Guidelines-Revised.pdf",
+      "title": "MDHS child support guidelines",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The agency has a review questionnaire for each parent. It starts an agency review, not a court case.",
+    "src": [
+     {
+      "url": "https://www.mdhs.ms.gov/?p=463",
+      "title": "MDHS Division of Child Support Enforcement",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A judge approves every change, including ones both parents sign.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/ms/statutes/43-19-34-modification-support-written-stipulated-agreement-notice-proposed",
+      "title": "Miss. Code 43-19-34",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "A signed agreement goes to the judge for approval. If a parent does not answer, the judge looks at it on the hearing date.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/ms/statutes/43-19-34-modification-support-written-stipulated-agreement-notice-proposed",
+      "title": "Miss. Code 43-19-34",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "No court fee was found.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/ms/child-support",
+      "title": "WomensLaw, Mississippi child support",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "when": {
+    "text": "Three years since the order, if it no longer matches the guideline. Sooner takes proof of a major change.",
+    "src": [
+     {
+      "url": "https://www.womenslaw.org/laws/ms/statutes/43-19-34-modification-support-written-stipulated-agreement-notice-proposed",
+      "title": "Miss. Code 43-19-34",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "A shared custody formula, Miss. Code 93-5-24(2)(c), took effect July 1, 2026.",
+   "ask": [
+    "Is there any court form a parent can file alone to change support?",
+    "What do chancery clerks charge to reopen a case for support?",
+    "How long does an agency review take now?"
+   ]
+  },
+  {
+   "state": "TN",
+   "tool": {
+    "v": "file",
+    "note": "The state offers Excel files, a Windows program and an iPhone app. Nothing runs in a browser.",
+    "src": [
+     {
+      "url": "https://www.tn.gov/humanservices/for-families/child-support-services/child-support-guidelines/child-support-calculator-and-worksheet-1.html.html",
+      "title": "Tennessee DHS child support calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "Nashville Circuit Court Clerk",
+      "what": "Petition to change child support",
+      "url": "https://circuitclerk.nashville.gov/wp-content/uploads/CC-Petition-to-Modify-Child-Support.pdf"
+     },
+     {
+      "name": "Rutherford County",
+      "what": "Petition to change or end child support",
+      "url": "https://rutherfordcountytn.gov/vertical/sites/%7B0DE57B3C-95FA-46CF-BF78-CE4E5703EB9C%7D/uploads/Petition-Modify-Terminate-Child-Support.pdf"
+     },
+     {
+      "name": "Tennessee DHS",
+      "what": "Agency page on reviewing an order",
+      "url": "https://www.tn.gov/humanservices/for-families/child-support-services/review-and-adjustment.html"
+     }
+    ],
+    "note": "County clerks in Nashville and Rutherford County post petitions to change support. Searches showed no guided interview.",
+    "src": [
+     {
+      "url": "https://circuitclerk.nashville.gov/wp-content/uploads/CC-Petition-to-Modify-Child-Support.pdf",
+      "title": "Nashville Circuit Court petition to modify child support",
+      "as_of": "undated",
+      "unopened": true
+     },
+     {
+      "url": "https://rutherfordcountytn.gov/vertical/sites/%7B0DE57B3C-95FA-46CF-BF78-CE4E5703EB9C%7D/uploads/Petition-Modify-Terminate-Child-Support.pdf",
+      "title": "Rutherford County petition to modify or end support",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "State rules use the income shares method: both parents' incomes and one table.",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-1240-02-04-.03",
+      "title": "Rule 1240-02-04-.03, the income shares model",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "form": {
+    "v": "some",
+    "note": "At least two counties post their own petition. We did not confirm whether a statewide form exists.",
+    "src": [
+     {
+      "url": "https://circuitclerk.nashville.gov/wp-content/uploads/CC-Petition-to-Modify-Child-Support.pdf",
+      "title": "Nashville Circuit Court petition to modify child support",
+      "as_of": "undated",
+      "unopened": true
+     },
+     {
+      "url": "https://rutherfordcountytn.gov/vertical/sites/%7B0DE57B3C-95FA-46CF-BF78-CE4E5703EB9C%7D/uploads/Petition-Modify-Terminate-Child-Support.pdf",
+      "title": "Rutherford County petition to modify or end support",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The state says a review may be handled by a court, or by the agency itself.",
+    "src": [
+     {
+      "url": "https://www.tn.gov/humanservices/for-families/child-support-services/review-and-adjustment.html",
+      "title": "Tennessee DHS, review and adjustment",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "unknown",
+    "note": "Not confirmed whether agreed changes can skip the hearing.",
+    "src": [
+     {
+      "url": "https://www.tn.gov/humanservices/for-families/child-support-services/review-and-adjustment.html",
+      "title": "DHS review and adjustment",
+      "as_of": "undated",
+      "unopened": true
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 91,
+    "note": "Nashville charges $91 to $127, depending on how papers are served. Other counties set their own.",
+    "src": [
+     {
+      "url": "https://circuitclerk.nashville.gov/wp-content/uploads/CC-Petition-to-Modify-Child-Support.pdf",
+      "title": "Nashville Circuit Court petition to modify",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "The new amount must differ by at least 15 percent. Either parent can ask at any time.",
+    "src": [
+     {
+      "url": "https://www.tn.gov/humanservices/for-families/child-support-services/review-and-adjustment.html",
+      "title": "Tennessee DHS, review and adjustment",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "",
+   "ask": [
+    "Is there a statewide petition to change support, and do all counties take it?",
+    "What does rule filing 07-11-26 change in the guidelines, and when?",
+    "Can parents who agree skip the hearing?"
+   ]
+  },
+  {
+   "state": "TX",
+   "tool": {
+    "v": "open",
+    "note": "Attorney General's calculator is on the web; the page mentions no login. It handles one income source only.",
+    "src": [
+     {
+      "url": "https://csapps.oag.texas.gov/monthly-child-support-calculator",
+      "title": "Attorney General Monthly Child Support Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "names": [
+     {
+      "name": "TexasLawHelp",
+      "what": "Petition, order and instructions to download",
+      "url": "https://texaslawhelp.org/toolkit/modification-i-need-change-custody-visitation-or-support-order"
+     },
+     {
+      "name": "TexasLawHelp guided answer",
+      "what": "Guided answer for the parent responding to a change",
+      "url": "https://texaslawhelp.org/form/respondents-answer-or-waiver-to-a-modification-petition-guided-form"
+     },
+     {
+      "name": "Attorney General",
+      "what": "Review request, for parents with an open case",
+      "url": "https://www.texasattorneygeneral.gov/child-support/paying-and-receiving-child-support/get-back-track/modify-child-support/support-modification-process"
+     }
+    ],
+    "note": "TexasLawHelp has the petition and order as downloads. Its guided forms cover answering a change case, not starting one.",
+    "src": [
+     {
+      "url": "https://texaslawhelp.org/toolkit/modification-i-need-change-custody-visitation-or-support-order",
+      "title": "TexasLawHelp modification toolkit",
+      "as_of": "2026-11"
+     },
+     {
+      "url": "https://texaslawhelp.org/guided-forms?page=1",
+      "title": "TexasLawHelp guided forms directory",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "A percentage of the paying parent's income, after federal tax and Social Security come off.",
+    "src": [
+     {
+      "url": "https://csapps.oag.texas.gov/monthly-child-support-calculator",
+      "title": "Attorney General Monthly Child Support Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "some",
+    "note": "The petition comes from legal aid (TexasLawHelp). We did not find a court-issued form for changing support.",
+    "src": [
+     {
+      "url": "https://texaslawhelp.org/toolkit/modification-i-need-change-custody-visitation-or-support-order",
+      "title": "TexasLawHelp modification toolkit",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "In state-agency cases, associate judges hear support matters. The agency can negotiate a change, but a court confirms it.",
+    "src": [
+     {
+      "url": "https://txcourts.gov/about-texas-courts/childrens-courts/",
+      "title": "Texas Courts, children's courts",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://tcss.legis.texas.gov/resources/FA/htm/FA.233.htm",
+      "title": "Family Code chapter 233, child support review process",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In agency cases, a court must confirm an agreed or unopposed order without a hearing. Parents filing alone usually still appear briefly.",
+    "src": [
+     {
+      "url": "https://tcss.legis.texas.gov/resources/FA/htm/FA.233.htm",
+      "title": "Family Code chapter 233, child support review process",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://texaslawhelp.org/toolkit/modification-i-need-change-custody-visitation-or-support-order",
+      "title": "TexasLawHelp modification toolkit",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 80,
+    "note": "$80 to ask to change an existing order. A parent who cannot pay can file a sworn statement asking for a waiver.",
+    "src": [
+     {
+      "url": "https://www.txcourts.gov/media/1461496/dc-civ-fil-fees-2025.pdf",
+      "title": "State court office, district court civil filing fees",
+      "as_of": "2025-11"
+     },
+     {
+      "url": "https://texaslawhelp.org/toolkit/modification-i-need-change-custody-visitation-or-support-order",
+      "title": "TexasLawHelp modification toolkit",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "when": {
+    "text": "Over three years old and 20% or $100 a month off the guideline, or a major change in circumstances.",
+    "src": [
+     {
+      "url": "https://www.texasattorneygeneral.gov/child-support/paying-and-receiving-child-support/get-back-track/modify-child-support/support-modification-process",
+      "title": "Attorney General support modification process",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The income cap in the state calculator is now $11,700 a month, reported as raised September 1, 2025.",
+   "ask": [
+    "Is TexasLawHelp planning a guided version of the petition to change support?",
+    "How long does an Attorney General review take from request to new order?",
+    "Which counties require a hearing even when both parents have signed?"
+   ]
+  }
+ ]
+}

@@ -31,6 +31,7 @@ import { Route as NcRouteImport } from './routes/nc'
 import { Route as MsRouteImport } from './routes/ms'
 import { Route as MnRouteImport } from './routes/mn'
 import { Route as MdRouteImport } from './routes/md'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as LaRouteImport } from './routes/la'
 import { Route as KyRouteImport } from './routes/ky'
 import { Route as InRouteImport } from './routes/in'
@@ -254,6 +255,11 @@ const MnRoute = MnRouteImport.update({
 const MdRoute = MdRouteImport.update({
   id: '/md',
   path: '/md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LaRoute = LaRouteImport.update({
@@ -844,6 +850,7 @@ export interface FileRoutesByFullPath {
   '/in': typeof InRoute
   '/ky': typeof KyRoute
   '/la': typeof LaRoute
+  '/map': typeof MapRoute
   '/md': typeof MdRoute
   '/mn': typeof MnRoute
   '/ms': typeof MsRoute
@@ -982,6 +989,7 @@ export interface FileRoutesByTo {
   '/in': typeof InRoute
   '/ky': typeof KyRoute
   '/la': typeof LaRoute
+  '/map': typeof MapRoute
   '/md': typeof MdRoute
   '/mn': typeof MnRoute
   '/ms': typeof MsRoute
@@ -1121,6 +1129,7 @@ export interface FileRoutesById {
   '/in': typeof InRoute
   '/ky': typeof KyRoute
   '/la': typeof LaRoute
+  '/map': typeof MapRoute
   '/md': typeof MdRoute
   '/mn': typeof MnRoute
   '/ms': typeof MsRoute
@@ -1261,6 +1270,7 @@ export interface FileRouteTypes {
     | '/in'
     | '/ky'
     | '/la'
+    | '/map'
     | '/md'
     | '/mn'
     | '/ms'
@@ -1399,6 +1409,7 @@ export interface FileRouteTypes {
     | '/in'
     | '/ky'
     | '/la'
+    | '/map'
     | '/md'
     | '/mn'
     | '/ms'
@@ -1537,6 +1548,7 @@ export interface FileRouteTypes {
     | '/in'
     | '/ky'
     | '/la'
+    | '/map'
     | '/md'
     | '/mn'
     | '/ms'
@@ -1676,6 +1688,7 @@ export interface RootRouteChildren {
   InRoute: typeof InRoute
   KyRoute: typeof KyRoute
   LaRoute: typeof LaRoute
+  MapRoute: typeof MapRoute
   MdRoute: typeof MdRoute
   MnRoute: typeof MnRoute
   MsRoute: typeof MsRoute
@@ -1952,6 +1965,13 @@ declare module '@tanstack/react-router' {
       path: '/md'
       fullPath: '/md'
       preLoaderRoute: typeof MdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/la': {
@@ -2772,6 +2792,7 @@ const rootRouteChildren: RootRouteChildren = {
   InRoute: InRoute,
   KyRoute: KyRoute,
   LaRoute: LaRoute,
+  MapRoute: MapRoute,
   MdRoute: MdRoute,
   MnRoute: MnRoute,
   MsRoute: MsRoute,

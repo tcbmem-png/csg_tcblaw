@@ -1,0 +1,1294 @@
+{
+ "states": [
+  {
+   "state": "AK",
+   "tool": {
+    "v": "open",
+    "note": "The state calculator runs on the web. It asks for no email or account, and the name is optional.",
+    "src": [
+     {
+      "url": "https://webapp.state.ak.us/cssd/guidelinecalc/form",
+      "title": "Alaska guideline calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The court gives free forms and instructions. We found no online interview that fills them in.",
+    "names": [
+     {
+      "name": "Alaska Court System",
+      "what": "Motion to modify packet DR-700, with instructions",
+      "url": "https://public.courts.alaska.gov/web/forms/docs/dr-700total.pdf"
+     },
+     {
+      "name": "Alaska child support agency",
+      "what": "Changes its own orders by phone, email or letter",
+      "url": "https://childsupport.alaska.gov/child-support-services/information/faqs/modifications-faq"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://courts.alaska.gov/shc/family/modify.htm",
+      "title": "Alaska Court System: Change Child Custody or Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://childsupport.alaska.gov/child-support-services/information/faqs/modifications-faq",
+      "title": "Alaska child support agency: Modifications FAQ",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "A percentage of one parent's income, but taxes and other deductions must come off first.",
+    "src": [
+     {
+      "url": "https://courts.alaska.gov/shc/family/supportfaq.htm",
+      "title": "Alaska Court System: Calculate Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://COURTS.ALASKA.GOV/rules/docs/civ90-3.pdf",
+      "title": "Alaska Civil Rule 90.3",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The court has a statewide motion to modify packet, DR-700.",
+    "src": [
+     {
+      "url": "https://public.courts.alaska.gov/web/forms/docs/dr-700total.pdf",
+      "title": "DR-700 Motion to Modify packet",
+      "as_of": "2025-06"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency changes orders it issued. A court order can only be changed by the court.",
+    "src": [
+     {
+      "url": "https://childsupport.alaska.gov/child-support-services/information/faqs/modifications-faq",
+      "title": "Alaska child support agency: Modifications FAQ",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://regulations.justia.com/states/alaska/title-15/chapter-125/article-4/section-15-aac-125-321",
+      "title": "15 AAC 125.321",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "judge_choice",
+    "note": "In court, the judge may set a hearing if more information is needed or the parents disagree.",
+    "src": [
+     {
+      "url": "https://public.courts.alaska.gov/web/forms/docs/dr-701.pdf",
+      "title": "DR-701 Instructions for Filing a Motion",
+      "as_of": "2025-06"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 75,
+    "note": "A court motion costs $75, can be waived for low income, and is free if both parents agree.",
+    "src": [
+     {
+      "url": "https://courts.alaska.gov/shc/family/modify.htm",
+      "title": "Alaska Court System: Change Child Custody or Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://public.courts.alaska.gov/web/forms/docs/dr-701.pdf",
+      "title": "DR-701 Instructions for Filing a Motion",
+      "as_of": "2025-06"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 15% change in the support amount counts. So does a switch between primary and shared custody that affects the formula.",
+    "src": [
+     {
+      "url": "https://courts.alaska.gov/shc/family/modify.htm",
+      "title": "Alaska Court System: Change Child Custody or Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://regulations.justia.com/states/alaska/title-15/chapter-125/article-4/section-15-aac-125-321",
+      "title": "15 AAC 125.321",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The agency says changing one of its own orders can take up to six months.",
+     "src": [
+      {
+       "url": "https://childsupport.alaska.gov/child-support-services/information/faqs/modifications-faq",
+       "title": "Alaska child support agency: Modifications FAQ",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "In August 2026 a court committee proposed ending the $50 minimum and raising the income cap to $155,000. We found no adoption yet.",
+   "ask": [
+    "How often do judges decide these motions with no hearing?",
+    "Has the Alaska Supreme Court acted on the 2026 changes to Rule 90.3?"
+   ]
+  },
+  {
+   "state": "AZ",
+   "tool": {
+    "v": "open",
+    "note": "The state courts link to a question-by-question calculator for the public and an Excel version, both on Maricopa County's court site. No login is mentioned.",
+    "src": [
+     {
+      "url": "https://azcourts.gov/familylaw/Child-Support-Family-Law-Information/About-the-Child-Support-Calculator",
+      "title": "Arizona courts: About the Child Support Calculator",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://superiorcourt.maricopa.gov/llrc/child-Support-Calculator/",
+      "title": "Maricopa County Superior Court: Child Support Calculator, General Public Version",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "County courts post free forms and instructions. We did not find a free online interview that fills in the request.",
+    "names": [
+     {
+      "name": "Maricopa County Superior Court",
+      "what": "Simplified and standard forms to change support",
+      "url": "https://superiorcourt.maricopa.gov/llrc/fc_group_23/"
+     },
+     {
+      "name": "Pima County Superior Court",
+      "what": "Simplified petition with instructions",
+      "url": "https://newwww.sc.pima.gov/media/wuonsgsf/petition_to_modify_child_support_simplified.pdf"
+     },
+     {
+      "name": "AZCourtHelp",
+      "what": "Forms to change child support",
+      "url": "https://azcourthelp.org/finder/divorce/child-support/child-support-modifications"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://superiorcourt.maricopa.gov/family/modification-of-child-support/",
+      "title": "Maricopa County Superior Court: Modification of Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://newwww.sc.pima.gov/media/wuonsgsf/petition_to_modify_child_support_simplified.pdf",
+      "title": "Pima County: Petition to Modify Child Support, Simplified",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' incomes go into one statewide table.",
+    "src": [
+     {
+      "url": "https://azcourts.gov/familylaw/Child-Support-Family-Law-Information/About-the-Child-Support-Calculator",
+      "title": "Arizona courts: About the Child Support Calculator",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.azcourts.gov/familylaw/Child-Support-Family-Law-Information/Arizona-Child-Support-Guidelines",
+      "title": "Arizona Child Support Guidelines",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "some",
+    "note": "Maricopa and Pima counties each post their own forms. We could not confirm one form that every county uses.",
+    "src": [
+     {
+      "url": "https://superiorcourt.maricopa.gov/family/modification-of-child-support/",
+      "title": "Maricopa County Superior Court: Modification of Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://newwww.sc.pima.gov/media/wuonsgsf/petition_to_modify_child_support_simplified.pdf",
+      "title": "Pima County: Petition to Modify Child Support, Simplified",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "The court decides. In Maricopa's standard process, parents first meet a conference officer who tries to help them agree.",
+    "src": [
+     {
+      "url": "https://superiorcourt.maricopa.gov/family/modification-of-child-support/",
+      "title": "Maricopa County Superior Court: Modification of Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In the simplified process, the court can sign the change if nobody asks for a hearing in time.",
+    "src": [
+     {
+      "url": "https://newwww.sc.pima.gov/media/wuonsgsf/petition_to_modify_child_support_simplified.pdf",
+      "title": "Pima County: Petition to Modify Child Support, Simplified",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://superiorcourt.maricopa.gov/family/modification-of-child-support/",
+      "title": "Maricopa County Superior Court: Modification of Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 102,
+    "note": "Maricopa County charges $102 for a simplified change. It can be delayed or waived. Other counties may differ.",
+    "src": [
+     {
+      "url": "https://www.clerkofcourt.maricopa.gov/services/filings/filing-fees",
+      "title": "Maricopa County Clerk of Superior Court: Filing Fees",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://superiorcourt.maricopa.gov/media/4892/drmss3z.pdf",
+      "title": "Maricopa County: Response to Petition to Modify Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "The simplified process needs at least a 15% difference between the current order and the new amount.",
+    "src": [
+     {
+      "url": "https://newwww.sc.pima.gov/media/wuonsgsf/petition_to_modify_child_support_simplified.pdf",
+      "title": "Pima County: Petition to Modify Child Support, Simplified",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "A required review of the guidelines is under way in 2026, with draft guidelines posted. The review group's term ends April 2027.",
+   "ask": [
+    "Does Maricopa's ezCourtForms fill in the simplified request to change support?",
+    "Is there one form that all 15 counties accept?",
+    "When will new guidelines take effect?"
+   ]
+  },
+  {
+   "state": "CA",
+   "tool": {
+    "v": "open",
+    "note": "The state agency's guideline calculator is on the web. We ran 14 test families through it.",
+    "src": [
+     {
+      "url": "https://childsupport.ca.gov/guideline-calculator/",
+      "title": "California Child Support Services: Guideline Calculator",
+      "as_of": "2026-07"
+     },
+     {
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/child-support",
+      "title": "California Courts: Ask for or change child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "Court forms are free statewide. Santa Clara's court has a free online program that fills them in; we could not confirm it for other counties.",
+    "names": [
+     {
+      "name": "Santa Clara County Superior Court",
+      "what": "Online program: Child Support Modification Request",
+      "url": "https://santaclara.courts.ca.gov/self-help/complete-forms-home/electronic-form-programs/lawhelp-interactive"
+     },
+     {
+      "name": "El Dorado County Superior Court",
+      "what": "Free online program: general Request for Order",
+      "url": "https://eldorado.courts.ca.gov/self-help/interactive-online-forms"
+     },
+     {
+      "name": "California Courts Self-Help",
+      "what": "Statewide forms and step-by-step instructions",
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/child-support"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://santaclara.courts.ca.gov/self-help/complete-forms-home/electronic-form-programs/lawhelp-interactive",
+      "title": "Santa Clara County Superior Court: LawHelp Interactive",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://eldorado.courts.ca.gov/self-help/interactive-online-forms",
+      "title": "El Dorado County Superior Court: Interactive Online Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "The formula uses both parents' income after taxes and other deductions, plus time with the children.",
+    "src": [
+     {
+      "url": "https://courts.ca.gov/system/files/legislative-reports/lr-2026-review-uniform-child-support-guideline-2025-fc-4054.pdf",
+      "title": "Judicial Council: Review of the Uniform Child Support Guideline 2025",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "Form FL-300, Request for Order, with form FL-150 for income, works in every county.",
+    "src": [
+     {
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/child-support",
+      "title": "California Courts: Ask for or change child support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/LCSA",
+      "title": "California Courts: Ask for or change child support, agency case",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "In cases with the child support agency, a child support commissioner hears it. Other cases go to a family court judge.",
+    "src": [
+     {
+      "url": "https://courts.ca.gov/system/files/legislative-reports/lr-2026-review-uniform-child-support-guideline-2025-fc-4054.pdf",
+      "title": "Judicial Council: Review of the Uniform Child Support Guideline 2025",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If both parents agree, a signed agreement can be filed with the court. Otherwise the clerk sets a hearing date.",
+    "src": [
+     {
+      "url": "https://childsupport.ca.gov/modify-my-payment",
+      "title": "California Child Support Services: Modify My Payment",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/child-support",
+      "title": "California Courts: Ask for or change child support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 60,
+    "note": "About $60, and it can be waived. There is no fee if the child support agency is in the case.",
+    "src": [
+     {
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/child-support",
+      "title": "California Courts: Ask for or change child support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://selfhelp.courts.ca.gov/request-for-order/LCSA",
+      "title": "California Courts: Ask for or change child support, agency case",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "The agency generally looks for a change of 20% or $50, whichever is less.",
+    "src": [
+     {
+      "url": "https://childsupport.ca.gov/modify-my-payment",
+      "title": "California Child Support Services: Modify My Payment",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The formula was updated September 1, 2024. The courts' 2026 review recommended no new law.",
+   "ask": [
+    "Does the Child Support Modification Request program work for all 58 counties?",
+    "Do parents use it, and who keeps it up to date?"
+   ]
+  },
+  {
+   "state": "HI",
+   "tool": {
+    "v": "file",
+    "note": "The courts offer an Excel worksheet that does the math, plus paper worksheets.",
+    "src": [
+     {
+      "url": "https://www.courts.state.hi.us/child-support-guidelines",
+      "title": "Hawaii State Judiciary: Child Support Guidelines",
+      "as_of": "2024-04"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "Court forms are posted by island, and the agency takes a written request. We could not confirm an online interview for this.",
+    "names": [
+     {
+      "name": "Oahu Family Court",
+      "what": "Motion to modify child support and related forms",
+      "url": "https://www.courts.state.hi.us/self-help/courts/forms/oahu/family_court_forms"
+     },
+     {
+      "name": "Hawaii Child Support Enforcement Agency",
+      "what": "Reviews orders on written request",
+      "url": "https://ag.hawaii.gov/csea/?p=352"
+     },
+     {
+      "name": "Legal Aid Society of Hawaii",
+      "what": "Free online interviews; support topic not confirmed",
+      "url": "https://legalaidhawaii.org/self-help-interactive-forms.html"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://www.courts.state.hi.us/self-help/courts/forms/oahu/family_court_forms",
+      "title": "Oahu Family Court Forms",
+      "as_of": "2022-10"
+     },
+     {
+      "url": "https://ag.hawaii.gov/csea/?p=352",
+      "title": "Hawaii Child Support Enforcement Agency: Order Processing",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "Support starts from each parent's income after taxes and Social Security.",
+    "src": [
+     {
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0576D/HRS_0576D-0007.htm",
+      "title": "HRS 576D-7",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.state.hi.us/child-support-guidelines",
+      "title": "Hawaii State Judiciary: Child Support Guidelines",
+      "as_of": "2024-04"
+     }
+    ]
+   },
+   "form": {
+    "v": "some",
+    "note": "Each island's family court posts its own forms. Oahu has a motion made just for changing child support.",
+    "src": [
+     {
+      "url": "https://www.courts.state.hi.us/self-help/courts/forms/oahu/family_court_forms",
+      "title": "Oahu Family Court Forms",
+      "as_of": "2022-10"
+     },
+     {
+      "url": "https://www.courts.state.hi.us/self-help/courts/forms/maui/family_court_forms",
+      "title": "Maui Family Court Forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The agency can propose a changed order, and state hearings officers can issue it. Family Court can also change support.",
+    "src": [
+     {
+      "url": "https://ag.hawaii.gov/csea/?p=352",
+      "title": "Hawaii Child Support Enforcement Agency: Order Processing",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-5-31-24",
+      "title": "Haw. Code R. 5-31-24",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "If nobody asks for a hearing within 30 days of the agency's proposed order, it goes through as uncontested.",
+    "src": [
+     {
+      "url": "https://ag.hawaii.gov/csea/?p=352",
+      "title": "Hawaii Child Support Enforcement Agency: Order Processing",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.law.cornell.edu/regulations/hawaii/Haw-Code-R-SS-5-31-24",
+      "title": "Haw. Code R. 5-31-24",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "unknown",
+    "usd": null,
+    "note": "The court fee list we read does not show a price for asking to change child support.",
+    "src": [
+     {
+      "url": "https://www.courts.state.hi.us/wp-content/uploads/2019/09/Civil-Filing-Fees.pdf",
+      "title": "Hawaii State Judiciary: Civil Filing Fees",
+      "as_of": "2022-06"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 10% difference from the current order is presumed enough. Every three years, a parent can ask without showing any change.",
+    "src": [
+     {
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0576D/HRS_0576D-0007.htm",
+      "title": "HRS 576D-7",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The agency's new computer system slipped from September 2025 to March 2026, with 116 open defects reported in November 2025.",
+     "src": [
+      {
+       "url": "https://ets.hawaii.gov/wp-content/uploads/2026/01/ATG-CSEA-IVV-Report-November-2025-part-1-signed.pdf",
+       "title": "Independent review of Hawaii child support system project",
+       "as_of": "2025-11"
+      }
+     ]
+    }
+   ],
+   "changed": "",
+   "ask": [
+    "What does Family Court charge to file a motion to modify child support?",
+    "Do Legal Aid's free online interviews cover changing support?",
+    "Did the agency's new computer system go live, and are reviews slower or faster?"
+   ]
+  },
+  {
+   "state": "ID",
+   "tool": {
+    "v": "file",
+    "note": "The courts offer worksheets to download and fill in. We found no official online calculator.",
+    "src": [
+     {
+      "url": "https://courtselfhelp.idaho.gov/Forms/Custody",
+      "title": "Idaho Court Self-Help: Custody forms and worksheets",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://isc.idaho.gov/irflp120",
+      "title": "Idaho Rule of Family Law Procedure 120",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "A full set of free court forms and instructions. We could not confirm an online interview for changing support.",
+    "names": [
+     {
+      "name": "Idaho Court Self-Help",
+      "what": "Forms and instructions for each step",
+      "url": "https://courtselfhelp.idaho.gov/Forms/Visitation"
+     },
+     {
+      "name": "Ada County Court Assistance Office",
+      "what": "Staff check completed forms sent by email",
+      "url": "https://adacounty.id.gov/clerk/wp-content/uploads/sites/9/2020/12/Modification-ADA-CAO-Online-Guide-1.pdf"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://courtselfhelp.idaho.gov/Forms/Visitation",
+      "title": "Idaho Court Self-Help: Change Child Support forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://adacounty.id.gov/clerk/wp-content/uploads/sites/9/2020/12/Modification-ADA-CAO-Online-Guide-1.pdf",
+      "title": "Ada County Court Assistance Office: Modification Guide",
+      "as_of": "2020-12"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "It uses both parents' income before taxes, with some adjustments.",
+    "src": [
+     {
+      "url": "https://isc.idaho.gov/irflp120",
+      "title": "Idaho Rule of Family Law Procedure 120",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The courts post a statewide Petition to Modify an Order, Judgment or Decree, in Word and PDF.",
+    "src": [
+     {
+      "url": "https://courtselfhelp.idaho.gov/Forms/Visitation",
+      "title": "Idaho Court Self-Help: Change Child Support forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "judge",
+    "note": "A parent files a petition in court. The agency reviews orders but the pages we read do not say it can change them itself.",
+    "src": [
+     {
+      "url": "https://courtselfhelp.idaho.gov/Forms/Visitation",
+      "title": "Idaho Court Self-Help: Change Child Support forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.law.cornell.edu/regulations/idaho/IDAPA-16.03.03.300",
+      "title": "IDAPA 16.03.03.300",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "judge_choice",
+    "note": "If both parents agree, they file signed papers with no waiting period. If nobody answers, a hearing may still be required.",
+    "src": [
+     {
+      "url": "https://adacounty.id.gov/clerk/wp-content/uploads/sites/9/2020/12/Modification-ADA-CAO-Online-Guide-1.pdf",
+      "title": "Ada County Court Assistance Office: Modification Guide",
+      "as_of": "2020-12"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 154,
+    "note": "The court lists $154 to reopen or modify a divorce case. A parent can ask for a waiver.",
+    "src": [
+     {
+      "url": "https://courtselfhelp.idaho.gov/Forms/Visitation",
+      "title": "Idaho Court Self-Help: Change Child Support forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://adacounty.id.gov/clerk/wp-content/uploads/sites/9/2020/12/Modification-ADA-CAO-Online-Guide-1.pdf",
+      "title": "Ada County Court Assistance Office: Modification Guide",
+      "as_of": "2020-12"
+     }
+    ]
+   },
+   "when": {
+    "text": "The agency needs a difference of at least 15% and $50 a month. In court, a changed guideline amount may be enough.",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/idaho/IDAPA-16.03.03.300",
+      "title": "IDAPA 16.03.03.300",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://isc.idaho.gov/irflp120",
+      "title": "Idaho Rule of Family Law Procedure 120",
+      "as_of": "2026-11"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "The guideline rule was amended July 1, 2025 and again November 16, 2026.",
+   "ask": [
+    "Does Idaho Guide and File have an interview for changing child support?",
+    "Can judges sign uncontested changes with no hearing?",
+    "Is the fee the same for parents who never married?"
+   ]
+  },
+  {
+   "state": "NV",
+   "tool": {
+    "v": "gated",
+    "note": "The state has an online calculator, but it asked us for a name and an email address.",
+    "src": [
+     {
+      "url": "https://dss.nv.gov/programs/child-support/child-support-guidelines/",
+      "title": "Nevada child support program: Guidelines and calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The court has free forms. Its online interviews cover new custody cases and money forms, but none is listed for changing support.",
+    "names": [
+     {
+      "name": "State of Nevada Self-Help Center",
+      "what": "Fillable motion to modify form",
+      "url": "https://selfhelp.nvcourts.gov/images/motions-opps/motion-modify-custody-pdf-fillable.pdf"
+     },
+     {
+      "name": "Clark County District Attorney",
+      "what": "Free review application for either parent",
+      "url": "https://www.clarkcountynv.gov/government/departments/district_attorney/divisions/family_support_division/modify-a-child-support-order"
+     },
+     {
+      "name": "Family Law Self-Help Center, Las Vegas",
+      "what": "Motion forms for Clark County",
+      "url": "https://www.familylawselfhelpcenter.org/forms/motions-oppositions"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://selfhelp.nvcourts.gov/forms/custody-paternity-child-support-forms",
+      "title": "Nevada Self-Help Center: Custody, Paternity and Child Support Forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.clarkcountynv.gov/government/departments/district_attorney/divisions/family_support_division/modify-a-child-support-order",
+      "title": "Clark County District Attorney: Modify a Child Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "simple",
+    "note": "A percentage of the paying parent's income before taxes, with a separate low-income table.",
+    "src": [
+     {
+      "url": "https://www.leg.state.nv.us/NAC/NAC-425.html",
+      "title": "NAC Chapter 425",
+      "as_of": "2026-11"
+     },
+     {
+      "url": "https://nvcourts.gov/__data/assets/pdf_file/0024/49722/2026_Low_Income_Child_Support_Guidelines.pdf",
+      "title": "2026 Low Income Child Support Guidelines",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The Nevada Supreme Court posts a statewide motion to modify custody, which a private guide says also covers child support.",
+    "src": [
+     {
+      "url": "https://selfhelp.nvcourts.gov/images/motions-opps/motion-modify-custody-pdf-fillable.pdf",
+      "title": "Nevada Supreme Court: Motion to Modify Custody form",
+      "as_of": "2023"
+     },
+     {
+      "url": "https://divorce.law/guides/child-support-modification/nevada/",
+      "title": "Divorce.law: Modify Child Support in Nevada (private guide)",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "who": {
+    "v": "officer",
+    "note": "In agency cases, a hearing officer called a master makes a recommendation that the district court approves. Other cases go to a judge.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/nevada/2022/chapter-425/statute-425-383/",
+      "title": "NRS 425.383",
+      "as_of": "2022"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "In agency cases, a hearing is set within 30 days unless the parents sign an agreement.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/nevada/2022/chapter-425/statute-425-383/",
+      "title": "NRS 425.383",
+      "as_of": "2022"
+     }
+    ]
+   },
+   "cost": {
+    "v": "free",
+    "usd": 0,
+    "note": "State law bars the usual fee on a motion that only changes the support amount.",
+    "src": [
+     {
+      "url": "https://law.justia.com/codes/nevada/chapter-19/statute-19-0312/",
+      "title": "NRS 19.0312",
+      "as_of": "2025"
+     }
+    ]
+   },
+   "when": {
+    "text": "A 20% change in a parent's gross monthly income can qualify. An order can also be reviewed every three years.",
+    "src": [
+     {
+      "url": "https://www.clarkcountynv.gov/government/departments/district_attorney/divisions/family_support_division/modify-a-child-support-order",
+      "title": "Clark County District Attorney: Modify a Child Support Order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://divorce.law/guides/child-support-modification/nevada/",
+      "title": "Divorce.law: Modify Child Support in Nevada (private guide)",
+      "as_of": "2026"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "Clark County, home to Las Vegas, says a change can take up to six months.",
+     "src": [
+      {
+       "url": "https://www.clarkcountynv.gov/government/departments/district_attorney/divisions/family_support_division/modify-a-child-support-order",
+       "title": "Clark County District Attorney: Modify a Child Support Order",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "The low-income table is updated every year. The 2026 table is posted.",
+   "ask": [
+    "Does the statewide motion form cover a change to support only?",
+    "Why does the state calculator ask for a name and email?",
+    "Does any county still charge for a support-only motion?"
+   ]
+  },
+  {
+   "state": "OR",
+   "tool": {
+    "v": "open",
+    "note": "The state's calculator is on the web, with an Excel version too. We ran 53 test families through it.",
+    "src": [
+     {
+      "url": "https://www.doj.state.or.us/child-support/calculators-laws/",
+      "title": "Oregon Child Support Program: Calculator Information",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "guided",
+    "note": "The courts' free online interviews include changing a family judgment. The page does not say outright that child support is covered.",
+    "names": [
+     {
+      "name": "Oregon Courts Guide & File",
+      "what": "Online interview for changing a family judgment",
+      "url": "https://www.courts.oregon.gov/services/online/Pages/iforms.aspx"
+     },
+     {
+      "name": "Oregon Child Support Program",
+      "what": "Request packet for an agency review",
+      "url": "https://www.doj.state.or.us/child-support/services/modify-an-existing-support-order/"
+     },
+     {
+      "name": "Oregon Courts",
+      "what": "Statewide paper packet to ask for a change",
+      "url": "https://www.courts.oregon.gov/programs/family/forms/Pages/modifications.aspx"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://www.courts.oregon.gov/services/online/Pages/iforms.aspx",
+      "title": "Oregon Courts: Guide & File online forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.oregon.gov/programs/family/forms/Pages/modifications.aspx",
+      "title": "Oregon Courts: Modification forms",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' adjusted incomes are added, and each pays a share of one table amount.",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-137-050-0710",
+      "title": "Or. Admin. Code 137-050-0710",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The courts have a statewide modification packet, and the child support program has its own request packet.",
+    "src": [
+     {
+      "url": "https://www.courts.oregon.gov/programs/family/forms/Pages/modifications.aspx",
+      "title": "Oregon Courts: Modification forms",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.doj.state.or.us/child-support/services/modify-an-existing-support-order/",
+      "title": "Oregon Child Support Program: Modify an Existing Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The child support program writes the proposed change. If a parent disagrees, an administrative law judge decides.",
+    "src": [
+     {
+      "url": "https://www.doj.state.or.us/child-support/services/modify-an-existing-support-order/",
+      "title": "Oregon Child Support Program: Modify an Existing Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "With the agency, the change becomes final if both agree, or if nobody responds within 30 days.",
+    "src": [
+     {
+      "url": "https://www.doj.state.or.us/child-support/services/modify-an-existing-support-order/",
+      "title": "Oregon Child Support Program: Modify an Existing Support Order",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.oregon.gov/forms/Documents/Mod%20Request%20Instructions.pdf",
+      "title": "Oregon Courts: Modification request instructions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 167,
+    "note": "A court motion costs $167, and the fee can be waived or paid later. The agency page mentions no charge.",
+    "src": [
+     {
+      "url": "https://oregon.public.law/statutes/ors_21.205",
+      "title": "ORS 21.205",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.courts.oregon.gov/forms/Documents/Mod%20Request%20Instructions.pdf",
+      "title": "Oregon Courts: Modification request instructions",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "The agency will review an order after 35 months, or sooner with proof of a significant change.",
+    "src": [
+     {
+      "url": "https://www.doj.state.or.us/child-support/services/modify-an-existing-support-order/",
+      "title": "Oregon Child Support Program: Modify an Existing Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The agency says a change usually takes 90 to 120 days.",
+     "src": [
+      {
+       "url": "https://www.doj.state.or.us/child-support/services/modify-an-existing-support-order/",
+       "title": "Oregon Child Support Program: Modify an Existing Support Order",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "New support tables took effect July 1, 2026. The state also accepted a lower minimum order, $50 instead of $100.",
+   "ask": [
+    "Does the Guide & File interview fill in a child-support-only change?",
+    "What share of agency changes finish without a hearing?"
+   ]
+  },
+  {
+   "state": "WA",
+   "tool": {
+    "v": "open",
+    "note": "The agency's worksheet calculator is on the web and says it does not save what you enter. We ran 19 cases.",
+    "src": [
+     {
+      "url": "https://fortress.wa.gov/dshs/dcs/SSGen/Home",
+      "title": "Washington Division of Child Support: Worksheet Calculator",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "A legal aid tool asks questions and gives the right forms. We could not confirm that it fills them in.",
+    "names": [
+     {
+      "name": "Washington Law Help",
+      "what": "Questions that pick the right court forms",
+      "url": "https://www.washingtonlawhelp.org/en/get-family-law-forms"
+     },
+     {
+      "name": "Washington Courts",
+      "what": "Statewide petition and motion to adjust",
+      "url": "https://www.courts.wa.gov/FORMS/documents/FL%20Modify%20521%20Motion%20to%20Adjust%20Child%20Support%20Order_2023_07.pdf"
+     },
+     {
+      "name": "Washington Division of Child Support",
+      "what": "Reviews orders in its open cases",
+      "url": "https://www.dshs.wa.gov/node/29301"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://www.washingtonlawhelp.org/change-your-child-support-court-order",
+      "title": "Washington Law Help: Change your child support court order",
+      "as_of": "2026-04"
+     },
+     {
+      "url": "https://www.dshs.wa.gov/node/29301",
+      "title": "Washington Division of Child Support: Child Support Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "heavy",
+    "note": "It uses both parents' income after taxes and other deductions, then one state table.",
+    "src": [
+     {
+      "url": "https://www.courts.wa.gov/forms/documents/WSCSS_Schedule_2026_01.pdf",
+      "title": "Washington State Child Support Schedule",
+      "as_of": "2026-01"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The courts have statewide forms: a petition to modify and a simpler motion to adjust.",
+    "src": [
+     {
+      "url": "https://www.courts.wa.gov/FORMS/documents/FL%20Modify%20501%20Pt%20to%20Modify%20Child%20Support_2022%2001%20(2).pdf",
+      "title": "FL Modify 501 Petition to Modify Child Support",
+      "as_of": "2022-01"
+     },
+     {
+      "url": "https://www.courts.wa.gov/FORMS/documents/FL%20Modify%20521%20Motion%20to%20Adjust%20Child%20Support%20Order_2023_07.pdf",
+      "title": "FL Modify 521 Motion to Adjust Child Support Order",
+      "as_of": "2023-07"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "Orders made by the agency are changed by a state administrative law judge. Court orders go back to court.",
+    "src": [
+     {
+      "url": "https://www.law.cornell.edu/regulations/washington/WAC-388-14A-3925",
+      "title": "WAC 388-14A-3925",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.dshs.wa.gov/node/29301",
+      "title": "Washington Division of Child Support: Child Support Modification",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "on_papers",
+    "note": "Judges usually decide a petition to modify from the papers. A parent must ask for a hearing with live witnesses.",
+    "src": [
+     {
+      "url": "https://www.washingtonlawhelp.org/change-your-child-support-court-order",
+      "title": "Washington Law Help: Change your child support court order",
+      "as_of": "2026-04"
+     }
+    ]
+   },
+   "cost": {
+    "v": "under_100",
+    "usd": 56,
+    "note": "King County charges $56 to change its own order, or $260 if another county made it. We did not confirm waiver rules.",
+    "src": [
+     {
+      "url": "https://kingcounty.gov/courts/clerk/fees.aspx",
+      "title": "King County Superior Court Clerk: Fees",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "After two years, a change in income or the table is enough. A substantial change can be raised at any time.",
+    "src": [
+     {
+      "url": "https://app.leg.wa.gov/Rcw/default.aspx?cite=26.09.170",
+      "title": "RCW 26.09.170",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.washingtonlawhelp.org/change-your-child-support-court-order",
+      "title": "Washington Law Help: Change your child support court order",
+      "as_of": "2026-04"
+     }
+    ]
+   },
+   "stuck": [],
+   "changed": "New support tables took effect January 1, 2026.",
+   "ask": [
+    "Does the Washington Law Help tool fill in the forms, or only pick them?",
+    "Is $56 the usual fee outside King County, and can it be waived?"
+   ]
+  },
+  {
+   "state": "UT",
+   "tool": {
+    "v": "open",
+    "note": "The state's calculator is on the web and fills in the court worksheets. We ran 59 test families through it.",
+    "src": [
+     {
+      "url": "https://ors.utah.gov/child-support/calculate-child-support/",
+      "title": "Utah Office of Recovery Services: Calculate Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.utcourts.gov/support.html",
+      "title": "Utah Courts: Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "help": {
+    "v": "packet",
+    "note": "The courts post free forms. Their online document tool is described as covering first-time support orders, not changes.",
+    "names": [
+     {
+      "name": "Utah Courts",
+      "what": "Forms for a motion or petition to change support",
+      "url": "https://utcourts.gov/howto/family/modification/child_support/"
+     },
+     {
+      "name": "Utah Office of Recovery Services",
+      "what": "Mail-in request for review",
+      "url": "https://ors.utah.gov/wp-content/uploads/OM50.pdf"
+     }
+    ],
+    "src": [
+     {
+      "url": "https://utcourts.gov/howto/family/modification/child_support/",
+      "title": "Utah Courts: Modifying Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://www.utcourts.gov/support.html",
+      "title": "Utah Courts: Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "rule": {
+    "v": "shares",
+    "note": "Both parents' income before taxes goes into one state table.",
+    "src": [
+     {
+      "url": "https://ors.utah.gov/child-support/calculate-child-support/",
+      "title": "Utah Office of Recovery Services: Calculate Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ors.utah.gov/wp-content/uploads/OM50.pdf",
+      "title": "Utah Office of Recovery Services: Request for Review packet",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "form": {
+    "v": "official",
+    "note": "The courts have statewide forms, including a motion to adjust and a petition to modify.",
+    "src": [
+     {
+      "url": "https://utcourts.gov/howto/family/modification/child_support/",
+      "title": "Utah Courts: Modifying Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "who": {
+    "v": "agency",
+    "note": "The state agency can change orders it issued. Court orders go to a commissioner or a judge.",
+    "src": [
+     {
+      "url": "https://utcourts.gov/howto/family/modification/child_support/",
+      "title": "Utah Courts: Modifying Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://policyors.utah.gov/450P-5.htm",
+      "title": "Utah ORS policy 450P-5",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "hearing": {
+    "v": "judge_choice",
+    "note": "In districts 5 to 8 a judge can decide a motion on the papers. Commissioner districts normally set a hearing.",
+    "src": [
+     {
+      "url": "https://utcourts.gov/howto/family/modification/child_support/",
+      "title": "Utah Courts: Modifying Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "cost": {
+    "v": "over_100",
+    "usd": 100,
+    "note": "A petition to modify costs exactly $100, and a parent can ask for a waiver. No separate fee is listed for the simpler motion.",
+    "src": [
+     {
+      "url": "https://www.utcourts.gov/resources/fees.htm",
+      "title": "Utah Courts: Filing Fees",
+      "as_of": "2026-05"
+     },
+     {
+      "url": "https://utcourts.gov/howto/family/modification/child_support/",
+      "title": "Utah Courts: Modifying Child Support",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "when": {
+    "text": "After three years, a 10% difference is enough. Before that, it takes a 15% difference and another real change.",
+    "src": [
+     {
+      "url": "https://utcourts.gov/howto/family/modification/child_support/",
+      "title": "Utah Courts: Modifying Child Support",
+      "as_of": "undated"
+     },
+     {
+      "url": "https://ors.utah.gov/child-support/change-child-support-orders/",
+      "title": "Utah Office of Recovery Services: Change a Child Support Order",
+      "as_of": "undated"
+     }
+    ]
+   },
+   "stuck": [
+    {
+     "text": "The agency aims to finish a review within 180 days, and says court cases can take longer.",
+     "src": [
+      {
+       "url": "https://ors.utah.gov/child-support/change-child-support-orders/",
+       "title": "Utah Office of Recovery Services: Change a Child Support Order",
+       "as_of": "undated"
+      }
+     ]
+    }
+   ],
+   "changed": "A minimum child care amount applies to orders from January 1, 2027. Unpaid support starts to earn 6% interest July 1, 2027.",
+   "ask": [
+    "Does the courts' MyPaperwork tool have an interview for changing support?",
+    "What is the fee for a motion to adjust?"
+   ]
+  }
+ ]
+}
