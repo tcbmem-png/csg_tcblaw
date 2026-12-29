@@ -153,7 +153,7 @@ export function buildWorksheetData(
       `Amount above the cap requires written findings.`
     : "";
   const floorNote = o.minimumOrderApplied
-    ? `Statutory minimum order applied: presumptive support fell below the minimum order; FCSO set to the minimum. See Tenn. Comp. R. & Regs. 1240-02-04-.07.`
+    ? `Statutory minimum order applied: presumptive support fell below the minimum order; FCSO set to the minimum. See Tenn. Comp. R. & Regs. 1240-02-04-.04(12).`
     : o.ssrApplied
       ? `Self-support reserve applied: the obligor's pro-rata BCSO was reduced to preserve the self-support reserve.`
       : "";

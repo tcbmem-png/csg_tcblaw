@@ -311,7 +311,7 @@ describe("F8 — SSR / statutory minimum order: floor goes to comments, not Line
     expect(d.line15_fcso_b).toBe("100");
     expect(d.low_income).toBe("Y");
     const comments = String(d.comments ?? "").toLowerCase();
-    expect(comments).toMatch(/minimum order|self-support reserve|1240-02-04-\.07/);
+    expect(comments).toMatch(/minimum order|self-support reserve|1240-02-04-\.04/);
   });
 });
 

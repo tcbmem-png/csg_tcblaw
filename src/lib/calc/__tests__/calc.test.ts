@@ -175,7 +175,7 @@ describe("Special Expenses 7% threshold", () => {
     expect(out.specialExpensesIncludedAsDeviation).toBe(0);
   });
 
-  it("monthly special expenses above 7% → deviation = excess", () => {
+  it("monthly special expenses above 7% → deviation = full amount, Rule .07(2)(d)2", () => {
     const out = calculate({
       ...defaultInputs(),
       parentAGrossMonthly: 8333.33,
@@ -183,11 +183,10 @@ describe("Special Expenses 7% threshold", () => {
       numChildren: 3,
       parentingType: "equal",
       includeSpecialExpenses: true,
-      specialExpensesAnnual: 500 * 12, // 500/mo - 135.31 = ~365
+      specialExpensesAnnual: 500 * 12, // over $135.31, so all $500 counts
       specialExpensesPaidBy: "parent_a",
     });
-    expect(out.specialExpensesIncludedAsDeviation).toBeGreaterThanOrEqual(364);
-    expect(out.specialExpensesIncludedAsDeviation).toBeLessThanOrEqual(366);
+    expect(out.specialExpensesIncludedAsDeviation).toBe(500);
   });
 
   it("waive threshold → full amount is deviation", () => {
@@ -292,8 +291,69 @@ describe("Sole / near-sole custody (TN)", () => {
       parentADays: 0,
       parentBDays: 365,
     });
-    expect(out.allInMonthly).toBeGreaterThanOrEqual(100);
-    expect(out.minimumOrderApplied).toBe(true);
+    // The shaded schedule cell is itself $100 at this income.
+    expect(out.ssrApplied).toBe(true);
+    expect(out.allInMonthly).toBe(100);
     expect(out.allInDirection).toBe("parent_a_to_b");
+  });
+});
+
+describe("TN rule check, December 29, 2026", () => {
+  const run = (o: Partial<ReturnType<typeof defaultInputs>>) =>
+    calculate({ ...defaultInputs(), ...o });
+
+  it("Rule .04(12)(b)3: no $100 minimum when parenting time brings it under $100", () => {
+    const out = run({
+      parentAGrossMonthly: 4000,
+      parentBGrossMonthly: 3800,
+      parentingType: "equal",
+    });
+    expect(out.allInMonthly).toBe(25);
+    expect(out.minimumOrderApplied).toBe(false);
+  });
+
+  it("Rule .04(12)(a): the $100 minimum still applies without a parenting-time credit", () => {
+    const out = run({
+      parentAGrossMonthly: 300,
+      parentBGrossMonthly: 9000,
+      arpForStandard: "parent_a",
+    });
+    expect(out.allInMonthly).toBe(100);
+  });
+
+  it("Rule .04(12)(b)1: SSI zeroes the order only when the payor receives it", () => {
+    const base = {
+      parentAGrossMonthly: 4000,
+      parentBGrossMonthly: 0,
+      arpForStandard: "parent_a" as const,
+    };
+    const plain = run(base).allInMonthly;
+    expect(plain).toBeGreaterThan(700);
+    expect(run({ ...base, parentBMeansTestedOnly: true }).allInMonthly).toBe(plain);
+    expect(run({ ...base, parentAMeansTestedOnly: true }).allInMonthly).toBe(0);
+  });
+
+  it("Rule .07(2)(g): the cap check nets out what the payor already pays directly", () => {
+    const out = run({
+      parentAGrossMonthly: 65000,
+      parentBGrossMonthly: 20000,
+      numChildren: 3,
+      arpForStandard: "parent_a",
+      healthPremiumMonthly: 300,
+      healthPaidBy: "parent_a",
+    });
+    expect(out.allInMonthly).toBe(5560);
+    expect(out.pcsoExcessOverCap).toBe(1460);
+  });
+
+  it("Rule .03(4)(b)2(iii): the shaded cell itself sets the BCSO", () => {
+    const out = run({
+      parentAGrossMonthly: 1100,
+      parentBGrossMonthly: 4000,
+      numChildren: 2,
+      arpForStandard: "parent_a",
+    });
+    expect(out.ssrApplied).toBe(true);
+    expect(out.netPresumptiveSupport).toBe(162);
   });
 });

@@ -364,7 +364,7 @@ export function specialExpensesThresholdLine(args: {
   const fmt = (n: number) =>
     n.toLocaleString("en-US", { maximumFractionDigits: 0 });
   if (args.basis > 0) {
-    return `Extracurriculars deviation basis: $${fmt(args.monthly)}/mo − $${fmt(args.threshold)}/mo (7% of BCSO per Rule .07(2)(d)2.) = $${fmt(args.basis)}/mo, allocated pro rata.`;
+    return `Extracurriculars deviation basis: $${fmt(args.monthly)}/mo is above $${fmt(args.threshold)}/mo (7% of BCSO, Rule .07(2)(d)2.), so the full $${fmt(args.basis)}/mo is allocated pro rata.`;
   }
   return `Extracurriculars: $${fmt(args.monthly)}/mo is at or below the 7% of BCSO threshold ($${fmt(args.threshold)}/mo, Rule .07(2)(d)2.) and is presumed already in BCSO; no deviation applied.`;
 }
