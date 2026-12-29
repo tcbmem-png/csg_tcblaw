@@ -187,3 +187,22 @@ export function composeDeviationNarrative(
   }
   return parts.join(" ");
 }
+
+/**
+ * The calculation, with any names and birth dates typed in, travels after the
+ * "#" of the address. Browsers never send that part to a server. Links copied
+ * before December 2026 carry it as "?s=", which is sent; they still open, and
+ * `shareUrl` drops the old part.
+ */
+export function readShareUrl(href: string): ReturnType<typeof decodeShare> {
+  const url = new URL(href);
+  const s = /^#s=([\w-]+)$/.exec(url.hash)?.[1] ?? url.searchParams.get("s");
+  return s ? decodeShare(s) : null;
+}
+
+export function shareUrl(href: string, inputs: CalcInputs, caption: CaseCaption): string {
+  const url = new URL(href);
+  url.searchParams.delete("s");
+  url.hash = `s=${encodeShare(inputs, caption)}`;
+  return url.toString();
+}
