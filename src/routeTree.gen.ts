@@ -49,6 +49,7 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as GaRouteImport } from './routes/ga'
 import { Route as FlRouteImport } from './routes/fl'
 import { Route as DeRouteImport } from './routes/de'
+import { Route as CtRouteImport } from './routes/ct'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as CaRouteImport } from './routes/ca'
 import { Route as AzRouteImport } from './routes/az'
@@ -131,6 +132,8 @@ import { Route as FlHowItWorksRouteImport } from './routes/fl_.how-it-works'
 import { Route as FlAboutRouteImport } from './routes/fl_.about'
 import { Route as DeHowItWorksRouteImport } from './routes/de_.how-it-works'
 import { Route as DeAboutRouteImport } from './routes/de_.about'
+import { Route as CtHowItWorksRouteImport } from './routes/ct_.how-it-works'
+import { Route as CtAboutRouteImport } from './routes/ct_.about'
 import { Route as CaHowItWorksRouteImport } from './routes/ca_.how-it-works'
 import { Route as CaAboutRouteImport } from './routes/ca_.about'
 import { Route as AzHowItWorksRouteImport } from './routes/az_.how-it-works'
@@ -177,6 +180,7 @@ import { Route as IaHowItWorksIncomeRouteImport } from './routes/ia_.how-it-work
 import { Route as GaHowItWorksIncomeRouteImport } from './routes/ga_.how-it-works_.income'
 import { Route as FlHowItWorksIncomeRouteImport } from './routes/fl_.how-it-works_.income'
 import { Route as DeHowItWorksIncomeRouteImport } from './routes/de_.how-it-works_.income'
+import { Route as CtHowItWorksIncomeRouteImport } from './routes/ct_.how-it-works_.income'
 import { Route as CaHowItWorksIncomeRouteImport } from './routes/ca_.how-it-works_.income'
 import { Route as AzHowItWorksIncomeRouteImport } from './routes/az_.how-it-works_.income'
 import { Route as ArHowItWorksIncomeRouteImport } from './routes/ar_.how-it-works_.income'
@@ -381,6 +385,11 @@ const FlRoute = FlRouteImport.update({
 const DeRoute = DeRouteImport.update({
   id: '/de',
   path: '/de',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CtRoute = CtRouteImport.update({
+  id: '/ct',
+  path: '/ct',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculatorRoute = CalculatorRouteImport.update({
@@ -793,6 +802,16 @@ const DeAboutRoute = DeAboutRouteImport.update({
   path: '/de/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CtHowItWorksRoute = CtHowItWorksRouteImport.update({
+  id: '/ct_/how-it-works',
+  path: '/ct/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CtAboutRoute = CtAboutRouteImport.update({
+  id: '/ct_/about',
+  path: '/ct/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CaHowItWorksRoute = CaHowItWorksRouteImport.update({
   id: '/ca_/how-it-works',
   path: '/ca/how-it-works',
@@ -1023,6 +1042,11 @@ const DeHowItWorksIncomeRoute = DeHowItWorksIncomeRouteImport.update({
   path: '/de/how-it-works/income',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CtHowItWorksIncomeRoute = CtHowItWorksIncomeRouteImport.update({
+  id: '/ct_/how-it-works_/income',
+  path: '/ct/how-it-works/income',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CaHowItWorksIncomeRoute = CaHowItWorksIncomeRouteImport.update({
   id: '/ca_/how-it-works_/income',
   path: '/ca/how-it-works/income',
@@ -1058,6 +1082,7 @@ export interface FileRoutesByFullPath {
   '/az': typeof AzRoute
   '/ca': typeof CaRoute
   '/calculator': typeof CalculatorRoute
+  '/ct': typeof CtRoute
   '/de': typeof DeRoute
   '/fl': typeof FlRoute
   '/ga': typeof GaRoute
@@ -1108,6 +1133,8 @@ export interface FileRoutesByFullPath {
   '/az/how-it-works': typeof AzHowItWorksRoute
   '/ca/about': typeof CaAboutRoute
   '/ca/how-it-works': typeof CaHowItWorksRoute
+  '/ct/about': typeof CtAboutRoute
+  '/ct/how-it-works': typeof CtHowItWorksRoute
   '/de/about': typeof DeAboutRoute
   '/de/how-it-works': typeof DeHowItWorksRoute
   '/fl/about': typeof FlAboutRoute
@@ -1187,6 +1214,7 @@ export interface FileRoutesByFullPath {
   '/ar/how-it-works/income': typeof ArHowItWorksIncomeRoute
   '/az/how-it-works/income': typeof AzHowItWorksIncomeRoute
   '/ca/how-it-works/income': typeof CaHowItWorksIncomeRoute
+  '/ct/how-it-works/income': typeof CtHowItWorksIncomeRoute
   '/de/how-it-works/income': typeof DeHowItWorksIncomeRoute
   '/fl/how-it-works/income': typeof FlHowItWorksIncomeRoute
   '/ga/how-it-works/income': typeof GaHowItWorksIncomeRoute
@@ -1233,6 +1261,7 @@ export interface FileRoutesByTo {
   '/az': typeof AzRoute
   '/ca': typeof CaRoute
   '/calculator': typeof CalculatorRoute
+  '/ct': typeof CtRoute
   '/de': typeof DeRoute
   '/fl': typeof FlRoute
   '/ga': typeof GaRoute
@@ -1283,6 +1312,8 @@ export interface FileRoutesByTo {
   '/az/how-it-works': typeof AzHowItWorksRoute
   '/ca/about': typeof CaAboutRoute
   '/ca/how-it-works': typeof CaHowItWorksRoute
+  '/ct/about': typeof CtAboutRoute
+  '/ct/how-it-works': typeof CtHowItWorksRoute
   '/de/about': typeof DeAboutRoute
   '/de/how-it-works': typeof DeHowItWorksRoute
   '/fl/about': typeof FlAboutRoute
@@ -1362,6 +1393,7 @@ export interface FileRoutesByTo {
   '/ar/how-it-works/income': typeof ArHowItWorksIncomeRoute
   '/az/how-it-works/income': typeof AzHowItWorksIncomeRoute
   '/ca/how-it-works/income': typeof CaHowItWorksIncomeRoute
+  '/ct/how-it-works/income': typeof CtHowItWorksIncomeRoute
   '/de/how-it-works/income': typeof DeHowItWorksIncomeRoute
   '/fl/how-it-works/income': typeof FlHowItWorksIncomeRoute
   '/ga/how-it-works/income': typeof GaHowItWorksIncomeRoute
@@ -1409,6 +1441,7 @@ export interface FileRoutesById {
   '/az': typeof AzRoute
   '/ca': typeof CaRoute
   '/calculator': typeof CalculatorRoute
+  '/ct': typeof CtRoute
   '/de': typeof DeRoute
   '/fl': typeof FlRoute
   '/ga': typeof GaRoute
@@ -1459,6 +1492,8 @@ export interface FileRoutesById {
   '/az_/how-it-works': typeof AzHowItWorksRoute
   '/ca_/about': typeof CaAboutRoute
   '/ca_/how-it-works': typeof CaHowItWorksRoute
+  '/ct_/about': typeof CtAboutRoute
+  '/ct_/how-it-works': typeof CtHowItWorksRoute
   '/de_/about': typeof DeAboutRoute
   '/de_/how-it-works': typeof DeHowItWorksRoute
   '/fl_/about': typeof FlAboutRoute
@@ -1538,6 +1573,7 @@ export interface FileRoutesById {
   '/ar_/how-it-works_/income': typeof ArHowItWorksIncomeRoute
   '/az_/how-it-works_/income': typeof AzHowItWorksIncomeRoute
   '/ca_/how-it-works_/income': typeof CaHowItWorksIncomeRoute
+  '/ct_/how-it-works_/income': typeof CtHowItWorksIncomeRoute
   '/de_/how-it-works_/income': typeof DeHowItWorksIncomeRoute
   '/fl_/how-it-works_/income': typeof FlHowItWorksIncomeRoute
   '/ga_/how-it-works_/income': typeof GaHowItWorksIncomeRoute
@@ -1586,6 +1622,7 @@ export interface FileRouteTypes {
     | '/az'
     | '/ca'
     | '/calculator'
+    | '/ct'
     | '/de'
     | '/fl'
     | '/ga'
@@ -1636,6 +1673,8 @@ export interface FileRouteTypes {
     | '/az/how-it-works'
     | '/ca/about'
     | '/ca/how-it-works'
+    | '/ct/about'
+    | '/ct/how-it-works'
     | '/de/about'
     | '/de/how-it-works'
     | '/fl/about'
@@ -1715,6 +1754,7 @@ export interface FileRouteTypes {
     | '/ar/how-it-works/income'
     | '/az/how-it-works/income'
     | '/ca/how-it-works/income'
+    | '/ct/how-it-works/income'
     | '/de/how-it-works/income'
     | '/fl/how-it-works/income'
     | '/ga/how-it-works/income'
@@ -1761,6 +1801,7 @@ export interface FileRouteTypes {
     | '/az'
     | '/ca'
     | '/calculator'
+    | '/ct'
     | '/de'
     | '/fl'
     | '/ga'
@@ -1811,6 +1852,8 @@ export interface FileRouteTypes {
     | '/az/how-it-works'
     | '/ca/about'
     | '/ca/how-it-works'
+    | '/ct/about'
+    | '/ct/how-it-works'
     | '/de/about'
     | '/de/how-it-works'
     | '/fl/about'
@@ -1890,6 +1933,7 @@ export interface FileRouteTypes {
     | '/ar/how-it-works/income'
     | '/az/how-it-works/income'
     | '/ca/how-it-works/income'
+    | '/ct/how-it-works/income'
     | '/de/how-it-works/income'
     | '/fl/how-it-works/income'
     | '/ga/how-it-works/income'
@@ -1936,6 +1980,7 @@ export interface FileRouteTypes {
     | '/az'
     | '/ca'
     | '/calculator'
+    | '/ct'
     | '/de'
     | '/fl'
     | '/ga'
@@ -1986,6 +2031,8 @@ export interface FileRouteTypes {
     | '/az_/how-it-works'
     | '/ca_/about'
     | '/ca_/how-it-works'
+    | '/ct_/about'
+    | '/ct_/how-it-works'
     | '/de_/about'
     | '/de_/how-it-works'
     | '/fl_/about'
@@ -2065,6 +2112,7 @@ export interface FileRouteTypes {
     | '/ar_/how-it-works_/income'
     | '/az_/how-it-works_/income'
     | '/ca_/how-it-works_/income'
+    | '/ct_/how-it-works_/income'
     | '/de_/how-it-works_/income'
     | '/fl_/how-it-works_/income'
     | '/ga_/how-it-works_/income'
@@ -2112,6 +2160,7 @@ export interface RootRouteChildren {
   AzRoute: typeof AzRoute
   CaRoute: typeof CaRoute
   CalculatorRoute: typeof CalculatorRoute
+  CtRoute: typeof CtRoute
   DeRoute: typeof DeRoute
   FlRoute: typeof FlRoute
   GaRoute: typeof GaRoute
@@ -2162,6 +2211,8 @@ export interface RootRouteChildren {
   AzHowItWorksRoute: typeof AzHowItWorksRoute
   CaAboutRoute: typeof CaAboutRoute
   CaHowItWorksRoute: typeof CaHowItWorksRoute
+  CtAboutRoute: typeof CtAboutRoute
+  CtHowItWorksRoute: typeof CtHowItWorksRoute
   DeAboutRoute: typeof DeAboutRoute
   DeHowItWorksRoute: typeof DeHowItWorksRoute
   FlAboutRoute: typeof FlAboutRoute
@@ -2241,6 +2292,7 @@ export interface RootRouteChildren {
   ArHowItWorksIncomeRoute: typeof ArHowItWorksIncomeRoute
   AzHowItWorksIncomeRoute: typeof AzHowItWorksIncomeRoute
   CaHowItWorksIncomeRoute: typeof CaHowItWorksIncomeRoute
+  CtHowItWorksIncomeRoute: typeof CtHowItWorksIncomeRoute
   DeHowItWorksIncomeRoute: typeof DeHowItWorksIncomeRoute
   FlHowItWorksIncomeRoute: typeof FlHowItWorksIncomeRoute
   GaHowItWorksIncomeRoute: typeof GaHowItWorksIncomeRoute
@@ -2559,6 +2611,13 @@ declare module '@tanstack/react-router' {
       path: '/de'
       fullPath: '/de'
       preLoaderRoute: typeof DeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ct': {
+      id: '/ct'
+      path: '/ct'
+      fullPath: '/ct'
+      preLoaderRoute: typeof CtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculator': {
@@ -3135,6 +3194,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ct_/how-it-works': {
+      id: '/ct_/how-it-works'
+      path: '/ct/how-it-works'
+      fullPath: '/ct/how-it-works'
+      preLoaderRoute: typeof CtHowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ct_/about': {
+      id: '/ct_/about'
+      path: '/ct/about'
+      fullPath: '/ct/about'
+      preLoaderRoute: typeof CtAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ca_/how-it-works': {
       id: '/ca_/how-it-works'
       path: '/ca/how-it-works'
@@ -3457,6 +3530,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeHowItWorksIncomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ct_/how-it-works_/income': {
+      id: '/ct_/how-it-works_/income'
+      path: '/ct/how-it-works/income'
+      fullPath: '/ct/how-it-works/income'
+      preLoaderRoute: typeof CtHowItWorksIncomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ca_/how-it-works_/income': {
       id: '/ca_/how-it-works_/income'
       path: '/ca/how-it-works/income'
@@ -3504,6 +3584,7 @@ const rootRouteChildren: RootRouteChildren = {
   AzRoute: AzRoute,
   CaRoute: CaRoute,
   CalculatorRoute: CalculatorRoute,
+  CtRoute: CtRoute,
   DeRoute: DeRoute,
   FlRoute: FlRoute,
   GaRoute: GaRoute,
@@ -3554,6 +3635,8 @@ const rootRouteChildren: RootRouteChildren = {
   AzHowItWorksRoute: AzHowItWorksRoute,
   CaAboutRoute: CaAboutRoute,
   CaHowItWorksRoute: CaHowItWorksRoute,
+  CtAboutRoute: CtAboutRoute,
+  CtHowItWorksRoute: CtHowItWorksRoute,
   DeAboutRoute: DeAboutRoute,
   DeHowItWorksRoute: DeHowItWorksRoute,
   FlAboutRoute: FlAboutRoute,
@@ -3633,6 +3716,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArHowItWorksIncomeRoute: ArHowItWorksIncomeRoute,
   AzHowItWorksIncomeRoute: AzHowItWorksIncomeRoute,
   CaHowItWorksIncomeRoute: CaHowItWorksIncomeRoute,
+  CtHowItWorksIncomeRoute: CtHowItWorksIncomeRoute,
   DeHowItWorksIncomeRoute: DeHowItWorksIncomeRoute,
   FlHowItWorksIncomeRoute: FlHowItWorksIncomeRoute,
   GaHowItWorksIncomeRoute: GaHowItWorksIncomeRoute,
