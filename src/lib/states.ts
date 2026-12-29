@@ -250,7 +250,20 @@ export const STATES: StateEntry[] = [
       "Two copies of the court's schedule agree, and the math follows the rule's own worksheets. We have not found an official online calculator to compare.",
     scheduleEffectiveDate: "2026-01-01",
   },
-  { code: "IL", name: "Illinois", status: "planned", tile: [5, 3], modelKey: "income_shares" },
+  {
+    code: "IL",
+    name: "Illinois",
+    model: "Income Shares Model",
+    cite: "750 ILCS 5/505",
+    status: "available",
+    route: "/il",
+    tile: [5, 3],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "Matches the state's calculator under the 2026 rules. The state has not posted a worksheet for the shared care rule that starts January 1, 2027.",
+    scheduleEffectiveDate: "2027-01-01",
+  },
   {
     code: "IN",
     name: "Indiana",
