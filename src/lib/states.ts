@@ -173,7 +173,19 @@ export const STATES: StateEntry[] = [
   { code: "CT", name: "Connecticut", status: "planned", tile: [10, 3], modelKey: "income_shares" },
 
   // Row 4
-  { code: "CA", name: "California", status: "planned", tile: [0, 4], modelKey: "income_shares" },
+  {
+    code: "CA",
+    name: "California",
+    model: "Income Shares Model",
+    cite: "Cal. Fam. Code §§ 4050-4076",
+    status: "available",
+    route: "/ca",
+    tile: [0, 4],
+    modelKey: "income_shares",
+    reviewNote:
+      "Checked against the state's certified Guideline Calculator on 14 made-up families.",
+    scheduleEffectiveDate: "2024-09-01",
+  },
   { code: "UT", name: "Utah", status: "planned", tile: [1, 4], modelKey: "income_shares" },
   { code: "CO", name: "Colorado", status: "planned", tile: [2, 4], modelKey: "income_shares" },
   { code: "NE", name: "Nebraska", status: "planned", tile: [3, 4], modelKey: "income_shares" },

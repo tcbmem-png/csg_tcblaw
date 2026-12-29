@@ -59,7 +59,7 @@ function About() {
 
       <h2 className="mt-8 font-serif text-2xl">Other states</h2>
       <p className="mt-3">
-        Calculators for seven Southeastern states are on the{" "}
+        Calculators for other states are on the{" "}
         <a href="/" className="underline">state picker</a>, with more planned.
       </p>
 
