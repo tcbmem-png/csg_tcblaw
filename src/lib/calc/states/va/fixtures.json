@@ -1,0 +1,225 @@
+[
+  {
+    "id": "VA-sole-basic",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "Row 8,000, one child, times 62.5%.",
+    "inputs": {
+      "parentAGrossMonthly": 5000,
+      "parentBGrossMonthly": 3000,
+      "numChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "bcso": 1121,
+      "allInMonthly": 701,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-between-rows",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "8,025 is halfway between rows 8,000 and 8,050.",
+    "inputs": {
+      "parentAGrossMonthly": 5000,
+      "parentBGrossMonthly": 3025,
+      "numChildren": 2,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "allInMonthly": 1025,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-addons",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "B pays $500 child care, A pays the $200 premium: 62.5% of (schedule + 700), less 200.",
+    "inputs": {
+      "parentAGrossMonthly": 5000,
+      "parentBGrossMonthly": 3000,
+      "numChildren": 2,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 200,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 500,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 1264,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-shared-120",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "A has 120 days. 1.4 times schedule; A owes 60% of the 245/365 part, B owes 40% of the 120/365 part.",
+    "inputs": {
+      "parentAGrossMonthly": 6000,
+      "parentBGrossMonthly": 4000,
+      "numChildren": 2,
+      "parentingType": "custom",
+      "arpForStandard": "parent_a",
+      "parentADays": 120,
+      "parentBDays": 245
+    },
+    "expected": {
+      "allInMonthly": 693,
+      "allInDirection": "parent_a_to_b",
+      "parentingBand": "shared_custody"
+    }
+  },
+  {
+    "id": "VA-shared-capped-by-sole",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "A earns all of it with 91 days. Shared is 1.4 x 274/365 = 105% of schedule, more than the sole amount, so the sole amount applies.",
+    "inputs": {
+      "parentAGrossMonthly": 8000,
+      "parentBGrossMonthly": 0,
+      "numChildren": 1,
+      "parentingType": "custom",
+      "arpForStandard": "parent_a",
+      "parentADays": 91,
+      "parentBDays": 274
+    },
+    "expected": {
+      "allInMonthly": 1121,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-90-days-is-not-shared",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "Exactly 90 days is not more than 90.",
+    "inputs": {
+      "parentAGrossMonthly": 6000,
+      "parentBGrossMonthly": 4000,
+      "numChildren": 1,
+      "parentingType": "custom",
+      "arpForStandard": "parent_a",
+      "parentADays": 90,
+      "parentBDays": 275
+    },
+    "expected": {
+      "allInMonthly": 751,
+      "allInDirection": "parent_a_to_b",
+      "parentingBand": "standard"
+    }
+  },
+  {
+    "id": "VA-equal-time",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "50/50: 1.4 x half x (60% - 40%).",
+    "inputs": {
+      "parentAGrossMonthly": 6000,
+      "parentBGrossMonthly": 4000,
+      "numChildren": 1,
+      "parentingType": "equal",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "allInMonthly": 175,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-above-schedule",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "50,000 combined, 3 children: 5,867 + 3.8% of 7,500 = 6,152; half.",
+    "inputs": {
+      "parentAGrossMonthly": 25000,
+      "parentBGrossMonthly": 25000,
+      "numChildren": 3,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "bcso": 6152,
+      "allInMonthly": 3076,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-minimum",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "A earns 200 against 3,800: the share is under $68.",
+    "inputs": {
+      "parentAGrossMonthly": 200,
+      "parentBGrossMonthly": 3800,
+      "numChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "allInMonthly": 68,
+      "allInDirection": "parent_a_to_b",
+      "minimumOrderApplied": true
+    }
+  },
+  {
+    "id": "VA-minimum-no-income",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "No income still carries the presumptive minimum.",
+    "inputs": {
+      "parentAGrossMonthly": 0,
+      "parentBGrossMonthly": 4000,
+      "numChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "allInMonthly": 68,
+      "allInDirection": "parent_a_to_b",
+      "minimumOrderApplied": true
+    }
+  },
+  {
+    "id": "VA-minimum-after-premium",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "A pays a $900 premium, more than A owes: the minimum applies and B does not become the payor.",
+    "inputs": {
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 5000,
+      "numChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 900,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 68,
+      "allInDirection": "parent_a_to_b"
+    }
+  },
+  {
+    "id": "VA-B-pays",
+    "source": "Worked by hand from Va. Code \u00a7 20-108.2, December 29, 2026.",
+    "notes": "Mirror case: B is the payor.",
+    "inputs": {
+      "parentAGrossMonthly": 3000,
+      "parentBGrossMonthly": 5000,
+      "numChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 701,
+      "allInDirection": "parent_b_to_a"
+    }
+  }
+]

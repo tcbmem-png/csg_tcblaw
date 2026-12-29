@@ -63,6 +63,8 @@ describe("STATE_SITEMAP_ENTRIES", () => {
       expect(paths).toContain(p);
     }
     expect(paths).not.toContain("/tx");
-    expect(STATE_SITEMAP_ENTRIES).toHaveLength(7);
+    expect(STATE_SITEMAP_ENTRIES).toHaveLength(
+      STATES.filter((s) => s.status === "available").length,
+    );
   });
 });

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LIVE_STATES, liveStateNames } from "@/lib/states";
 
 const GITHUB_URL = "https://github.com/tcbmem-png/csg_tcblaw";
 const GITHUB_ISSUES_URL = "https://github.com/tcbmem-png/csg_tcblaw/issues";
@@ -38,8 +39,8 @@ function About() {
 
       <p className="mt-6 text-lg text-muted-foreground">
         The TCB child support calculators are open-source implementations of
-        state child support guidelines — seven so far: Tennessee, Mississippi,
-        Arkansas, Alabama, Louisiana, Georgia, and Florida. Free to use,
+        state child support guidelines — {LIVE_STATES.length} so far:{" "}
+        {liveStateNames()}. Free to use,
         free to fork, free to audit. No signup, no paywall, no telemetry.
       </p>
 
@@ -59,8 +60,9 @@ function About() {
 
       <h2 className="mt-10 font-serif text-2xl">Verified in the open</h2>
       <p className="mt-3">
-        We check each calculator against the state's own official tool, not
-        against our own homework. When we get something wrong, we say so and
+        We check each calculator against the state's own official tool where
+        there is one, not against our own homework. Where we could not, the
+        state's page says so. When we get something wrong, we say so and
         fix it where everyone can see — Louisiana had been running a superseded
         schedule until we caught it and moved to the state's 2025 table;
         Georgia's parenting-time calculation was corrected against the state's
@@ -120,9 +122,8 @@ function About() {
 
       <h2 className="mt-10 font-serif text-2xl">Roadmap</h2>
       <p className="mt-3">
-        Seven Southeastern states are live: Tennessee, Mississippi, Arkansas,
-        Alabama, Louisiana, Georgia, and Florida. The rest of the country is
-        next. Nearly every state runs one of three models — income shares
+        {LIVE_STATES.length} states are live: {liveStateNames()}. The rest of
+        the country is next. Nearly every state runs one of three models — income shares
         (the large majority), a percentage of one parent's income (a handful),
         or the Melson formula (three states: Delaware, Hawaii, and Montana).
         The engines already cover the first two; adding a state is mostly
@@ -156,33 +157,17 @@ function About() {
 
       <div className="mt-12 border-t border-rule pt-6 text-sm text-muted-foreground">
         State-specific verification notes:{" "}
-        <a href="/tn/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Tennessee
-        </a>
-        {" · "}
-        <a href="/ms/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Mississippi
-        </a>
-        {" · "}
-        <a href="/ar/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Arkansas
-        </a>
-        {" · "}
-        <a href="/al/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Alabama
-        </a>
-        {" · "}
-        <a href="/la/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Louisiana
-        </a>
-        {" · "}
-        <a href="/ga/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Georgia
-        </a>
-        {" · "}
-        <a href="/fl/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
-          Florida
-        </a>
+        {LIVE_STATES.map((st, i) => (
+          <span key={st.code}>
+            {i > 0 && " · "}
+            <a
+              href={`${st.route}/about`}
+              className="underline decoration-rule underline-offset-2 hover:text-primary"
+            >
+              {st.name}
+            </a>
+          </span>
+        ))}
       </div>
     </div>
   );

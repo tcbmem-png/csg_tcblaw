@@ -12,6 +12,8 @@ export interface LowIncomeInput {
   aAGI: number;
   bAGI: number;
   numChildren: number;
+  /** The designated payor, when the amount itself may be zero (VA). */
+  payorIsA?: boolean;
 }
 
 export interface LowIncomeResult {

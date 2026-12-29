@@ -203,7 +203,13 @@ export function incomeShares(
     if (guidelineFromA * presumptiveFromA < 0) guidelineFromA = 0;
     const lowIncomeStrategy = LOW_INCOME_STRATEGIES[spec.lowIncome.model] as LowIncomeStrategy;
     const li = lowIncomeStrategy(
-      { presumptiveFromA: guidelineFromA, aAGI, bAGI, numChildren: inputs.numChildren },
+      {
+        presumptiveFromA: guidelineFromA,
+        aAGI,
+        bAGI,
+        numChildren: inputs.numChildren,
+        payorIsA: arpIdentity === "equal" ? undefined : arpIdentity === "parent_a",
+      },
       spec.lowIncome.params,
     );
     guidelineFromA = li.presumptiveAfterAdjustment;

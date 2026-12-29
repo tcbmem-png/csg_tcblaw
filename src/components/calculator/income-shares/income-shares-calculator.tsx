@@ -24,6 +24,11 @@ export interface IncomeSharesStateMeta {
    * Shows one field per parent. Left out where the rule has not been confirmed.
    */
   incomeDeduction?: { label: string; cite: string };
+  /**
+   * Set where uninsured medical is paid as it comes up and never enters the
+   * monthly figure. Replaces that add-on field with this note.
+   */
+  medicalOutside?: string;
 }
 
 type Tab = "inputs" | "worksheet";
@@ -423,13 +428,17 @@ export function IncomeSharesCalculator({
                   paidBy={f.childcarePaidBy}
                   onPaidBy={(v) => set({ childcarePaidBy: v })}
                 />
-                <AddOnRow
-                  label="Extraordinary uninsured medical"
-                  amount={f.medical}
-                  onAmount={(v) => set({ medical: v })}
-                  paidBy={f.medicalPaidBy}
-                  onPaidBy={(v) => set({ medicalPaidBy: v })}
-                />
+                {meta.medicalOutside ? (
+                  <p className="text-xs text-muted-foreground">{meta.medicalOutside}</p>
+                ) : (
+                  <AddOnRow
+                    label="Extraordinary uninsured medical"
+                    amount={f.medical}
+                    onAmount={(v) => set({ medical: v })}
+                    paidBy={f.medicalPaidBy}
+                    onPaidBy={(v) => set({ medicalPaidBy: v })}
+                  />
+                )}
               </Section>
 
               <Section title="Deviation (optional)">
