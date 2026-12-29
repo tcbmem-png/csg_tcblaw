@@ -24,6 +24,8 @@ export interface IncomeSharesStateMeta {
    * Shows one field per parent. Left out where the rule has not been confirmed.
    */
   incomeDeduction?: { label: string; cite: string };
+  /** Label for the other-children-at-home count, where the spec credits them. */
+  otherChildrenLabel?: string;
   /**
    * Set where uninsured medical is paid as it comes up and never enters the
    * monthly figure. Replaces that add-on field with this note.
@@ -39,6 +41,10 @@ interface FormState {
   grossB: string;
   lessA: string;
   lessB: string;
+  otherA: string;
+  otherB: string;
+  /** Children in paid care; null follows the number of children. */
+  inCare: number | null;
   numChildren: number;
   parentingType: "standard" | "equal" | "custom";
   payor: "parent_a" | "parent_b";
@@ -114,6 +120,9 @@ export function IncomeSharesCalculator({
     grossB: "",
     lessA: "",
     lessB: "",
+    otherA: "",
+    otherB: "",
+    inCare: null,
     numChildren: 1,
     parentingType: "standard",
     payor: "parent_a",
@@ -165,7 +174,10 @@ export function IncomeSharesCalculator({
       parentBDeductionsMonthly: num(f.lessB),
       parentANetDeductions: netMode ? netDeds(f.dedA) : undefined,
       parentBNetDeductions: netMode ? netDeds(f.dedB) : undefined,
+      parentAOtherChildren: num(f.otherA),
+      parentBOtherChildren: num(f.otherB),
       numChildren: f.numChildren,
+      childrenInCare: Math.min(f.inCare ?? f.numChildren, f.numChildren),
       parentingType: f.parentingType,
       arpForStandard: f.payor,
       parentADays: usesNights ? num(f.daysA) : undefined,
@@ -309,6 +321,20 @@ export function IncomeSharesCalculator({
                         />
                       </>
                     )}
+                    {meta.otherChildrenLabel && (
+                      <>
+                        <NumberField
+                          label={`${A_LABEL} — ${meta.otherChildrenLabel}`}
+                          value={f.otherA}
+                          onChange={(v) => set({ otherA: v })}
+                        />
+                        <NumberField
+                          label={`${B_LABEL} — ${meta.otherChildrenLabel}`}
+                          value={f.otherB}
+                          onChange={(v) => set({ otherB: v })}
+                        />
+                      </>
+                    )}
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
                     {meta.incomeDeduction
@@ -428,6 +454,22 @@ export function IncomeSharesCalculator({
                   paidBy={f.childcarePaidBy}
                   onPaidBy={(v) => set({ childcarePaidBy: v })}
                 />
+                {spec.childCareNet && num(f.childcare) > 0 && f.numChildren > 1 && (
+                  <label className="mb-3 block text-sm">
+                    <span className="font-medium text-ink">Children in child care</span>
+                    <select
+                      className="mt-1 block w-full rounded border border-rule bg-background px-3 py-2 text-sm"
+                      value={Math.min(f.inCare ?? f.numChildren, f.numChildren)}
+                      onChange={(e) => set({ inCare: Number(e.target.value) })}
+                    >
+                      {Array.from({ length: f.numChildren }, (_, i) => i + 1).map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 {meta.medicalOutside ? (
                   <p className="text-xs text-muted-foreground">{meta.medicalOutside}</p>
                 ) : (

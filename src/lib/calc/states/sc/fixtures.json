@@ -1,0 +1,1591 @@
+[
+  {
+    "id": "SC-01",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 488.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000"
+  },
+  {
+    "id": "SC-02",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2010.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 487.59,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2010"
+  },
+  {
+    "id": "SC-03",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2025.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 485.96,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2025"
+  },
+  {
+    "id": "SC-04",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2026.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 488.94,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2026"
+  },
+  {
+    "id": "SC-05",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2049.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 486.49,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2049"
+  },
+  {
+    "id": "SC-06",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2050.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 486.49,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2050"
+  },
+  {
+    "id": "SC-07",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2075.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 487.58,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2075"
+  },
+  {
+    "id": "SC-08",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2125.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 482.63,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2125"
+  },
+  {
+    "id": "SC-09",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 2020.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a"
+    },
+    "expected": {
+      "allInMonthly": 492.85,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=2 c=Father fi=3000 mi=2020"
+  },
+  {
+    "id": "SC-10",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 0.0,
+      "parentBGrossMonthly": 1310.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 265.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=1310 mi=0"
+  },
+  {
+    "id": "SC-11",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 0.0,
+      "parentBGrossMonthly": 1325.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 265.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=1325 mi=0"
+  },
+  {
+    "id": "SC-12",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 0.0,
+      "parentBGrossMonthly": 1326.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 300.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=1326 mi=0"
+  },
+  {
+    "id": "SC-13",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 0.0,
+      "parentBGrossMonthly": 740.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 100.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=740 mi=0"
+  },
+  {
+    "id": "SC-14",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 10000.0,
+      "parentBGrossMonthly": 30000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 2387.25,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=30000 mi=10000"
+  },
+  {
+    "id": "SC-15",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 728.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-16",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 200.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 608.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 mc=200 mcn=1"
+  },
+  {
+    "id": "SC-17",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3500.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 571.96,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=3500 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-18",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3500.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 200.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 486.02,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=3500 mc=200 mcn=1"
+  },
+  {
+    "id": "SC-19",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3500.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 239.96,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=3500 fc=400 fcn=1"
+  },
+  {
+    "id": "SC-20",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 900.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 862.13,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Mother fi=3000 mi=5000 mc=900 mcn=2"
+  },
+  {
+    "id": "SC-21",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 900.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 887.25,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Mother fi=3000 mi=5000 mc=900 mcn=1"
+  },
+  {
+    "id": "SC-22",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3200.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 623.88,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=3200 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-23",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3201.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 590.96,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=3201 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-24",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 4000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 752.04,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Mother fi=3000 mi=4000 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-25",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 4000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 781.21,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Mother fi=3000 mi=4000 mc=400 mcn=2"
+  },
+  {
+    "id": "SC-26",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 4650.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 718.93,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Mother fi=3000 mi=4650 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-27",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 3300.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 200.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 400.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 598.27,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=3300 mo=200 mc=400 mcn=1"
+  },
+  {
+    "id": "SC-28",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 100.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 548.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 mh=100"
+  },
+  {
+    "id": "SC-29",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 100.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 448.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fh=100"
+  },
+  {
+    "id": "SC-30",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "uninsured_medical",
+          "monthly": 100.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 448.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fx=100"
+  },
+  {
+    "id": "SC-31",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "uninsured_medical",
+          "monthly": 100.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 548.4,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 mx=100"
+  },
+  {
+    "id": "SC-32",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 200.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 462.9,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fap=200"
+  },
+  {
+    "id": "SC-33",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2200.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 200.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 455.84,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fap=200 mar=200"
+  },
+  {
+    "id": "SC-34",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2300.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 300.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 100.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 493.56,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fap=300 mar=300 mh=100"
+  },
+  {
+    "id": "SC-35",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 200.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 462.9,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fo=200"
+  },
+  {
+    "id": "SC-36",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentBOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 433.3,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fk=1"
+  },
+  {
+    "id": "SC-37",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentBOtherChildren": 2,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 405.87,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fk=2"
+  },
+  {
+    "id": "SC-38",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentBOtherChildren": 6,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 350.52,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fk=6"
+  },
+  {
+    "id": "SC-39",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3020.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentAOtherChildren": 1,
+      "parentBOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 452.54,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3020 mi=2000 fk=1 mk=1"
+  },
+  {
+    "id": "SC-40",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentAOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 501.76,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 mk=1"
+  },
+  {
+    "id": "SC-41",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 200.0,
+      "parentBOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 411.81,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2000 fk=1 fo=200"
+  },
+  {
+    "id": "SC-42",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 1000.0,
+      "parentBOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 539.53,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=5000 mi=2000 fk=1 fo=1000"
+  },
+  {
+    "id": "SC-43",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 1000.0,
+      "parentBOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 539.53,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=5000 mi=2000 fk=1 fap=1000"
+  },
+  {
+    "id": "SC-44",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2500.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 300.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentAOtherChildren": 1,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 492.98,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=2500 mo=300 mk=1"
+  },
+  {
+    "id": "SC-45",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2500.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentAOtherChildren": 2,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 681.84,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=5000 mi=2000 mk=2 mar=500"
+  },
+  {
+    "id": "SC-46",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 2468.0,
+      "parentBGrossMonthly": 4321.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 123.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 1123.81,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=3 c=Mother fi=4321 mi=2468 mh=123"
+  },
+  {
+    "id": "SC-47",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 4,
+      "parentAGrossMonthly": 5555.0,
+      "parentBGrossMonthly": 3333.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_a",
+      "childrenInCare": 3,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 210.0,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 500.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 1765.0,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=4 c=Father fi=3333 mi=5555 fh=210 fc=500 fcn=3"
+  },
+  {
+    "id": "SC-48",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 5,
+      "parentAGrossMonthly": 1234.0,
+      "parentBGrossMonthly": 7777.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 2017.69,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=5 c=Mother fi=7777 mi=1234"
+  },
+  {
+    "id": "SC-49",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 6,
+      "parentAGrossMonthly": 9000.0,
+      "parentBGrossMonthly": 9000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 4,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 1000.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 2414.5,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=6 c=Mother fi=9000 mi=9000 mc=1000 mcn=4"
+  },
+  {
+    "id": "SC-50",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 0.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b"
+    },
+    "expected": {
+      "allInMonthly": 580.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Mother fi=3000 mi=0"
+  },
+  {
+    "id": "SC-51",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 0.0,
+      "parentBGrossMonthly": 4000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 80.0,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 300.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 1471.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Mother fi=4000 mi=0 mc=300 mcn=1 mh=80"
+  },
+  {
+    "id": "SC-52",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182
+    },
+    "expected": {
+      "allInMonthly": 290.78,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=182 mn=183"
+  },
+  {
+    "id": "SC-53",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182
+    },
+    "expected": {
+      "allInMonthly": 284.47,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=2 c=Shared fi=3000 mi=5000 fn=182 mn=183"
+  },
+  {
+    "id": "SC-54",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 255,
+      "parentBDays": 110
+    },
+    "expected": {
+      "allInMonthly": 946.86,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=110 mn=255"
+  },
+  {
+    "id": "SC-55",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 246,
+      "parentBDays": 119
+    },
+    "expected": {
+      "allInMonthly": 808.3,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=119 mn=246"
+  },
+  {
+    "id": "SC-56",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 237,
+      "parentBDays": 128
+    },
+    "expected": {
+      "allInMonthly": 613.0,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=128 mn=237"
+  },
+  {
+    "id": "SC-57",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 236,
+      "parentBDays": 129
+    },
+    "expected": {
+      "allInMonthly": 624.89,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=129 mn=236"
+  },
+  {
+    "id": "SC-58",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 125,
+      "parentBDays": 240
+    },
+    "expected": {
+      "allInMonthly": 684.4,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=2 c=Shared fi=3000 mi=5000 fn=240 mn=125"
+  },
+  {
+    "id": "SC-59",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 245,
+      "parentBDays": 120
+    },
+    "expected": {
+      "allInMonthly": 288.72,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=3000 mi=5000 fn=120 mn=245"
+  },
+  {
+    "id": "SC-60",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182,
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150.0,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 600.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 759.53,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=182 mn=183 mc=600 mcn=2 mh=150"
+  },
+  {
+    "id": "SC-61",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 3000.0,
+      "parentBGrossMonthly": 5000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182,
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150.0,
+          "paidBy": "parent_b"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 600.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 9.53,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=5000 mi=3000 fn=182 mn=183 fc=600 fcn=2 fh=150"
+  },
+  {
+    "id": "SC-62",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182,
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150.0,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 600.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 53.85,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=2 c=Shared fi=3000 mi=5000 fn=182 mn=183 mc=600 mcn=2 mh=150"
+  },
+  {
+    "id": "SC-63",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 245,
+      "parentBDays": 120,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 194.97,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=3000 mi=5000 fn=120 mn=245 fh=150"
+  },
+  {
+    "id": "SC-64",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 2,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 245,
+      "parentBDays": 120,
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "health_insurance",
+          "monthly": 150.0,
+          "paidBy": "parent_a"
+        },
+        {
+          "id": "work_related_childcare",
+          "monthly": 600.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 519.34,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=2 c=Shared fi=3000 mi=5000 fn=120 mn=245 mh=150 mc=600 mcn=2"
+  },
+  {
+    "id": "SC-65",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 4000.0,
+      "parentBGrossMonthly": 1200.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 215,
+      "parentBDays": 150
+    },
+    "expected": {
+      "allInMonthly": 225.31,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=1 c=Shared fi=1200 mi=4000 fn=150 mn=215"
+  },
+  {
+    "id": "SC-66",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 2700.0,
+      "parentBGrossMonthly": 6200.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 225,
+      "parentBDays": 140,
+      "childrenInCare": 1,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 300.0,
+          "paidBy": "parent_b"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 799.26,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=3 c=Shared fi=6200 mi=2700 fn=140 mn=225 fc=300 fcn=1"
+  },
+  {
+    "id": "SC-67",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 4000.0,
+      "parentBGrossMonthly": 1200.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182
+    },
+    "expected": {
+      "allInMonthly": 335.07,
+      "allInDirection": "parent_a_to_b"
+    },
+    "notes": "n=1 c=Shared fi=1200 mi=4000 fn=182 mn=183"
+  },
+  {
+    "id": "SC-68",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 2700.0,
+      "parentBGrossMonthly": 6200.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 225,
+      "parentBDays": 140
+    },
+    "expected": {
+      "allInMonthly": 890.16,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=3 c=Shared fi=6200 mi=2700 fn=140 mn=225"
+  },
+  {
+    "id": "SC-69",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2050.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 183,
+      "parentBDays": 182
+    },
+    "expected": {
+      "allInMonthly": 117.11,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Shared fi=3000 mi=2050 fn=182 mn=183"
+  },
+  {
+    "id": "SC-70",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 1,
+      "parentAGrossMonthly": 2050.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "custom",
+      "parentADays": 215,
+      "parentBDays": 150
+    },
+    "expected": {
+      "allInMonthly": 224.77,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=1 c=Shared fi=3000 mi=2050 fn=150 mn=215"
+  },
+  {
+    "id": "SC-71",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 2,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 600.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 850.88,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=3 c=Mother fi=3000 mi=5000 mc=600 mcn=2"
+  },
+  {
+    "id": "SC-72",
+    "source": "South Carolina DSS child support calculator, run December 29, 2026.",
+    "inputs": {
+      "numChildren": 3,
+      "parentAGrossMonthly": 5000.0,
+      "parentBGrossMonthly": 3000.0,
+      "parentADeductionsMonthly": 0.0,
+      "parentBDeductionsMonthly": 0.0,
+      "parentingType": "standard",
+      "arpForStandard": "parent_b",
+      "childrenInCare": 3,
+      "addOns": [
+        {
+          "id": "work_related_childcare",
+          "monthly": 600.0,
+          "paidBy": "parent_a"
+        }
+      ]
+    },
+    "expected": {
+      "allInMonthly": 901.5,
+      "allInDirection": "parent_b_to_a"
+    },
+    "notes": "n=3 c=Mother fi=3000 mi=5000 mc=600 mcn=3"
+  }
+]

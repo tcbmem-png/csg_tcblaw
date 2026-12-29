@@ -14,6 +14,7 @@ import { Route as VaRouteImport } from './routes/va'
 import { Route as TxRouteImport } from './routes/tx'
 import { Route as TnRouteImport } from './routes/tn'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ScRouteImport } from './routes/sc'
 import { Route as NcRouteImport } from './routes/nc'
 import { Route as MsRouteImport } from './routes/ms'
 import { Route as LaRouteImport } from './routes/la'
@@ -34,6 +35,8 @@ import { Route as TxAboutRouteImport } from './routes/tx_.about'
 import { Route as TnWhyWeBuiltThisRouteImport } from './routes/tn_.why-we-built-this'
 import { Route as TnHowItWorksRouteImport } from './routes/tn_.how-it-works'
 import { Route as TnAboutRouteImport } from './routes/tn_.about'
+import { Route as ScHowItWorksRouteImport } from './routes/sc_.how-it-works'
+import { Route as ScAboutRouteImport } from './routes/sc_.about'
 import { Route as NcHowItWorksRouteImport } from './routes/nc_.how-it-works'
 import { Route as NcAboutRouteImport } from './routes/nc_.about'
 import { Route as MsHowItWorksRouteImport } from './routes/ms_.how-it-works'
@@ -53,6 +56,7 @@ import { Route as AlAboutRouteImport } from './routes/al_.about'
 import { Route as VaHowItWorksIncomeRouteImport } from './routes/va_.how-it-works_.income'
 import { Route as TxHowItWorksIncomeRouteImport } from './routes/tx_.how-it-works_.income'
 import { Route as TnHowItWorksIncomeRouteImport } from './routes/tn_.how-it-works_.income'
+import { Route as ScHowItWorksIncomeRouteImport } from './routes/sc_.how-it-works_.income'
 import { Route as NcHowItWorksIncomeRouteImport } from './routes/nc_.how-it-works_.income'
 import { Route as MsHowItWorksIncomeRouteImport } from './routes/ms_.how-it-works_.income'
 import { Route as LaHowItWorksIncomeRouteImport } from './routes/la_.how-it-works_.income'
@@ -85,6 +89,11 @@ const TnRoute = TnRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScRoute = ScRouteImport.update({
+  id: '/sc',
+  path: '/sc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NcRoute = NcRouteImport.update({
@@ -187,6 +196,16 @@ const TnAboutRoute = TnAboutRouteImport.update({
   path: '/tn/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScHowItWorksRoute = ScHowItWorksRouteImport.update({
+  id: '/sc_/how-it-works',
+  path: '/sc/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScAboutRoute = ScAboutRouteImport.update({
+  id: '/sc_/about',
+  path: '/sc/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NcHowItWorksRoute = NcHowItWorksRouteImport.update({
   id: '/nc_/how-it-works',
   path: '/nc/how-it-works',
@@ -282,6 +301,11 @@ const TnHowItWorksIncomeRoute = TnHowItWorksIncomeRouteImport.update({
   path: '/tn/how-it-works/income',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScHowItWorksIncomeRoute = ScHowItWorksIncomeRouteImport.update({
+  id: '/sc_/how-it-works_/income',
+  path: '/sc/how-it-works/income',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NcHowItWorksIncomeRoute = NcHowItWorksIncomeRouteImport.update({
   id: '/nc_/how-it-works_/income',
   path: '/nc/how-it-works/income',
@@ -336,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/la': typeof LaRoute
   '/ms': typeof MsRoute
   '/nc': typeof NcRoute
+  '/sc': typeof ScRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tn': typeof TnRoute
   '/tx': typeof TxRoute
@@ -357,6 +382,8 @@ export interface FileRoutesByFullPath {
   '/ms/how-it-works': typeof MsHowItWorksRoute
   '/nc/about': typeof NcAboutRoute
   '/nc/how-it-works': typeof NcHowItWorksRoute
+  '/sc/about': typeof ScAboutRoute
+  '/sc/how-it-works': typeof ScHowItWorksRoute
   '/tn/about': typeof TnAboutRoute
   '/tn/how-it-works': typeof TnHowItWorksRoute
   '/tn/why-we-built-this': typeof TnWhyWeBuiltThisRoute
@@ -373,6 +400,7 @@ export interface FileRoutesByFullPath {
   '/la/how-it-works/income': typeof LaHowItWorksIncomeRoute
   '/ms/how-it-works/income': typeof MsHowItWorksIncomeRoute
   '/nc/how-it-works/income': typeof NcHowItWorksIncomeRoute
+  '/sc/how-it-works/income': typeof ScHowItWorksIncomeRoute
   '/tn/how-it-works/income': typeof TnHowItWorksIncomeRoute
   '/tx/how-it-works/income': typeof TxHowItWorksIncomeRoute
   '/va/how-it-works/income': typeof VaHowItWorksIncomeRoute
@@ -390,6 +418,7 @@ export interface FileRoutesByTo {
   '/la': typeof LaRoute
   '/ms': typeof MsRoute
   '/nc': typeof NcRoute
+  '/sc': typeof ScRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tn': typeof TnRoute
   '/tx': typeof TxRoute
@@ -411,6 +440,8 @@ export interface FileRoutesByTo {
   '/ms/how-it-works': typeof MsHowItWorksRoute
   '/nc/about': typeof NcAboutRoute
   '/nc/how-it-works': typeof NcHowItWorksRoute
+  '/sc/about': typeof ScAboutRoute
+  '/sc/how-it-works': typeof ScHowItWorksRoute
   '/tn/about': typeof TnAboutRoute
   '/tn/how-it-works': typeof TnHowItWorksRoute
   '/tn/why-we-built-this': typeof TnWhyWeBuiltThisRoute
@@ -427,6 +458,7 @@ export interface FileRoutesByTo {
   '/la/how-it-works/income': typeof LaHowItWorksIncomeRoute
   '/ms/how-it-works/income': typeof MsHowItWorksIncomeRoute
   '/nc/how-it-works/income': typeof NcHowItWorksIncomeRoute
+  '/sc/how-it-works/income': typeof ScHowItWorksIncomeRoute
   '/tn/how-it-works/income': typeof TnHowItWorksIncomeRoute
   '/tx/how-it-works/income': typeof TxHowItWorksIncomeRoute
   '/va/how-it-works/income': typeof VaHowItWorksIncomeRoute
@@ -445,6 +477,7 @@ export interface FileRoutesById {
   '/la': typeof LaRoute
   '/ms': typeof MsRoute
   '/nc': typeof NcRoute
+  '/sc': typeof ScRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tn': typeof TnRoute
   '/tx': typeof TxRoute
@@ -466,6 +499,8 @@ export interface FileRoutesById {
   '/ms_/how-it-works': typeof MsHowItWorksRoute
   '/nc_/about': typeof NcAboutRoute
   '/nc_/how-it-works': typeof NcHowItWorksRoute
+  '/sc_/about': typeof ScAboutRoute
+  '/sc_/how-it-works': typeof ScHowItWorksRoute
   '/tn_/about': typeof TnAboutRoute
   '/tn_/how-it-works': typeof TnHowItWorksRoute
   '/tn_/why-we-built-this': typeof TnWhyWeBuiltThisRoute
@@ -482,6 +517,7 @@ export interface FileRoutesById {
   '/la_/how-it-works_/income': typeof LaHowItWorksIncomeRoute
   '/ms_/how-it-works_/income': typeof MsHowItWorksIncomeRoute
   '/nc_/how-it-works_/income': typeof NcHowItWorksIncomeRoute
+  '/sc_/how-it-works_/income': typeof ScHowItWorksIncomeRoute
   '/tn_/how-it-works_/income': typeof TnHowItWorksIncomeRoute
   '/tx_/how-it-works_/income': typeof TxHowItWorksIncomeRoute
   '/va_/how-it-works_/income': typeof VaHowItWorksIncomeRoute
@@ -501,6 +537,7 @@ export interface FileRouteTypes {
     | '/la'
     | '/ms'
     | '/nc'
+    | '/sc'
     | '/sitemap.xml'
     | '/tn'
     | '/tx'
@@ -522,6 +559,8 @@ export interface FileRouteTypes {
     | '/ms/how-it-works'
     | '/nc/about'
     | '/nc/how-it-works'
+    | '/sc/about'
+    | '/sc/how-it-works'
     | '/tn/about'
     | '/tn/how-it-works'
     | '/tn/why-we-built-this'
@@ -538,6 +577,7 @@ export interface FileRouteTypes {
     | '/la/how-it-works/income'
     | '/ms/how-it-works/income'
     | '/nc/how-it-works/income'
+    | '/sc/how-it-works/income'
     | '/tn/how-it-works/income'
     | '/tx/how-it-works/income'
     | '/va/how-it-works/income'
@@ -555,6 +595,7 @@ export interface FileRouteTypes {
     | '/la'
     | '/ms'
     | '/nc'
+    | '/sc'
     | '/sitemap.xml'
     | '/tn'
     | '/tx'
@@ -576,6 +617,8 @@ export interface FileRouteTypes {
     | '/ms/how-it-works'
     | '/nc/about'
     | '/nc/how-it-works'
+    | '/sc/about'
+    | '/sc/how-it-works'
     | '/tn/about'
     | '/tn/how-it-works'
     | '/tn/why-we-built-this'
@@ -592,6 +635,7 @@ export interface FileRouteTypes {
     | '/la/how-it-works/income'
     | '/ms/how-it-works/income'
     | '/nc/how-it-works/income'
+    | '/sc/how-it-works/income'
     | '/tn/how-it-works/income'
     | '/tx/how-it-works/income'
     | '/va/how-it-works/income'
@@ -609,6 +653,7 @@ export interface FileRouteTypes {
     | '/la'
     | '/ms'
     | '/nc'
+    | '/sc'
     | '/sitemap.xml'
     | '/tn'
     | '/tx'
@@ -630,6 +675,8 @@ export interface FileRouteTypes {
     | '/ms_/how-it-works'
     | '/nc_/about'
     | '/nc_/how-it-works'
+    | '/sc_/about'
+    | '/sc_/how-it-works'
     | '/tn_/about'
     | '/tn_/how-it-works'
     | '/tn_/why-we-built-this'
@@ -646,6 +693,7 @@ export interface FileRouteTypes {
     | '/la_/how-it-works_/income'
     | '/ms_/how-it-works_/income'
     | '/nc_/how-it-works_/income'
+    | '/sc_/how-it-works_/income'
     | '/tn_/how-it-works_/income'
     | '/tx_/how-it-works_/income'
     | '/va_/how-it-works_/income'
@@ -664,6 +712,7 @@ export interface RootRouteChildren {
   LaRoute: typeof LaRoute
   MsRoute: typeof MsRoute
   NcRoute: typeof NcRoute
+  ScRoute: typeof ScRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TnRoute: typeof TnRoute
   TxRoute: typeof TxRoute
@@ -685,6 +734,8 @@ export interface RootRouteChildren {
   MsHowItWorksRoute: typeof MsHowItWorksRoute
   NcAboutRoute: typeof NcAboutRoute
   NcHowItWorksRoute: typeof NcHowItWorksRoute
+  ScAboutRoute: typeof ScAboutRoute
+  ScHowItWorksRoute: typeof ScHowItWorksRoute
   TnAboutRoute: typeof TnAboutRoute
   TnHowItWorksRoute: typeof TnHowItWorksRoute
   TnWhyWeBuiltThisRoute: typeof TnWhyWeBuiltThisRoute
@@ -701,6 +752,7 @@ export interface RootRouteChildren {
   LaHowItWorksIncomeRoute: typeof LaHowItWorksIncomeRoute
   MsHowItWorksIncomeRoute: typeof MsHowItWorksIncomeRoute
   NcHowItWorksIncomeRoute: typeof NcHowItWorksIncomeRoute
+  ScHowItWorksIncomeRoute: typeof ScHowItWorksIncomeRoute
   TnHowItWorksIncomeRoute: typeof TnHowItWorksIncomeRoute
   TxHowItWorksIncomeRoute: typeof TxHowItWorksIncomeRoute
   VaHowItWorksIncomeRoute: typeof VaHowItWorksIncomeRoute
@@ -741,6 +793,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sc': {
+      id: '/sc'
+      path: '/sc'
+      fullPath: '/sc'
+      preLoaderRoute: typeof ScRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nc': {
@@ -883,6 +942,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TnAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sc_/how-it-works': {
+      id: '/sc_/how-it-works'
+      path: '/sc/how-it-works'
+      fullPath: '/sc/how-it-works'
+      preLoaderRoute: typeof ScHowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sc_/about': {
+      id: '/sc_/about'
+      path: '/sc/about'
+      fullPath: '/sc/about'
+      preLoaderRoute: typeof ScAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nc_/how-it-works': {
       id: '/nc_/how-it-works'
       path: '/nc/how-it-works'
@@ -1016,6 +1089,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TnHowItWorksIncomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sc_/how-it-works_/income': {
+      id: '/sc_/how-it-works_/income'
+      path: '/sc/how-it-works/income'
+      fullPath: '/sc/how-it-works/income'
+      preLoaderRoute: typeof ScHowItWorksIncomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nc_/how-it-works_/income': {
       id: '/nc_/how-it-works_/income'
       path: '/nc/how-it-works/income'
@@ -1088,6 +1168,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaRoute: LaRoute,
   MsRoute: MsRoute,
   NcRoute: NcRoute,
+  ScRoute: ScRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TnRoute: TnRoute,
   TxRoute: TxRoute,
@@ -1109,6 +1190,8 @@ const rootRouteChildren: RootRouteChildren = {
   MsHowItWorksRoute: MsHowItWorksRoute,
   NcAboutRoute: NcAboutRoute,
   NcHowItWorksRoute: NcHowItWorksRoute,
+  ScAboutRoute: ScAboutRoute,
+  ScHowItWorksRoute: ScHowItWorksRoute,
   TnAboutRoute: TnAboutRoute,
   TnHowItWorksRoute: TnHowItWorksRoute,
   TnWhyWeBuiltThisRoute: TnWhyWeBuiltThisRoute,
@@ -1125,6 +1208,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaHowItWorksIncomeRoute: LaHowItWorksIncomeRoute,
   MsHowItWorksIncomeRoute: MsHowItWorksIncomeRoute,
   NcHowItWorksIncomeRoute: NcHowItWorksIncomeRoute,
+  ScHowItWorksIncomeRoute: ScHowItWorksIncomeRoute,
   TnHowItWorksIncomeRoute: TnHowItWorksIncomeRoute,
   TxHowItWorksIncomeRoute: TxHowItWorksIncomeRoute,
   VaHowItWorksIncomeRoute: VaHowItWorksIncomeRoute,

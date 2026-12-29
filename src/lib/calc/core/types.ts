@@ -43,7 +43,12 @@ export interface IncomeSharesInputs {
    */
   parentANetDeductions?: number[];
   parentBNetDeductions?: number[];
+  /** Each parent's other children at home, where the state credits them (SC). */
+  parentAOtherChildren?: number;
+  parentBOtherChildren?: number;
   numChildren: number;
+  /** Children in paid care, where the state's care adjustment depends on it (SC). Default: all. */
+  childrenInCare?: number;
   parentingType: "standard" | "equal" | "custom";
   arpForStandard?: "parent_a" | "parent_b";
   parentADays?: number;

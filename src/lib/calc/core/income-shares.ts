@@ -77,6 +77,16 @@ export function incomeShares(
     aAGI = Math.max(0, inputs.parentAGrossMonthly - (inputs.parentADeductionsMonthly ?? 0));
     bAGI = Math.max(0, inputs.parentBGrossMonthly - (inputs.parentBDeductionsMonthly ?? 0));
   }
+  if (spec.otherChildrenCredit) {
+    const { factor } = spec.otherChildrenCredit;
+    const credit = (agi: number, kids = 0) =>
+      kids > 0
+        ? factor *
+          lookupScheduleAmount(spec.schedule, agi, Math.min(kids, spec.schedule.maxChildren)).bcso
+        : 0;
+    aAGI = Math.max(0, aAGI - credit(aAGI, inputs.parentAOtherChildren));
+    bAGI = Math.max(0, bAGI - credit(bAGI, inputs.parentBOtherChildren));
+  }
   if (spec.soleEarnerPremiumOffGross && (aAGI === 0) !== (bAGI === 0)) {
     const earner = aAGI > 0 ? "parent_a" : "parent_b";
     const premium = (inputs.addOns ?? [])
@@ -177,6 +187,14 @@ export function incomeShares(
     timeCreditApplied = parenting.timeCreditApplied ?? false;
   }
 
+  if (suppressLowIncome && spec.lowIncome?.skippedNote && arpIdentity !== "equal") {
+    const note = spec.lowIncome.skippedNote(
+      arpIdentity === "parent_a" ? aAGI : bAGI,
+      inputs.numChildren,
+    );
+    if (note) warnings.push(note);
+  }
+
   // --- Low-income strategy ---
   let ssrApplied = false;
   let minimumOrderApplied = false;
@@ -201,8 +219,20 @@ export function incomeShares(
   // --- Pro-rata add-ons (dropped when the low-income strategy suppresses) ---
   let addOnsTotalFromA = 0;
   if (!suppressAddOns) {
+    // The residential parent: more nights when entered, else the one being paid.
+    const nightsA = inputs.parentingType === "custom" ? (inputs.parentADays ?? 0) : 0;
+    const nightsB = inputs.parentingType === "custom" ? (inputs.parentBDays ?? 0) : 0;
+    const aIsResidential = nightsA !== nightsB ? nightsA > nightsB : arpIdentity === "parent_b";
     for (const a of inputs.addOns ?? []) {
-      addOnsTotalFromA += splitProRataNetFromA(a.monthly, a.paidBy, piA, piB);
+      const monthly =
+        spec.childCareNet && a.id === "work_related_childcare"
+          ? spec.childCareNet(
+              a.monthly,
+              inputs.childrenInCare ?? inputs.numChildren,
+              aIsResidential ? inputs.parentAGrossMonthly : inputs.parentBGrossMonthly,
+            )
+          : a.monthly;
+      addOnsTotalFromA += splitProRataNetFromA(monthly, a.paidBy, piA, piB);
     }
   }
 
