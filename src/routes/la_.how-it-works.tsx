@@ -7,7 +7,7 @@ export const Route = createFileRoute("/la_/how-it-works")({
       {
         name: "description",
         content:
-          "How Louisiana child support is calculated under R.S. 9:315: combine income, read the schedule at the nearest $50 row, prorate by income share (Worksheet A), add mandatory add-ons, apply the 1.5× cross-multiply shared-custody offset (Worksheet B), and check the self-sufficiency reserve.",
+          "How Louisiana child support is calculated under R.S. 9:315: combine income, read the schedule, prorate by income share (Worksheet A), add mandatory add-ons, apply the 1.5× cross-multiply shared-custody offset (Worksheet B), and check the self-sufficiency reserve.",
       },
       {
         property: "og:title",
@@ -84,9 +84,9 @@ function HowItWorks() {
       <Step n={2} title="Combine income and read the schedule" cite="La. R.S. 9:315.2(C); 9:315.19">
         <p>
           Add both parents' adjusted gross incomes and read the basic obligation
-          from the schedule at the nearest $50 row for the number of children.
-          The schedule runs to $40,000 combined monthly income; the lowest row
-          builds in a $100 minimum.
+          from the schedule for the number of children. Between two rows, the
+          amount is worked out proportionally (R.S. 9:315.13(B)). The schedule
+          runs to $50,000 combined monthly income.
         </p>
       </Step>
 
@@ -129,13 +129,14 @@ function HowItWorks() {
 
       <Step
         n={6}
-        title="Self-sufficiency reserve and the minimum order"
+        title="Self-sufficiency reserve"
         cite="La. R.S. 9:315(B)(1); 9:315.1(C)(2)"
       >
         <p>
           The schedule incorporates a self-sufficiency reserve for low-income
-          obligors, and the lowest schedule row builds in a $100 minimum
-          obligation. A combined adjusted income of $950 or less is also an
+          obligors. Below the lowest scheduled income the court sets the
+          amount from the facts (R.S. 9:315.13(A)); this calculator then shows
+          4% of combined income, as the State's own estimator does. A combined adjusted income of $950 or less is also an
           express deviation ground.
         </p>
       </Step>
@@ -143,10 +144,10 @@ function HowItWorks() {
       <Step
         n={7}
         title="Above the schedule, and deviations"
-        cite="La. R.S. 9:315.13(B)(1); 9:315.1(B); Falterman v. Falterman"
+        cite="La. R.S. 9:315.13(C)(1); 9:315.1(B); Falterman v. Falterman"
       >
         <p>
-          Above $40,000 combined monthly income the highest scheduled amount is a
+          Above $50,000 combined monthly income the highest scheduled amount is a
           floor; any additional support is within the court's discretion based on
           the children's needs and the parents' circumstances. A court may
           deviate from the presumptive amount in either direction with written

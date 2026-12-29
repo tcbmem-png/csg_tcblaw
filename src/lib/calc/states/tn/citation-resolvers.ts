@@ -287,7 +287,10 @@ export function manifestFor(
       numeric: false,
     });
   }
-  if (inputs.parentAMeansTestedOnly || inputs.parentBMeansTestedOnly) {
+  if (
+    (outputs.presumptiveDirection === "parent_a_to_b" && inputs.parentAMeansTestedOnly) ||
+    (outputs.presumptiveDirection === "parent_b_to_a" && inputs.parentBMeansTestedOnly)
+  ) {
     entries.push({
       label: "Means-tested-only income carve-out",
       citation: "income_carveout_means_tested",

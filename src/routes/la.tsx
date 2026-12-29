@@ -19,7 +19,7 @@ export const Route = createFileRoute("/la")({
       {
         property: "og:description",
         content:
-          "Run a Louisiana income-shares calculation under R.S. 9:315 — schedule lookup, the 1.5× cross-multiply shared-custody offset (Worksheet B), add-ons, and the $100 schedule floor.",
+          "Run a Louisiana income-shares calculation under R.S. 9:315 — schedule lookup, the 1.5× cross-multiply shared-custody offset (Worksheet B), add-ons.",
       },
       { property: "og:url", content: "https://childsupport.tcblaw.org/la" },
     ],
@@ -38,6 +38,10 @@ function LouisianaCalculatorPage() {
         modelLabel: "Income Shares Model",
         cite: "La. R.S. § 9:315 et seq.",
         effectiveDate: LA_SCHEDULE_EFFECTIVE_DATE,
+        incomeDeduction: {
+          label: "court-ordered support already paid for others",
+          cite: "La. R.S. 9:315.20, Worksheet A, lines 1a and 1b",
+        },
         parentingNote:
           "For approximately-equal (shared) custody, Louisiana uses Worksheet B: the basic obligation is multiplied by 1.5, each parent's share is cross-multiplied by the OTHER parent's share of physical-custody time, and the two are offset. The result is capped at what the obligor would owe as the domiciliary parent — a ceiling, never a floor (R.S. 9:315.9).",
       }}

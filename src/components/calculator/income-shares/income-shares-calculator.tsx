@@ -19,6 +19,11 @@ export interface IncomeSharesStateMeta {
   effectiveDate?: string;
   /** One-line description of how this state's parenting adjustment works. */
   parentingNote?: string;
+  /**
+   * What the state subtracts from gross income before combining, with its cite.
+   * Shows one field per parent. Left out where the rule has not been confirmed.
+   */
+  incomeDeduction?: { label: string; cite: string };
 }
 
 type Tab = "inputs" | "worksheet";
@@ -27,6 +32,8 @@ type PaidBy = "parent_a" | "parent_b" | "split_pro_rata";
 interface FormState {
   grossA: string;
   grossB: string;
+  lessA: string;
+  lessB: string;
   numChildren: number;
   parentingType: "standard" | "equal" | "custom";
   payor: "parent_a" | "parent_b";
@@ -100,6 +107,8 @@ export function IncomeSharesCalculator({
   const [f, setF] = useState<FormState>({
     grossA: "",
     grossB: "",
+    lessA: "",
+    lessB: "",
     numChildren: 1,
     parentingType: "standard",
     payor: "parent_a",
@@ -147,6 +156,8 @@ export function IncomeSharesCalculator({
     return {
       parentAGrossMonthly: num(f.grossA),
       parentBGrossMonthly: num(f.grossB),
+      parentADeductionsMonthly: num(f.lessA),
+      parentBDeductionsMonthly: num(f.lessB),
       parentANetDeductions: netMode ? netDeds(f.dedA) : undefined,
       parentBNetDeductions: netMode ? netDeds(f.dedB) : undefined,
       numChildren: f.numChildren,
@@ -279,11 +290,27 @@ export function IncomeSharesCalculator({
                       value={f.grossB}
                       onChange={(v) => set({ grossB: v })}
                     />
+                    {meta.incomeDeduction && (
+                      <>
+                        <MoneyField
+                          label={`${A_LABEL} — ${meta.incomeDeduction.label}`}
+                          value={f.lessA}
+                          onChange={(v) => set({ lessA: v })}
+                        />
+                        <MoneyField
+                          label={`${B_LABEL} — ${meta.incomeDeduction.label}`}
+                          value={f.lessB}
+                          onChange={(v) => set({ lessB: v })}
+                        />
+                      </>
+                    )}
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Enter each parent's adjusted gross monthly income. Imputed or
-                    self-employment income should already be resolved to a
-                    monthly figure.
+                    {meta.incomeDeduction
+                      ? `The second line is subtracted from gross (${meta.incomeDeduction.cite}). `
+                      : "Enter each parent's adjusted gross monthly income. "}
+                    Imputed or self-employment income should already be resolved
+                    to a monthly figure.
                   </p>
                 </Section>
               )}

@@ -149,9 +149,9 @@ Direction:    higher-earning parent → lower-earning parent`}
       </p>
       <p className="mt-3">
         <strong>Special expenses</strong> (camp, lessons, travel, school
-        clubs) have a unique <strong>7% threshold</strong>: only amounts
-        exceeding 7% of monthly BCSO are considered as a deviation, unless the
-        parties agree to waive the threshold.
+        clubs) have a unique <strong>7% threshold</strong>. At or
+        below 7% of monthly BCSO, they are presumed covered. Above it, the
+        court considers a deviation for the full amount (Rule .07(2)(d)2).
       </p>
 
       <h2 className="mt-10 font-serif text-2xl">High-income cases — the four protections</h2>

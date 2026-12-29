@@ -38,6 +38,10 @@ function GeorgiaCalculatorPage() {
         modelLabel: "Income Shares Model",
         cite: "O.C.G.A. § 19-6-15",
         effectiveDate: GA_SCHEDULE_EFFECTIVE_DATE,
+        incomeDeduction: {
+          label: "child support already paid under earlier orders",
+          cite: "O.C.G.A. § 19-6-15(f)(5)",
+        },
         parentingNote:
           "Georgia applies a mandatory parenting-time cross-credit (SB 454, eff. 1/1/2026): enter each parent's court-ordered overnights under 'Custom'. The parent with fewer is the noncustodial parent. The credit grows steeply as the noncustodial parent's days rise (this is the statutory formula, not a bug). Use 'Standard' only when there is no court-ordered parenting time (no adjustment).",
       }}

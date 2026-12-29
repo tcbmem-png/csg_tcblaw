@@ -10,7 +10,7 @@
 //
 // Tuple form: [rowIncome, ch1, ch2, ch3, ch4, ch5, ch6]
 //   rowIncome = the chart row's combined adjusted monthly gross (combinedMin).
-//   Lookup convention is nearest_50 (snap to the nearest $50 row).
+//   Between rows the amount is proportional (R.S. 9:315.13(B)).
 //   Below the schedule's first tabulated row ($1,050), the State sets the basic
 //   obligation at 4% of combined income, flat across all child counts — captured
 //   live at $50 increments ([0]->0, [50]->2, ... [1000]->40); the tabulated
@@ -21,7 +21,7 @@ import rows from "./schedule.rows.json";
 export const LA_SCHEDULE_EFFECTIVE_DATE = "2025-01-01";
 export const LA_SCHEDULE_MAX_CHILDREN = 6;
 // Schedule now extends to $50,000/mo combined (the 2025 table's top row);
-// above $50,000 is discretionary (R.S. 9:315.13(B)(1) / Falterman).
+// above $50,000 is discretionary (R.S. 9:315.13(C)(1) / Falterman).
 export const LA_SCHEDULE_CAP = 50000;
 
 // 1001 rows, 1-6 children (20 sub-$1,050 4%-of-combined floor rows + the table).

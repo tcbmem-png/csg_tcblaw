@@ -430,7 +430,7 @@ export function OfficialWorksheet({
                   n="14a"
                   label={
                     outputs.specialExpensesIncludedAsDeviation > 0
-                      ? "Amount counted as deviation (excess of threshold)"
+                      ? "Amount counted as deviation (full amount, above threshold)"
                       : "Within presumed coverage — no deviation"
                   }
                   total={

@@ -44,14 +44,6 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
     errors.push("Number of children must be between 1 and 5.");
   }
 
-  // === Means-tested-only short circuit (Rule .04(3)(c)(2)) ===
-  // If the obligor's only source of income is means-tested public assistance,
-  // FCSO is $0 (not the $100 minimum). For v1 we treat either parent flag here
-  // by zeroing the order entirely if either is means-tested-only. (The TCB
-  // attorney use case for high-income clients makes this edge-case.)
-  const meansTestedOnly =
-    inputs.parentAMeansTestedOnly || inputs.parentBMeansTestedOnly;
-
   // === AGI ===
   const aAGI = Math.max(
     0,
@@ -146,6 +138,13 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
   const ssrCollapsedToZero = ssr.collapsedToZero;
   const ssrObligorIsA = ssr.obligorIsA;
 
+  // === SSI-only obligor (Rules .04(3)(c)2 and .04(12)(b)1) ===
+  // The exception belongs to the OBLIGOR. A receiving parent on SSI does not
+  // erase the other parent's obligation.
+  const meansTestedOnly =
+    (presumptiveAfterSsr > 0 && inputs.parentAMeansTestedOnly) ||
+    (presumptiveAfterSsr < 0 && inputs.parentBMeansTestedOnly);
+
   // === Add-ons (Rule .04(8)) ===
   const addOnHealthFromA = reimbursementFromA(
     inputs.healthPremiumMonthly,
@@ -194,8 +193,9 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
     if (inputs.specialExpensesWaiveThreshold) {
       specialExpensesIncludedAsDeviation = specialExpensesMonthlyInput;
     } else if (specialExpensesMonthlyInput > specialExpensesThresholdAmount) {
-      specialExpensesIncludedAsDeviation =
-        specialExpensesMonthlyInput - specialExpensesThresholdAmount;
+      // 7% is a trigger, not a deductible: once passed, the tribunal considers
+      // a deviation "to cover the full amount" (Rule .07(2)(d)2).
+      specialExpensesIncludedAsDeviation = specialExpensesMonthlyInput;
     }
     if (specialExpensesIncludedAsDeviation > 0) {
       specialExpensesDeviationFromA = splitProRataNetFromA(
@@ -210,7 +210,7 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
   // === PCSO check (Tenn. Code Ann. § 36-5-101(e)(1)(B)) ===
   const pcsoStatutoryMax =
     STATUTORY_PCSO_MAX[inputs.numChildren as 1 | 2 | 3 | 4 | 5] ?? 0;
-  const pcsoMagnitude = Math.abs(presumptiveAfterSsr) + Math.abs(addOnsTotalFromA);
+  const pcsoMagnitude = Math.abs(presumptiveAfterSsr + addOnsTotalFromA);
   const pcsoExceedsStatutoryMax = pcsoMagnitude > pcsoStatutoryMax;
   const pcsoExcessOverCap = pcsoExceedsStatutoryMax
     ? r$(pcsoMagnitude - pcsoStatutoryMax)
@@ -351,13 +351,27 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
   if (meansTestedOnly) {
     allInMonthlyFromA = 0;
     warnings.push(
-      "A parent's only income is means-tested public assistance (SSI/TANF/SNAP). Per Rule .04(3)(c)(2), the order is set to $0 (not the $100 minimum).",
+      "The paying parent's only income is means-tested (SSI). It is excluded from gross income under Rule .04(3)(c)2, and the $100 minimum does not apply (Rule .04(12)(b)1), so the calculated order is $0.",
     );
   } else {
     // Minimum $100 floor (Rule .04(12)) applies to the absolute presumptive amount,
     // not to deviation-driven flows. We apply it to the headline presumptive only.
     const absPresumptive = Math.abs(presumptiveAfterSsr);
-    if (absPresumptive > 0 && absPresumptive < MIN_SUPPORT_MONTHLY) {
+    const belowMinimum = absPresumptive > 0 && absPresumptive < MIN_SUPPORT_MONTHLY;
+    // Rule .04(12)(b)3: no minimum when the parenting-time adjustment is what
+    // brings the amount under $100. The adjustment credit is lost if the SSR
+    // applied, so that case still gets the floor.
+    const reducedByParentingTime =
+      (band === "reduction" || band === "equal") && !ssrApplied;
+    if (belowMinimum && reducedByParentingTime) {
+      warnings.push(
+        `The calculated amount is under $${MIN_SUPPORT_MONTHLY}/month because of the parenting-time adjustment, so the minimum order does not apply (Rule .04(12)(b)3).`,
+      );
+    } else if (belowMinimum && federalBenefitOffsetFromA !== 0) {
+      warnings.push(
+        `The child's federal benefit brings the amount owed under $${MIN_SUPPORT_MONTHLY}/month, so the minimum order does not apply (Rule .04(12)(b)2).`,
+      );
+    } else if (belowMinimum) {
       const adjust = MIN_SUPPORT_MONTHLY - absPresumptive;
       allInMonthlyFromA += presumptiveAfterSsr > 0 ? adjust : -adjust;
       minimumOrderApplied = true;

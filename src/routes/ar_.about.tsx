@@ -32,7 +32,7 @@ function About() {
       <p className="mt-3">
         The engine implements Arkansas Supreme Court Administrative Order No. 10
         (the income-shares child support guidelines, effective July 1, 2020, as
-        amended April 14, 2022) and Ark. Code Ann. § 9-12-312. The Family
+        amended October 6, 2022, 2022 Ark. 185) and Ark. Code Ann. § 9-12-312. The Family
         Support Chart of Basic Child Support Obligations is loaded from the
         official Administrative Office of the Courts publication.
       </p>

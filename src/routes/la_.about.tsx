@@ -40,10 +40,10 @@ function About() {
         <li>
           Schedule effective date: <strong>{LA_SCHEDULE_EFFECTIVE_DATE}</strong>
         </li>
-        <li>Schedule rows: 782 ($50 brackets, 1–6 children), digitized in full</li>
+        <li>Schedule to $50,000 combined monthly income, 1–6 children, digitized in full</li>
         <li>
-          Combined-income lookup matches the nearest $50 schedule row; the $100
-          floor is built into the lowest row
+          Between two schedule rows the amount is worked out proportionally
+          (R.S. 9:315.13(B)), the same as the State's own worksheet
         </li>
         <li>
           Treatise worked examples (Worksheet A and Worksheet B) reproduce; the
@@ -62,7 +62,7 @@ function About() {
         each parent's share by the <strong>other</strong> parent's share of
         physical-custody time, and offsets; the result is{" "}
         <strong>capped at the domiciliary-worksheet amount</strong> — a ceiling,
-        never a floor (9:315.9). Above the $40,000 combined-income cap, the top
+        never a floor (9:315.9). Above the $50,000 combined-income cap, the top
         schedule amount is a floor and any addition is discretionary
         (Falterman). A self-sufficiency reserve protects low-income obligors
         (9:315(B)(1)).
@@ -76,18 +76,16 @@ function About() {
           computation and transcribe
         </li>
         <li>Split custody across separate custody groups (9:315.10)</li>
-        <li>The discretionary increment above the $40,000 schedule cap</li>
+        <li>The discretionary increment above the $50,000 schedule cap</li>
         <li>
           Extraordinary educational expenses as an automatic add-on (9:315.6 is
           discretionary — handle as a deviation)
         </li>
       </ul>
       <p className="mt-3 text-sm text-muted-foreground">
-        A note on rounding: where a treatise example rounds the income-share
-        percentage before multiplying, the order can differ by $1 from a
-        full-precision computation. This calculator carries full precision and
-        rounds the final order to the nearest dollar; the underlying convention
-        is being confirmed against the official Worksheet B.
+        A note on rounding: income shares are rounded to 0.01% and the order is
+        carried to the cent, matching the State's Worksheet A and Worksheet B,
+        which were run side by side with this calculator on December 29, 2026.
       </p>
 
       <h2 className="mt-8 font-serif text-2xl">Other states</h2>

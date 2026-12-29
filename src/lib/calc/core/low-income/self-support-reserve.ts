@@ -4,8 +4,9 @@
  * The shaded-cell test keys off the OBLIGOR's own AGI (a combined-AGI cell
  * can clear the threshold while the obligor-alone lookup is shaded). When the
  * obligor-only BCSO is shaded and lower than the pro-rata BCSO, the order is
- * limited to the lesser of (obligor-only BCSO, obligorAGI - reserve), so the
- * obligor keeps the reserve.
+ * the obligor-only BCSO: "The lesser amount establishes the BCSO" (Rule
+ * .03(4)(b)2(iii)). The shaded schedule cells already hold back the reserve, so
+ * nothing further is subtracted.
  *
  * Extracted verbatim from the legacy TN engine; single home of the SSR metric.
  * The reserve amount, cap, schedule lookup, and the human-readable note are
@@ -49,8 +50,7 @@ export const selfSupportReserve: LowIncomeStrategy<SsrParams> = (input, p) => {
         const proRataObligor = Math.abs(presumptiveFromA);
         const altBcso = alt.bcso;
         if (altBcso < proRataObligor) {
-          const allowed = Math.max(0, obligorAgi - p.reserve);
-          const final = Math.min(altBcso, allowed);
+          const final = altBcso;
           presumptiveAfter = obIsA ? final : -final;
           applied = true;
           note = p.noteBuilder(altBcso, p.reserve);
