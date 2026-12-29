@@ -62,7 +62,20 @@ export function modelLabel(s: StateEntry): string {
 
 export const STATES: StateEntry[] = [
   // Row 0
-  { code: "AK", name: "Alaska", status: "planned", tile: [0, 0], modelKey: "percentage" },
+  {
+    code: "AK",
+    name: "Alaska",
+    model: "Percentage of Income Model",
+    cite: "Alaska Civil Rule 90.3",
+    status: "available",
+    route: "/ak",
+    tile: [0, 0],
+    modelKey: "percentage",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The formula comes straight from Civil Rule 90.3 and the court's own forms. We have not compared results with the state's calculator yet.",
+    scheduleEffectiveDate: "2023-10-16",
+  },
   { code: "ME", name: "Maine", status: "planned", tile: [10, 0], modelKey: "income_shares" },
 
   // Row 1
