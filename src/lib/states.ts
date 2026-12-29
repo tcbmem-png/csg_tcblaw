@@ -189,9 +189,13 @@ export const STATES: StateEntry[] = [
   {
     code: "SC",
     name: "South Carolina",
-    status: "planned",
+    model: "Income Shares Model",
+    cite: "S.C. Code Regs. 114-4710",
+    status: "available",
+    route: "/sc",
     tile: [7, 5],
     modelKey: "income_shares",
+    scheduleEffectiveDate: "2024-02-23",
   },
 
   // Row 6

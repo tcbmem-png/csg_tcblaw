@@ -30,6 +30,14 @@ export interface SharedCustodyCrossMultiplyParams {
   };
   creditMethod: "cross_multiply_time_share" | "half_credit";
   boundary: "ceiling" | "floor" | "none";
+  /** Whole-dollar rounding of the grossed-up obligation (SC's calculator). */
+  roundAdjusted?: (n: number) => number;
+  /**
+   * Step from the sole-custody amount down to the shared one over a band of
+   * overnights (SC Regs. 114-4730): sole - (sole - shared) x (nights - from + 1)
+   * / divisor, through the last night of the band.
+   */
+  graduated?: { from: number; through: number; divisor: number };
   /**
    * Note shown when overnights are entered but the shared formula does not run,
    * so the user knows the number is the sole-custody one. Keeps state prose out
@@ -128,7 +136,8 @@ export const sharedCustodyCrossMultiply: ParentingStrategy<
   }
 
   // --- Shared custody: 1.5× gross-up, cross-multiply by the OTHER parent's time ---
-  const adjusted = bcso * p.multiplier;
+  const grossedUp = bcso * p.multiplier;
+  const adjusted = p.roundAdjusted ? p.roundAdjusted(grossedUp) : grossedUp;
   const aDays = input.parentADays ?? 0;
   const bDays = input.parentBDays ?? 0;
   const totalDays = aDays + bDays;
@@ -151,11 +160,21 @@ export const sharedCustodyCrossMultiply: ParentingStrategy<
     }
   }
 
+  const fewer = Math.min(aDays, bDays);
+  const step =
+    p.graduated && aDays !== bDays && fewer >= p.graduated.from && fewer <= p.graduated.through
+      ? (fewer - p.graduated.from + 1) / p.graduated.divisor
+      : null;
+  if (step !== null) {
+    const sole = aDays < bDays ? piA * bcso : -piB * bcso;
+    netFromA = sole - (sole - netFromA) * step;
+  }
+
   return {
     netFromA,
     multiplier: p.multiplier,
     arpIdentity: netFromA > 0 ? "parent_a" : netFromA < 0 ? "parent_b" : "equal",
-    band: "shared_custody",
+    band: step !== null ? "graduated" : "shared_custody",
     arpDays: Math.min(aDays, bDays),
     warnings,
     suppressLowIncome: true,

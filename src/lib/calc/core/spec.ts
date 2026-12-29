@@ -24,6 +24,13 @@ export interface IncomeSharesSpec {
    * that parent pays from gross (KY, KRS 403.211(7)(b)).
    */
   soleEarnerPremiumOffGross?: boolean;
+  /**
+   * Credit for a parent's other children at home: this part of the schedule
+   * amount for them, on that parent's income alone, comes off (SC: 0.75).
+   */
+  otherChildrenCredit?: { factor: number };
+  /** Child care cost net of the simulated tax credit (SC Regs. 114-4720(A)(14)). */
+  childCareNet?: (monthly: number, childrenInCare: number, residentialGross: number) => number;
   /** Shown when combined income is above the schedule. */
   aboveCapNote?: string;
   parenting: { model: ParentingModel; params: unknown };
@@ -37,6 +44,8 @@ export interface IncomeSharesSpec {
      * before deviations (AL Form CS-42 Line 13 = lesser of Lines 10 and 12).
      */
     appliesTo?: "presumptive" | "with_add_ons" | "total";
+    /** Note for a payor who would meet the test on a worksheet that skips it. */
+    skippedNote?: (payorAGI: number, numChildren: number) => string | null;
   } | null;
   /** Minimum order floor applied to the presumptive amount, or null. */
   minimumOrder: number | null;

@@ -17,11 +17,20 @@
 
 export type BcsoRow = readonly number[];
 
+/** Nearest whole number; an exact half goes to the even one (SC's calculator). */
+export const roundHalfEven = (n: number): number => {
+  const down = Math.floor(n);
+  const frac = n - down;
+  if (Math.abs(frac - 0.5) < 1e-9) return down % 2 === 0 ? down : down + 1;
+  return Math.round(n);
+};
+
 /** Between-rows convention. TN = round_up; AR = round_down; WA = nearest_100. */
 export type ScheduleLookupConvention =
   | "round_up"
   | "round_down"
   | "nearest_50"
+  | "nearest_50_even"
   | "nearest_100"
   | "interpolate_linear"
   | "nearest_bracket";
@@ -89,7 +98,12 @@ function findRowIndex(
     }
     return foundIdx === -1 ? 0 : foundIdx;
   }
-  if (convention === "round_down" || convention === "nearest_50" || convention === "nearest_100") {
+  if (
+    convention === "round_down" ||
+    convention === "nearest_50" ||
+    convention === "nearest_50_even" ||
+    convention === "nearest_100"
+  ) {
     // nearest_50/nearest_100: snap to the nearest $50/$100 mark first, then
     // locate the row. The WA economic table is tabulated at $100 increments
     // (RCW 26.19.020, eff 1/1/2026) with the EHB 1014 half-rule "round down if
@@ -97,7 +111,12 @@ function findRowIndex(
     // Math.round at a $100 grain (5,025 -> 5,000; 5,050 -> 5,100). round_down:
     // locate the bracket directly.
     const snap = convention === "nearest_50" ? 50 : convention === "nearest_100" ? 100 : 1;
-    const target = snap === 1 ? income : Math.round(income / snap) * snap;
+    const target =
+      convention === "nearest_50_even"
+        ? roundHalfEven(income / 50) * 50
+        : snap === 1
+          ? income
+          : Math.round(income / snap) * snap;
     // Largest row whose income <= target (clamp to first row if below).
     let lo = 0;
     let hi = rows.length - 1;
