@@ -437,7 +437,18 @@ export const STATES: StateEntry[] = [
 
   // Row 6
   { code: "HI", name: "Hawaii", status: "planned", tile: [0, 6], modelKey: "melson" },
-  { code: "OK", name: "Oklahoma", status: "planned", tile: [3, 6], modelKey: "income_shares" },
+  {
+    code: "OK",
+    name: "Oklahoma",
+    model: "Income Shares Model",
+    cite: "43 O.S. §§ 118 to 119",
+    status: "available",
+    route: "/ok",
+    tile: [3, 6],
+    modelKey: "income_shares",
+    reviewNote: "Checked against the state's own spreadsheet on 120 made-up families.",
+    scheduleEffectiveDate: "2025-05-01",
+  },
   {
     code: "LA",
     name: "Louisiana",
