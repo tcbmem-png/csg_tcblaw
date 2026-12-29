@@ -6,11 +6,9 @@ import { defaultCaption } from "@/lib/calc/share";
 /**
  * Dual-PDF download buttons.
  *
- * - "AOC-format worksheet" downloads a true replica of the State of
- *   Tennessee / AOC Child Support Worksheet (Mother/Father/Caretaker
- *   columns, PRP/ARP/SPLIT checkboxes, hatched N/A cells, official line
- *   numbering 1/1a-1e/2/2a/3/4/...). Rendered by
- *   src/lib/pdf/official-worksheet-pdf.ts.
+ * - "State-format worksheet" downloads the worksheet in the layout of Rule
+ *   1240-02-04-.08(4) (October 2021), every line from 1 to 17. Rendered by
+ *   src/lib/papers/tn/worksheet-pdf.ts.
  *
  * - "Annotated worksheet" downloads the branded TCB Law worksheet with
  *   rule citations and methodology appendix. Rendered by
@@ -55,16 +53,10 @@ export function PdfDownloadButtons({
     if (busy) return;
     setBusy("aoc");
     try {
-      const { downloadOfficialWorksheet } = await import(
-        "@/lib/pdf/official-fillable-pdf"
-      );
-      const { buildWorksheetData, worksheetUiFromCaption } = await import(
-        "@/lib/pdf/worksheet-field-map"
-      );
-      const ui = worksheetUiFromCaption(inputs, caption);
-      await downloadOfficialWorksheet(
-        buildWorksheetData(inputs, outputs, ui),
-        `${safeName(caption, "tn-child-support-worksheet")}-AOC.pdf`,
+      const { calculatorWorksheet } = await import("@/lib/papers/tn/worksheet-pdf");
+      triggerDownload(
+        await calculatorWorksheet(inputs, caption),
+        `${safeName(caption, "tn-child-support-worksheet")}.pdf`,
       );
     } finally {
       setBusy(null);
@@ -95,7 +87,7 @@ export function PdfDownloadButtons({
           disabled={busy !== null}
           className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
         >
-          {busy === "aoc" ? "Generating…" : "Download AOC-format worksheet"}
+          {busy === "aoc" ? "Generating…" : "Download state-format worksheet"}
           <span className="ml-1 text-[11px] font-normal opacity-80">
             (numbers only)
           </span>
@@ -115,12 +107,8 @@ export function PdfDownloadButtons({
         </button>
       </div>
       <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
-        Both worksheets reflect the same calculation. The AOC-format version
-        is a line-by-line replica of the State of Tennessee Child Support
-        Worksheet (Mother/Father columns, official line numbering) for court
-        filing. The annotated version adds rule citations, methodology
-        documentation, and explanatory analysis suitable for mediation,
-        negotiation, or client briefing.
+        Same calculation in both. State-format follows the worksheet in Rule 1240-02-04-.08(4), line
+        by line. Annotated adds the rule behind each number.
       </p>
     </div>
   );

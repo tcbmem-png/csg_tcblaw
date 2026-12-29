@@ -57,18 +57,19 @@ export function ResultSidebar({
     if (aocBusy) return;
     setAocBusy(true);
     try {
-      const { downloadOfficialWorksheet } = await import("@/lib/pdf/official-fillable-pdf");
-      const { buildWorksheetData, worksheetUiFromCaption } = await import(
-        "@/lib/pdf/worksheet-field-map"
-      );
-      const ui = worksheetUiFromCaption(inputs, caption);
+      const { calculatorWorksheet } = await import("@/lib/papers/tn/worksheet-pdf");
+      const bytes = await calculatorWorksheet(inputs, caption);
+      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
       const base = (caption.matterName || caption.docketNumber || "tn-child-support-worksheet")
         .replace(/[^A-Za-z0-9_-]+/g, "-")
         .replace(/^-+|-+$/g, "") || "tn-child-support-worksheet";
-      await downloadOfficialWorksheet(
-        buildWorksheetData(inputs, outputs, ui),
-        `${base}-AOC.pdf`,
-      );
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${base}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } finally {
       setAocBusy(false);
     }
@@ -222,7 +223,7 @@ export function ResultSidebar({
           onClick={downloadAnnotated}
           disabled={printing}
           className="w-full rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent/40 disabled:opacity-60"
-          title="Downloads the annotated PDF. The worksheet view also offers the AOC-format replica."
+          title="Downloads the annotated PDF. The worksheet view also offers the state format."
         >
           {printing ? "Generating…" : "Download annotated PDF"}
         </button>
@@ -231,9 +232,9 @@ export function ResultSidebar({
           onClick={downloadAocForm}
           disabled={aocBusy}
           className="w-full rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-accent/40 disabled:opacity-60"
-          title="Fills the official AOC Child Support Worksheet (numbers only)."
+          title="The worksheet in the layout of Rule 1240-02-04-.08(4), numbers only."
         >
-          {aocBusy ? "Generating…" : "Download AOC form"}
+          {aocBusy ? "Generating…" : "Download state-format worksheet"}
         </button>
         <CopyLinkButton />
       </div>

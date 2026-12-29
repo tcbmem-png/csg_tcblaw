@@ -45,16 +45,21 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
   }
 
   // === AGI ===
+  // Rule .04(3)(a)5(i): a child's Social Security or VA benefit drawn on a
+  // parent's account counts as that parent's income (Line 1a) and is then
+  // subtracted from what that parent owes (Line 17, below).
   const aAGI = Math.max(
     0,
-    inputs.parentAGrossMonthly -
+    inputs.parentAGrossMonthly +
+      Math.max(0, inputs.parentAFederalBenefit || 0) -
       inputs.parentASECredit -
       inputs.parentAPriorSupport -
       inputs.parentAInhomeCredit,
   );
   const bAGI = Math.max(
     0,
-    inputs.parentBGrossMonthly -
+    inputs.parentBGrossMonthly +
+      Math.max(0, inputs.parentBFederalBenefit || 0) -
       inputs.parentBSECredit -
       inputs.parentBPriorSupport -
       inputs.parentBInhomeCredit,
@@ -113,10 +118,17 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
   // combined-AGI cell can clear the threshold while the obligor-alone lookup is
   // shaded. The metric logic lives in core/low-income/self-support-reserve.ts;
   // TN supplies the reserve, cap, obligor-only lookup, and the note wording.
+  //
+  // 68 days or fewer: Rule .04(7)(i)2 applies the increase to the share AFTER
+  // the reserve ("If the ARP's share of the BCSO is adjusted for the SSR, the
+  // percentage of days would also be multiplied"; Lines 5a and 5b). So the
+  // reserve is compared with the plain share, and the increase goes on last.
   let minimumOrderApplied = false;
+  const lowDaysFactor =
+    band === "increase" ? 1 + (PARENTING_TIME.INCREASE_THRESHOLD + 1 - parenting.arpDays) / 365 : 1;
   const ssr = selfSupportReserve(
     {
-      presumptiveFromA,
+      presumptiveFromA: presumptiveFromA / lowDaysFactor,
       aAGI,
       bAGI,
       numChildren: inputs.numChildren,
@@ -134,7 +146,7 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
   );
   const ssrApplied = ssr.applied;
   const ssrNote = ssr.note;
-  const presumptiveAfterSsr = ssr.presumptiveAfterAdjustment;
+  const presumptiveAfterSsr = ssr.presumptiveAfterAdjustment * lowDaysFactor;
   const ssrCollapsedToZero = ssr.collapsedToZero;
   const ssrObligorIsA = ssr.obligorIsA;
 
@@ -354,9 +366,12 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
       "The paying parent's only income is means-tested (SSI). It is excluded from gross income under Rule .04(3)(c)2, and the $100 minimum does not apply (Rule .04(12)(b)1), so the calculated order is $0.",
     );
   } else {
-    // Minimum $100 floor (Rule .04(12)) applies to the absolute presumptive amount,
-    // not to deviation-driven flows. We apply it to the headline presumptive only.
-    const absPresumptive = Math.abs(presumptiveAfterSsr);
+    // Minimum $100 floor (Rule .04(12)). The minimum is a minimum ORDER, so it
+    // is tested against the PCSO (Line 12), which already includes each parent's
+    // share of insurance, medical and child care. Discretionary deviations are
+    // left out of the test.
+    const pcsoFromA = presumptiveAfterSsr + addOnsTotalFromA;
+    const absPresumptive = Math.abs(pcsoFromA);
     const belowMinimum = absPresumptive > 0 && absPresumptive < MIN_SUPPORT_MONTHLY;
     // Rule .04(12)(b)3: no minimum when the parenting-time adjustment is what
     // brings the amount under $100. The adjustment credit is lost if the SSR
@@ -373,12 +388,12 @@ export function calculate(inputs: CalcInputs): CalcOutputs {
       );
     } else if (belowMinimum) {
       const adjust = MIN_SUPPORT_MONTHLY - absPresumptive;
-      allInMonthlyFromA += presumptiveAfterSsr > 0 ? adjust : -adjust;
+      allInMonthlyFromA += pcsoFromA > 0 ? adjust : -adjust;
       minimumOrderApplied = true;
       warnings.push(
         `Minimum support floor of $${MIN_SUPPORT_MONTHLY}/month applied per Rule .04(12).`,
       );
-    } else if (ssrCollapsedToZero) {
+    } else if (ssrCollapsedToZero && absPresumptive === 0) {
       // SSR drove the obligor's pro-rata BCSO to $0. The .04(12) $100 floor
       // still applies because none of the (b) exceptions is triggered. The
       // floor flows ARP→PRP (i.e., from the original obligor).

@@ -281,7 +281,9 @@ describe("Sole / near-sole custody (TN)", () => {
   // DHS Worksheet Guide agree that the $100 minimum applies when SSR collapses
   // the obligor's pro-rata BCSO to $0. None of the .04(12)(b) exceptions
   // (SSI-only income, federal benefit, PTA-driven reduction) is triggered.
-  it("low-income obligor at 0 days still respects the $100 minimum floor", () => {
+  // At 0 days the 69-day increase then goes on top of the lesser share, per
+  // Rule .04(7)(i)2 and Lines 5a and 5b.
+  it("low-income obligor at 0 days pays the lesser share plus the 69-day increase", () => {
     const out = calculate({
       ...defaultInputs(),
       parentAGrossMonthly: 500,
@@ -291,9 +293,12 @@ describe("Sole / near-sole custody (TN)", () => {
       parentADays: 0,
       parentBDays: 365,
     });
-    // The shaded schedule cell is itself $100 at this income.
-    expect(out.ssrApplied).toBe(true);
-    expect(out.allInMonthly).toBe(100);
+    // The plain share (one ninth of the BCSO) is under the $100 shaded cell.
+    const share = lookupBcso(4500, 1).bcso / 9;
+    expect(share).toBeLessThan(100);
+    expect(out.ssrApplied).toBe(false);
+    expect(out.netPresumptiveSupport).toBe(Math.round(share * (1 + 69 / 365)));
+    expect(out.allInMonthly).toBe(Math.max(100, Math.round(share * (1 + 69 / 365))));
     expect(out.allInDirection).toBe("parent_a_to_b");
   });
 });
@@ -355,5 +360,42 @@ describe("TN rule check, December 29, 2026", () => {
     });
     expect(out.ssrApplied).toBe(true);
     expect(out.netPresumptiveSupport).toBe(162);
+  });
+
+  it("Rule .04(3)(a)5(i): a child's benefit counts as that parent's income, then comes off", () => {
+    const base = {
+      parentAGrossMonthly: 2000,
+      parentBGrossMonthly: 3000,
+      arpForStandard: "parent_b" as const,
+    };
+    const out = run({ ...base, parentBFederalBenefit: 300 });
+    const same = run({ ...base, parentBGrossMonthly: 3300 });
+    expect(out.parentBAGI).toBe(3300);
+    expect(out.netPresumptiveSupport).toBe(same.netPresumptiveSupport);
+    expect(out.allInMonthly).toBe(same.allInMonthly - 300);
+  });
+
+  it("Rule .04(7)(i)2: at 68 days or fewer the increase also goes on the reserve share", () => {
+    const base = { parentAGrossMonthly: 1100, parentBGrossMonthly: 4000, numChildren: 2 };
+    const out = run({ ...base, parentingType: "custom", parentADays: 0, parentBDays: 365 });
+    expect(out.ssrApplied).toBe(true);
+    // Shaded cell is $162 (tested above); 162 x (1 + 69/365).
+    expect(out.netPresumptiveSupport).toBe(193);
+  });
+
+  it("Rule .04(12)(a) and Line 15: the $100 minimum is tested on the whole order", () => {
+    const base = {
+      parentAGrossMonthly: 300,
+      parentBGrossMonthly: 9000,
+      arpForStandard: "parent_a" as const,
+    };
+    const plain = run(base);
+    expect(plain.minimumOrderApplied).toBe(true);
+    // Parent B pays $3,000 child care, so Parent A's order is already over $100.
+    const out = run({ ...base, childcareMonthly: 3000, childcarePaidBy: "parent_b" });
+    expect(out.minimumOrderApplied).toBe(false);
+    expect(
+      Math.abs(out.allInMonthly - (out.netPresumptiveSupport + out.addOnsTotalFromA)),
+    ).toBeLessThanOrEqual(1);
   });
 });
