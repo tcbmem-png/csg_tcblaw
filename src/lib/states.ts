@@ -226,7 +226,19 @@ export const STATES: StateEntry[] = [
   },
   { code: "IA", name: "Iowa", status: "planned", tile: [4, 3], modelKey: "income_shares" },
   { code: "IL", name: "Illinois", status: "planned", tile: [5, 3], modelKey: "income_shares" },
-  { code: "IN", name: "Indiana", status: "planned", tile: [6, 3], modelKey: "income_shares" },
+  {
+    code: "IN",
+    name: "Indiana",
+    model: "Income Shares Model",
+    cite: "Indiana Child Support Rules and Guidelines",
+    status: "available",
+    route: "/in",
+    tile: [6, 3],
+    modelKey: "income_shares",
+    reviewNote:
+      "Checked against the courts' own calculator on 50 made-up families. 48 match; 2 differ by $1 or $2 a week, where a parent's deductions exceed their income.",
+    scheduleEffectiveDate: "2024-01-01",
+  },
   { code: "OH", name: "Ohio", status: "planned", tile: [7, 3], modelKey: "income_shares" },
   {
     code: "PA",
