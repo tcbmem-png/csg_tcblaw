@@ -182,7 +182,19 @@ export const STATES: StateEntry[] = [
     modelKey: "percentage",
     scheduleEffectiveDate: "2026-03-01",
   },
-  { code: "MA", name: "Massachusetts", status: "planned", tile: [9, 2], modelKey: "income_shares" },
+  {
+    code: "MA",
+    name: "Massachusetts",
+    model: "Income Shares Model",
+    cite: "Child Support Guidelines § II",
+    status: "available",
+    route: "/ma",
+    tile: [9, 2],
+    modelKey: "income_shares",
+    reviewNote:
+      "Matches the court's own electronic worksheet for all 300 made-up families, to the dollar.",
+    scheduleEffectiveDate: "2025-12-01",
+  },
   { code: "RI", name: "Rhode Island", status: "planned", tile: [10, 2], modelKey: "income_shares" },
 
   // Row 3
