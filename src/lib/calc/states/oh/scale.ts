@@ -9,7 +9,11 @@ export const OH_BRACKETS = [
   121158.48, 133213.56, 145268.76, 161342.28, 177417.24, 193489.32, 219296.76, 258292.92,
 ];
 
-/** By bracket, for one to six children: percent of the bracket's start / percent of the rest. */
+/**
+ * By bracket, for one to six children: percent of the bracket's start / percent of the rest. The statute's figures but
+ * for one: 8.108 (three children, from $133,213.56) is what the adopted schedule prints (JFS 07767, Rev. 6/2023). The
+ * statute says 8.018.
+ */
 export const OH_RATES: [number, number][][] = `
 19.193/19.193 29.209/29.209 35.410/35.410 39.553/39.553 43.508/43.508 47.293/47.293
 19.193/16.047 29.209/24.327 35.410/29.128 39.553/32.536 43.508/35.790 47.293/38.904

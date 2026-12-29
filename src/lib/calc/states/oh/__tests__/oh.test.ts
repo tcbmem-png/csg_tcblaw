@@ -4,6 +4,7 @@ import {
   calculateOh,
   ohBasic,
   ohCareCredit,
+  ohCareCreditOld,
   ohRow,
   ohShaded,
   type OhAge,
@@ -51,6 +52,8 @@ describe("Ohio, against the state's calculator, December 29, 2026", () => {
       ninety: n[9] === 1,
       derivative: n[10],
       care,
+      // The state's calculator uses the federal credit rates before 2026.
+      oldCredits: true,
     };
     const r = calculateOh(family);
     const got = [
@@ -101,10 +104,18 @@ describe("Ohio schedule", () => {
     );
   });
   it("figures child care credits as the state's calculator does", () => {
-    expect(ohCareCredit(14000, 5000, 1)).toBe(2100);
-    expect(ohCareCredit(20000, 6000, 2)).toBe(2400);
-    expect(ohCareCredit(39000, 4000, 1)).toBe(825);
-    expect(ohCareCredit(43000, 3000, 1)).toBe(600);
+    expect(ohCareCreditOld(14000, 5000, 1)).toBe(2100);
+    expect(ohCareCreditOld(20000, 6000, 2)).toBe(2400);
+    expect(ohCareCreditOld(39000, 4000, 1)).toBe(825);
+    expect(ohCareCreditOld(43000, 3000, 1)).toBe(600);
+  });
+  it("uses the current federal rates (26 U.S.C. § 21(a)(2)) and Ohio's part (R.C. 5747.054)", () => {
+    expect(ohCareCredit(15000, 3000, 1)).toBe(3000); // 50%, doubled
+    expect(ohCareCredit(15001, 3000, 1)).toBe(2940); // 49%, doubled
+    expect(ohCareCredit(31000, 5000, 1)).toBe(1575); // 42% of $3,000, and a quarter
+    expect(ohCareCredit(60000, 9000, 2)).toBe(2100); // 35%
+    expect(ohCareCredit(75001, 9000, 2)).toBe(2040); // 34%
+    expect(ohCareCredit(200000, 9000, 2)).toBe(1200); // 20%
   });
   it("lets a parent type their own credits, and stops above $336,000", () => {
     const base: OhInputs = {
@@ -115,7 +126,9 @@ describe("Ohio schedule", () => {
       ninety: false,
       care: [{ age: "infant", b: 5000 }],
     };
-    expect(calculateOh(base).annual).toBe(12538.51);
+    expect(calculateOh({ ...base, oldCredits: true }).annual).toBe(12538.51);
+    // $5,000 less $1,575, half of it.
+    expect(calculateOh(base).annual).toBe(12238.51);
     expect(calculateOh({ ...base, credits: 0 }).annual).toBe(13026.01);
     expect(calculateOh({ ...base, a: { gross: 336001 }, b: {} }).overTop).toBe(true);
   });

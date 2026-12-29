@@ -31,7 +31,7 @@ export const OH_GUIDE: StateGuide = {
     },
     {
       title: "Child care",
-      cite: "R.C. 3119.05; Worksheet, line 21",
+      cite: "R.C. 3119.05(P); Worksheet, line 21",
       body: "Work-related care for children through 12, up to a yearly limit for each age, less tax credits. Each parent carries their share. A paying parent in the shaded area carries half at most.",
     },
     {
@@ -79,9 +79,9 @@ export const OH_GUIDE: StateGuide = {
   ],
   sources: [
     "R.C. 3119.021, OAC 5101:12-1-17 and the state's guideline manual (JFS 07766) were read on December 29, 2026.",
-    "The schedule is rebuilt from the percentages in R.C. 3119.021 and checked against the state's calculator at 600 rows. For three children between about $166,000 and $181,000 together, the state's calculator is $11 to $13 a year above the statute's percentage (8.108% against 8.018%). This page follows the calculator.",
-    "We ran 54 made-up families through the state's calculator that day, with one to seven children. Every line matched to the cent.",
-    "Child care tax credits follow the state's calculator, which uses older federal rates. Federal credits went up for 2026. You can type your own.",
+    "The schedule is the one the state adopted by rule (JFS 07767, Rev. 6/2023), which R.C. 3119.021(A) tells courts to use. It is rebuilt from the statute's percentages and checked at 600 rows. For three children between about $166,000 and $181,000 together, the adopted schedule prints amounts $11 to $13 a year above the statute's own percentage (8.018%). This page uses the adopted schedule.",
+    "We ran 54 made-up families through the state's calculator that day, with one to seven children. Every line matched to the cent, on the credit rates that calculator uses.",
+    "Child care tax credits use the federal rates in force from 2026 (26 U.S.C. § 21) and Ohio's credit (R.C. 5747.054), for one filer. The state's calculator still uses the older federal rates. When child care counts, the page shows both results.",
   ],
   limits: [
     "Split parenting, where each parent has at least one of the children (JFS 07769)",

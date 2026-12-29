@@ -45,8 +45,10 @@ export interface OhInputs {
   /** Benefits the children get through the paying parent, such as Social Security. */
   derivative?: number;
   care?: OhCare[];
-  /** Child care tax credits, both parents together. Left out, they are worked out the way the state's calculator does. */
+  /** Child care tax credits, both parents together. Left out, they are worked out under current law. */
   credits?: number;
+  /** Use the federal rates before 2026, as the state's calculator does. */
+  oldCredits?: boolean;
 }
 
 const pos = (n: number | undefined) => Math.max(0, n ?? 0);
@@ -88,12 +90,23 @@ const LAST_SHADED = [1, 2, 3, 4, 5, 6].map((n) => {
 export const ohShaded = (income: number, children: number) =>
   income <= LAST_SHADED[(children > 6 ? 3 : children) - 1];
 
-/** Child care credits as the state's calculator figures them: 35% down to 20% of up to $3,000, or $6,000 for two or
- * more children, and Ohio's credit of all of it under $20,000 or a quarter under $40,000. */
+const upTo = (paid: number, children: number) => Math.min(paid, children > 1 ? 6000 : 3000);
+/** R.C. 5747.054: all of the federal credit under $20,000, a quarter under $40,000. */
+const withOhio = (federal: number, gross: number) =>
+  cents(federal * (gross < 20000 ? 2 : gross < 40000 ? 1.25 : 1));
+
+/** Child care credits under current law. 26 U.S.C. § 21(a)(2), tax years from 2026: 50%, down to 35% from $15,000 and
+ * to 20% from $75,000 (one filer). Not limited here to the tax a parent owes. */
 export function ohCareCredit(gross: number, paid: number, children: number): number {
+  const steps = (from: number) => Math.max(0, Math.ceil((gross - from) / 2000));
+  const rate = Math.max(20, Math.max(35, 50 - steps(15000)) - steps(75000));
+  return withOhio((upTo(paid, children) * rate) / 100, gross);
+}
+
+/** The same credits as the state's calculator figures them, on the federal rates before 2026: 35% down to 20%. */
+export function ohCareCreditOld(gross: number, paid: number, children: number): number {
   const rate = gross < 15000 ? 35 : Math.max(20, 34 - Math.floor((gross - 15000) / 2000));
-  const federal = (Math.min(paid, children > 1 ? 6000 : 3000) * rate) / 100;
-  return cents(federal * (gross < 20000 ? 2 : gross < 40000 ? 1.25 : 1));
+  return withOhio((upTo(paid, children) * rate) / 100, gross);
 }
 
 function parent(p: OhParent, children: number) {
@@ -128,7 +141,11 @@ export function calculateOh(i: OhInputs) {
   );
   const paid = (k: "a" | "b") => cents(care.reduce((t, c) => t + pos(c[k]), 0));
   const credit = (k: "a" | "b") =>
-    ohCareCredit(pos(i[k].gross), paid(k), care.filter((c) => pos(c[k]) > 0).length);
+    (i.oldCredits ? ohCareCreditOld : ohCareCredit)(
+      pos(i[k].gross),
+      paid(k),
+      care.filter((c) => pos(c[k]) > 0).length,
+    );
   const credits = i.credits === undefined ? cents(credit("a") + credit("b")) : pos(i.credits);
   const careShare = cents(
     (pos(allowed - credits) * (shaded ? Math.min(50, percent) : percent)) / 100,
