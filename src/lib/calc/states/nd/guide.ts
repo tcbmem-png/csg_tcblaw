@@ -39,7 +39,7 @@ export const ND_GUIDE: StateGuide = {
     {
       title: "More than 100 overnights",
       cite: `${S}08.1`,
-      body: "When a court order gives the paying parent more than 100 overnights a year, each child's share is reduced. Multiply the overnights by 0.32, subtract from 365, and divide by 365. That is the part still owed.",
+      body: "When a court order gives the paying parent more than 100 overnights a year, each child's share is reduced. Multiply the overnights by 0.32, subtract from 365, and divide by 365. That is the part still owed. The rule does not say how to round, so this follows the state's spreadsheet.",
     },
     {
       title: "Equal time, or some children with each",
@@ -87,15 +87,14 @@ export const ND_GUIDE: StateGuide = {
   sources: [
     "The rules and the schedule come from chapter 75-02-04.1 on the North Dakota Legislature's site, read on December 29, 2026. The chapter was last changed July 1, 2023, and the schedule January 1, 2019.",
     "An automated test checks the schedule's 243 rows for copying mistakes.",
-    "Taxes use 2027 figures: Rev. Proc. 2026-35 and the 2027 Social Security wage base of $192,300. The rule calls for the most recent year the IRS has published.",
-    "The state offers a spreadsheet calculator. We have not compared the two yet. The test cases are worked by hand from the rule.",
+    "Taxes use the 2026 tax table for a single person (IRS Publication 1040) and the 2026 Social Security wage base of $184,500. The rule calls for the most recent table the IRS has published.",
+    "We compared the math with the state's spreadsheet calculator that day, formula by formula. The schedule is identical, and so is the rounding. Its copy still had 2025 taxes, so its net income can differ by a few dollars until the state updates it.",
   ],
   limits: [
     "Which income a court would assign to a parent who could earn more",
     "Adjustments to business income (§ 75-02-04.1-05)",
     "Children in foster care or with a guardian (§ 75-02-04.1-11)",
     "Different overnight schedules for different children",
-    "The extra 0.9 percent Medicare tax on high wages",
     "The reasons a court may depart from the schedule (§ 75-02-04.1-09)",
   ],
 };

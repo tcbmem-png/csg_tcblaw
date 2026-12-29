@@ -111,9 +111,7 @@ export const STATES: StateEntry[] = [
     route: "/nd",
     tile: [3, 2],
     modelKey: "percentage",
-    reviewStatus: "under_review",
-    reviewNote:
-      "The schedule and rules come straight from the North Dakota Administrative Code. The state offers a spreadsheet calculator, and we have not compared the two yet.",
+    reviewNote: "Checked against the formulas in the state's spreadsheet calculator.",
     scheduleEffectiveDate: "2023-07-01",
   },
   { code: "MN", name: "Minnesota", status: "planned", tile: [4, 2], modelKey: "income_shares" },
