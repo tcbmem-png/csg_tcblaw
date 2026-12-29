@@ -347,7 +347,18 @@ export const STATES: StateEntry[] = [
     reviewNote: "Checked against the state's own calculator on 56 made-up families.",
     scheduleEffectiveDate: "2022-07-01",
   },
-  { code: "DE", name: "Delaware", status: "planned", tile: [9, 4], modelKey: "melson" },
+  {
+    code: "DE",
+    name: "Delaware",
+    model: "Melson Formula",
+    cite: "Del. Fam. Ct. Civ. R. 500 to 510",
+    status: "available",
+    route: "/de",
+    tile: [9, 4],
+    modelKey: "melson",
+    reviewNote: "Checked against the Family Court's own spreadsheet on 80 made-up families.",
+    scheduleEffectiveDate: "2026-02-01",
+  },
 
   // Row 5
   {
