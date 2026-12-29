@@ -78,6 +78,16 @@ export interface TxOutputs {
   total: number;
 }
 
+/** A year's federal income tax for a single filer, on taxable income. */
+export function singleFederalTax(taxable: number): number {
+  let tax = 0;
+  TX_TAX.brackets.forEach(([from, rate], i) => {
+    const to = TX_TAX.brackets[i + 1]?.[0] ?? Infinity;
+    if (taxable > from) tax += (Math.min(taxable, to) - from) * rate;
+  });
+  return tax;
+}
+
 export function txTaxes(income: number, selfEmployed: boolean, otherIncome = 0) {
   const base = TX_TAX.socialSecurityWageBase / 12;
   const earned = selfEmployed ? income * 0.9235 : income;
@@ -89,12 +99,7 @@ export function txTaxes(income: number, selfEmployed: boolean, otherIncome = 0) 
       (selfEmployed ? (socialSecurity + medicare) * 6 : 0) -
       TX_TAX.standardDeduction,
   );
-  let tax = 0;
-  TX_TAX.brackets.forEach(([from, rate], i) => {
-    const to = TX_TAX.brackets[i + 1]?.[0] ?? Infinity;
-    if (taxable > from) tax += (Math.min(taxable, to) - from) * rate;
-  });
-  return { socialSecurity, medicare, federalIncomeTax: cents(tax / 12) };
+  return { socialSecurity, medicare, federalIncomeTax: cents(singleFederalTax(taxable) / 12) };
 }
 
 const onePercent = (low: boolean, n: number) => (low ? 10 : 15) + 5 * Math.min(5, Math.max(1, n));
