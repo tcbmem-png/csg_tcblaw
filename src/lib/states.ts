@@ -302,7 +302,19 @@ export const STATES: StateEntry[] = [
     reviewNote: "Checked against the state's own estimator on 46 made-up families.",
     scheduleEffectiveDate: "2026-01-01",
   },
-  { code: "NJ", name: "New Jersey", status: "planned", tile: [9, 3], modelKey: "income_shares" },
+  {
+    code: "NJ",
+    name: "New Jersey",
+    model: "Income Shares Model",
+    cite: "Rule 5:6A, App. IX",
+    status: "available",
+    route: "/nj",
+    tile: [9, 3],
+    modelKey: "income_shares",
+    reviewNote:
+      "Checked against the state's QuickCalc on 299 made-up families. All but 9 are within $2 when the schedule is read its way.",
+    scheduleEffectiveDate: "2026-06-01",
+  },
   { code: "CT", name: "Connecticut", status: "planned", tile: [10, 3], modelKey: "income_shares" },
 
   // Row 4
