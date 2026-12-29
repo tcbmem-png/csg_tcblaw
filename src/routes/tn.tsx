@@ -120,7 +120,7 @@ function TNCalculatorPage() {
             statutory presumptive cap analysis under § 36-5-101(e)(1)(B),
             and any add-ons or deviations you specify. Every computed line
             shows the rule that authorizes it. The worksheet downloads in
-            two formats: AOC-format for chancery filing and an annotated
+            two formats: the state's own layout and an annotated
             version for mediation and analysis. Free, no signup.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
@@ -184,8 +184,8 @@ function TNCalculatorPage() {
                 className="mb-4"
               />
               {/* On-screen annotated worksheet. Both PDFs are generated
-                  directly by the renderers in src/lib/pdf/ — the AOC PDF
-                  is a true replica of the State of Tennessee form, while
+                  in the browser. The state-format PDF follows the layout
+                  in Rule 1240-02-04-.08(4), while
                   the annotated PDF mirrors what's shown here. */}
               <OfficialWorksheet
                 inputs={inputs}
