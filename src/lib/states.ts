@@ -100,7 +100,20 @@ export const STATES: StateEntry[] = [
     modelKey: "income_shares",
     scheduleEffectiveDate: "2026-01-01",
   },
-  { code: "ID", name: "Idaho", status: "planned", tile: [1, 2], modelKey: "income_shares" },
+  {
+    code: "ID",
+    name: "Idaho",
+    model: "Income Shares Model",
+    cite: "Idaho R. Fam. Law P. 120",
+    status: "available",
+    route: "/id",
+    tile: [1, 2],
+    modelKey: "income_shares",
+    reviewStatus: "under_review",
+    reviewNote:
+      "The percentages come straight from the Idaho court rule, and the rule's own examples come out the same. We have not found an official online calculator to compare.",
+    scheduleEffectiveDate: "2026-11-16",
+  },
   { code: "MT", name: "Montana", status: "planned", tile: [2, 2], modelKey: "melson" },
   {
     code: "ND",
