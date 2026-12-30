@@ -22,7 +22,7 @@ function Preview() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2 bg-ink px-5 py-2 text-sm text-background">
-        <span>Preview. Made-up family. Not checked by an attorney.</span>
+        <span>Preview. Made-up family.</span>
         <button type="button" className="min-h-9 underline" onClick={() => setBlank(!blank)}>
           {blank ? "Fill in the made-up family" : "Start blank"}
         </button>

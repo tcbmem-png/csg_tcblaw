@@ -771,6 +771,9 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           ))}
         </ol>
       </nav>
+      <p className="mb-6 border-l-2 border-primary pl-3 text-sm text-ink">
+        No Tennessee attorney or court clerk has checked these papers.
+      </p>
 
       {screens[step]}
 

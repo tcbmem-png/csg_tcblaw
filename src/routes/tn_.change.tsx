@@ -12,7 +12,7 @@ export const Route = createFileRoute("/tn_/change")({
       {
         name: "description",
         content:
-          "Turns a Tennessee child support calculation into the state's petition, affidavit and worksheet, filled in on your own device.",
+          "Turns a Tennessee child support calculation into filled-in papers to change an order in Davidson or Rutherford County, made on your own device. Not checked by a Tennessee attorney or clerk.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -30,7 +30,10 @@ function Page() {
     <div className="mx-auto max-w-xl px-6 py-16 text-center">
       <FileText aria-hidden className="mx-auto size-10 text-primary" />
       <h1 className="mt-4 font-serif text-3xl text-ink">Papers to change an order</h1>
-      <p className="mt-3 text-muted-foreground">They start from a calculation.</p>
+      <p className="mt-3 text-muted-foreground">
+        They start from a calculation, and cover Davidson and Rutherford counties. No Tennessee
+        attorney or court clerk has checked them.
+      </p>
       <Link
         to="/tn"
         className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-md bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90"
