@@ -37,6 +37,13 @@ describe("the state's own PDF worksheet", () => {
     expect(t[1]).toContain("Line 6a, 92 days or more: takes off $");
     expect(t[2]).toContain("Supporting Worksheet, Current Lines");
   });
+  it("does not promise steps when there are none", async () => {
+    const calc = { ...p.calc, parentADays: 285, parentBDays: 80 };
+    expect(missingSteps(worksheetLines(calc))).toEqual([]);
+    const t = await pages(await build({ ...p, calc }));
+    expect(t[1]).toContain("The attached worksheet has that rule's lines.");
+    expect(t[1]).not.toContain("Steps with no line");
+  });
   it("leaves Rutherford with the current lines alone", async () => {
     expect((await pages(await build({ ...samplePapers(), county: "Rutherford" }))).length).toBe(2);
   });

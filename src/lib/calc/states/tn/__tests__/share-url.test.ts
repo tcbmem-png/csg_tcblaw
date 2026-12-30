@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultInputs } from "@/lib/calc/calc";
-import { defaultCaption, encodeShare, readShareUrl, shareUrl } from "../share";
+import { defaultCaption, encodeShare, plainUrl, readShareUrl, shareUrl } from "../share";
 
 const inputs = { ...defaultInputs(), parentAGrossMonthly: 4100 };
 const caption = {
@@ -23,5 +23,11 @@ describe("the Tennessee share link", () => {
   it("ignores an ordinary # and a damaged link", () => {
     expect(readShareUrl(`${page}#top`)).toBeNull();
     expect(readShareUrl(`${page}#s=abc`)).toBeNull();
+  });
+  it("leaves nothing in the address after a link is opened", () => {
+    expect(plainUrl(shareUrl(page, inputs, caption))).toBe(page);
+    expect(plainUrl(`${page}?ref=x&s=${encodeShare(inputs, caption)}`)).toBe(`${page}?ref=x`);
+    expect(plainUrl(`${page}#s=abc`)).toBe(page);
+    expect(plainUrl(`${page}#top`)).toBe(`${page}#top`);
   });
 });
