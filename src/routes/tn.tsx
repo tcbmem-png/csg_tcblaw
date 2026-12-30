@@ -13,13 +13,10 @@ import { CaseCaptionForm } from "@/components/calculator/case-caption";
 import { ComparisonAppendix } from "@/components/calculator/comparison-appendix";
 import { PartiesPlanChildren } from "@/components/calculator/parties-plan-children";
 import { NarrativeOverridePanel } from "@/components/calculator/narrative-override";
-import {
-  defaultCaption,
-  readShareUrl,
-  shareUrl,
-  type CaseCaption,
-} from "@/lib/calc/share";
+import { defaultCaption, readShareUrl, shareUrl, type CaseCaption } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
+import { FileText } from "lucide-react";
+import { sendToPapers } from "@/lib/papers/tn/handoff";
 
 export const Route = createFileRoute("/tn")({
   head: () => ({
@@ -91,9 +88,12 @@ function TNCalculatorPage() {
     const excess = Math.round(outputs.pcsoExcessOverCap);
     const stub = `Presumptive PCSO exceeds the statutory maximum for ${n} ${n === 1 ? "child" : "children"} by $${excess.toLocaleString("en-US")}/mo (Tenn. Code Ann. § 36-5-101(e)(1)(B)). Deviation supported by: ____`;
     setCaption({ ...caption, narrativeOverride: stub });
-  }, [outputs.pcsoExceedsStatutoryMax, outputs.pcsoExcessOverCap, inputs.numChildren, caption.narrativeOverride]);
-
-
+  }, [
+    outputs.pcsoExceedsStatutoryMax,
+    outputs.pcsoExcessOverCap,
+    inputs.numChildren,
+    caption.narrativeOverride,
+  ]);
 
   return (
     <div>
@@ -116,22 +116,26 @@ function TNCalculatorPage() {
           </p>
           <h1 className="mt-3 font-serif text-3xl text-ink">Calculator</h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/80">
-            Enter both parents' monthly gross incomes, the number of
-            children, and the parenting schedule. The calculator applies the
-            BCSO schedule, the above-cap formula where it engages, the
-            statutory presumptive cap analysis under § 36-5-101(e)(1)(B),
-            and any add-ons or deviations you specify. Every computed line
-            shows the rule that authorizes it. The worksheet downloads in
-            two formats: the state's own layout and an annotated
+            Enter both parents' monthly gross incomes, the number of children, and the parenting
+            schedule. The calculator applies the BCSO schedule, the above-cap formula where it
+            engages, the statutory presumptive cap analysis under § 36-5-101(e)(1)(B), and any
+            add-ons or deviations you specify. Every computed line shows the rule that authorizes
+            it. The worksheet downloads in two formats: the state's own layout and an annotated
             version for mediation and analysis. Free, no signup.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
             Schedule effective {outputs.scheduleEffectiveDate}.{" "}
-            <Link to="/tn/how-it-works" className="underline decoration-rule underline-offset-2 hover:text-primary">
+            <Link
+              to="/tn/how-it-works"
+              className="underline decoration-rule underline-offset-2 hover:text-primary"
+            >
               How it works
             </Link>
             {" · "}
-            <Link to="/tn/about" className="underline decoration-rule underline-offset-2 hover:text-primary">
+            <Link
+              to="/tn/about"
+              className="underline decoration-rule underline-offset-2 hover:text-primary"
+            >
               About this calculator
             </Link>
           </p>
@@ -144,16 +148,10 @@ function TNCalculatorPage() {
             <TabBtn active={tab === "inputs"} onClick={() => setTab("inputs")}>
               Inputs
             </TabBtn>
-            <TabBtn
-              active={tab === "comparison"}
-              onClick={() => setTab("comparison")}
-            >
+            <TabBtn active={tab === "comparison"} onClick={() => setTab("comparison")}>
               Imputed vs Actual
             </TabBtn>
-            <TabBtn
-              active={tab === "worksheet"}
-              onClick={() => setTab("worksheet")}
-            >
+            <TabBtn active={tab === "worksheet"} onClick={() => setTab("worksheet")}>
               Worksheet
             </TabBtn>
           </div>
@@ -169,11 +167,7 @@ function TNCalculatorPage() {
               />
               <IncomeHelperPanel inputs={inputs} setInputs={setInputs} />
               <CalculatorInputs inputs={inputs} setInputs={setInputs} />
-              <NarrativeOverridePanel
-                inputs={inputs}
-                caption={caption}
-                setCaption={setCaption}
-              />
+              <NarrativeOverridePanel inputs={inputs} caption={caption} setCaption={setCaption} />
             </>
           )}
           {tab === "comparison" && <ComparisonView inputs={inputs} />}
@@ -189,11 +183,7 @@ function TNCalculatorPage() {
                   in the browser. The state-format PDF follows the layout
                   in Rule 1240-02-04-.08(4), while
                   the annotated PDF mirrors what's shown here. */}
-              <OfficialWorksheet
-                inputs={inputs}
-                outputs={outputs}
-                caption={caption}
-              />
+              <OfficialWorksheet inputs={inputs} outputs={outputs} caption={caption} />
               <IncomeMethodologyAppendix inputs={inputs} />
               <ComparisonAppendix inputs={inputs} caption={caption} />
             </>
@@ -208,6 +198,22 @@ function TNCalculatorPage() {
             onViewWorksheet={() => setTab("worksheet")}
             onViewComparison={() => setTab("comparison")}
           />
+          {outputs.errors.length === 0 && (
+            <Link
+              to="/tn/change"
+              onClick={() => sendToPapers(inputs, caption)}
+              className="mt-4 flex min-h-12 items-center gap-3 rounded-lg border border-rule bg-card p-4 text-sm text-ink shadow-sm transition-colors hover:border-primary"
+            >
+              <FileText aria-hidden className="size-6 shrink-0 text-primary" />
+              <span>
+                Already have an order?
+                <span className="block font-medium text-primary">Papers to change it →</span>
+                <span className="block text-xs text-muted-foreground">
+                  Davidson and Rutherford counties
+                </span>
+              </span>
+            </Link>
+          )}
         </aside>
       </div>
     </div>
