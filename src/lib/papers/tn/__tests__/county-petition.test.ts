@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { ask, asFiled, countyAnswers, countyForm } from "../county-petition";
+import { DOCS, docsFor } from "../documents";
 import { samplePapers } from "../sample";
+import { pages } from "./pdf-text";
 
 const p = samplePapers();
 const chris = { me: "b" as const, myName: "Chris Example", theirName: "Dana Example" };
@@ -46,5 +48,46 @@ describe("what it asks for", () => {
     const t = JSON.stringify(countyAnswers({ ...p, withholdAddress: true }));
     expect(t).not.toContain("100 Sample Street");
     expect(t).not.toContain("555-0100");
+  });
+});
+
+describe("the clerk's own pages, filled in", () => {
+  const petition = (q: typeof p) => DOCS[0].build(q).then(pages);
+  const rutherford = { ...p, county: "Rutherford" };
+  it("files Davidson's intake sheet and petition, with the reasons attached", async () => {
+    const t = await petition(p);
+    expect(t).toHaveLength(5);
+    expect(t[1]).toContain("Avery Example05/02/2016");
+    expect(t[2]).toContain("CircuitMarch 14, 2023");
+    expect(t[4]).toContain("Paragraph 8, what changed");
+    expect(docsFor(p).map((d) => d.key)).not.toContain("notice");
+  });
+  it("uses Rutherford's form for the side that files", async () => {
+    const paid = await petition(rutherford);
+    expect(paid[1]).toContain("See attached page");
+    expect(paid[3]).toContain("Paragraph 11(d)");
+    const pays = await petition({
+      ...rutherford,
+      ...chris,
+      orderAmount: 2000,
+      reasons: ["my_income"],
+    });
+    expect(pays).toHaveLength(3);
+    expect(pays[1]).toContain("The Petitioner's gross income has changed");
+    expect(docsFor(rutherford).map((d) => d.key)).toContain("notice");
+  });
+  it("puts a fourth child on the attached page", async () => {
+    const four = Array.from({ length: 4 }, (_, i) => ({ name: `Child ${i}`, dob: "2016-05-02" }));
+    for (const q of [p, rutherford]) {
+      const t = await petition({ ...q, children: four });
+      expect(t[t.length - 1]).toContain("Child 2, born 05/02/2016");
+      expect(t[t.length - 1]).toContain("Child 3, born 05/02/2016");
+    }
+  });
+  it("asks for no costs and prints no Social Security number", async () => {
+    for (const q of [p, rutherford]) {
+      const t = (await petition(q)).join(" ");
+      expect(t).not.toMatch(/costs of this cause|\d{3}-\d{2}-\d{4}/);
+    }
   });
 });

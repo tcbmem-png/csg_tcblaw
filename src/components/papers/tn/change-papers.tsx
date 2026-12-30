@@ -31,6 +31,7 @@ import {
   type Role,
   type Side,
 } from "@/lib/papers/tn/packet";
+import { countyForm } from "@/lib/papers/tn/county-petition";
 import { COUNTY_NOTES, COVERED_COUNTIES, TN_COUNTIES } from "@/lib/papers/tn/counties";
 import type { DocKey } from "@/lib/papers/tn/documents";
 import type { PayPeriod } from "@/lib/papers/tn/variance";
@@ -110,6 +111,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
     { v: "a" as Side, t: label("a") },
     { v: "b" as Side, t: label("b") },
   ];
+  const form = countyForm(p);
   const covered = COVERED_COUNTIES.includes(p.county);
   const stopped =
     step === 2 &&
@@ -287,15 +289,6 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
     </Screen>,
 
     <Screen key="case" title="Copy these from your order">
-      <Pick<Role>
-        label="On the order, you are the"
-        value={p.myRole}
-        onChange={(myRole) => u({ myRole })}
-        options={[
-          { v: "Petitioner", t: "Petitioner / Plaintiff" },
-          { v: "Respondent", t: "Respondent / Defendant" },
-        ]}
-      />
       <div className="grid gap-5 sm:grid-cols-2">
         <Text label="Your full name" value={p.myName} onChange={(myName) => u({ myName })} />
         <Text
@@ -330,6 +323,17 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
         </Field>
         <Text label="Docket number" value={p.docket} onChange={(docket) => u({ docket })} />
       </div>
+      {covered && !form && (
+        <Pick<Role>
+          label="On the order, you are the"
+          value={p.myRole}
+          onChange={(myRole) => u({ myRole })}
+          options={[
+            { v: "Petitioner", t: "Petitioner / Plaintiff" },
+            { v: "Respondent", t: "Respondent / Defendant" },
+          ]}
+        />
+      )}
       {COUNTY_NOTES[p.county] && (
         <Note>
           {COUNTY_NOTES[p.county].text}{" "}
@@ -366,15 +370,17 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           <A href={OFFICES}>find an office</A>.
         </Stop>
       )}
-      <label className="flex min-h-11 items-center gap-3 text-sm text-ink">
-        <input
-          type="checkbox"
-          className="size-5 accent-primary"
-          checked={p.askCosts}
-          onChange={(e) => u({ askCosts: e.target.checked })}
-        />
-        Ask that the other parent pay the court costs
-      </label>
+      {!form && (
+        <label className="flex min-h-11 items-center gap-3 text-sm text-ink">
+          <input
+            type="checkbox"
+            className="size-5 accent-primary"
+            checked={p.askCosts}
+            onChange={(e) => u({ askCosts: e.target.checked })}
+          />
+          Ask that the other parent pay the court costs
+        </label>
+      )}
       <Drawer title="Everyone moved to another county?">
         <p>
           A case can move to the county where the children live. T.C.A. § 36-5-3003 sets how,
@@ -597,19 +603,21 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                 ["notice", "Hearing notice", CalendarDays],
                 ["sealed", "Sealed sheet", ShieldCheck],
               ] as const
-            ).map(([k, t, Icon]) => (
-              <button
-                key={k}
-                type="button"
-                disabled={!!busy}
-                onClick={() => make(k)}
-                aria-label={`Download the ${t.toLowerCase()}`}
-                className="flex min-h-24 flex-col sm:aspect-[4/5] justify-between rounded-md border border-input bg-card p-3 text-left text-sm text-ink shadow-sm hover:border-primary disabled:opacity-60"
-              >
-                <Icon aria-hidden className="size-6 text-muted-foreground" />
-                {t}
-              </button>
-            ))}
+            )
+              .filter(([k]) => k !== "notice" || form !== "davidson")
+              .map(([k, t, Icon]) => (
+                <button
+                  key={k}
+                  type="button"
+                  disabled={!!busy}
+                  onClick={() => make(k)}
+                  aria-label={`Download the ${t.toLowerCase()}`}
+                  className="flex min-h-24 flex-col sm:aspect-[4/5] justify-between rounded-md border border-input bg-card p-3 text-left text-sm text-ink shadow-sm hover:border-primary disabled:opacity-60"
+                >
+                  <Icon aria-hidden className="size-6 text-muted-foreground" />
+                  {t}
+                </button>
+              ))}
           </div>
           {failed && <Note>The file could not be made. Your answers are still here.</Note>}
           <ol className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-rule pt-6 sm:grid-cols-5">
@@ -635,17 +643,36 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           <div>
             <Drawer title="What is in the PDF">
               <p>
-                The petition, affidavit and hearing notice use the wording Tennessee sets in{" "}
-                <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet is our drawing of the
-                one in <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The state's own is an{" "}
-                <A href={STATE_SHEET}>Excel file</A>.
+                {form
+                  ? `The petition is ${form === "davidson" ? "the Davidson County Circuit Court Clerk's" : "Rutherford County's"} own form, with your answers typed on it. It calls the parent who files the Petitioner, so the other pages do too. Anything too long for its line is on an attached page. `
+                  : ""}
+                The {form ? "" : "petition, "}affidavit
+                {form === "davidson" ? " uses" : " and hearing notice use"} the wording Tennessee
+                sets in <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet is our
+                drawing of the one in <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The
+                state's own is an <A href={STATE_SHEET}>Excel file</A>.
               </p>
               <p>
                 The sealed sheet is ours. The state asks for names, birth dates, places of birth and
                 Social Security numbers in a separate envelope. The numbers are left blank to write
                 by hand. T.C.A. § 36-5-101(c)(2)(B).
               </p>
-              <p>The clerk fills in the hearing date and place.</p>
+              {form === "davidson" ? (
+                <p>
+                  A judge signs or denies a show cause order, which sets the hearing. The petition
+                  says there has been a "substantial and material change of circumstances," and that
+                  it is your first application for extraordinary process in this case. T.C.A. §
+                  29-1-107.
+                </p>
+              ) : (
+                <p>The clerk fills in the hearing date and place.</p>
+              )}
+              {form && form !== "davidson" && (
+                <p>
+                  The county's form says a copy of the order is attached. It also asks for both
+                  Social Security numbers. Those lines are left blank.
+                </p>
+              )}
               <p>Each page says that you prepared it with a free online form tool.</p>
             </Drawer>
             {(p.calc.parentAInhomeCredit > 0 ||

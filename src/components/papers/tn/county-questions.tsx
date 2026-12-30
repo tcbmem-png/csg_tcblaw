@@ -18,7 +18,6 @@ export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) =
   const text = (k: keyof CountyExtra, label: string) => (
     <Text label={label} value={x[k] as string} onChange={(v) => u({ [k]: v })} />
   );
-  const whose = iPay ? "Your" : "The other parent's";
   return (
     <section className="space-y-6 border-t border-rule pt-6">
       <div>
@@ -28,11 +27,11 @@ export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) =
         </p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        {text("myCounty", "County you live in")}
+        {text("myCounty", "Tennessee county you live in")}
         {text("relationship", "You are the children's (mother, father)")}
         {text("myEmployer", "Your employer")}
         {text("myEmployerAddress", "Your employer's address")}
-        {text("theirCounty", "County the other parent lives in")}
+        {text("theirCounty", "Tennessee county the other parent lives in")}
         {text("theirAddress", "The other parent's address")}
         {text("theirEmployer", "The other parent's employer")}
         {text("theirEmployerAddress", "Their employer's address")}
@@ -52,7 +51,7 @@ export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) =
       {rutherford && (
         <>
           <Pick
-            label={`${whose} other children under 18?`}
+            label={`${iPay ? "Do you" : "Does the other parent"} have other children under 18?`}
             value={x.others}
             options={YES_NO}
             onChange={(others) => u({ others })}

@@ -2,6 +2,8 @@ import { Paper, joinPdfs, M, W, type Run } from "./pdf-kit";
 import { mine, myDays, other, reasonText, results, type Papers } from "./packet";
 import { lineNotes, usd, worksheetPdf } from "./worksheet-pdf";
 import { parentingDays } from "./worksheet-lines";
+import { countyPetition } from "./county-fill";
+import { asFiled, countyForm } from "./county-petition";
 import { longDate, shortDate } from "./dates";
 
 /**
@@ -361,14 +363,30 @@ export function worksheet(p: Papers): Promise<Uint8Array> {
 }
 
 export type DocKey = "petition" | "affidavit" | "worksheet" | "notice" | "sealed";
-export const DOCS: { key: DocKey; name: string; build: (p: Papers) => Promise<Uint8Array> }[] = [
-  { key: "petition", name: "Petition", build: petition },
-  { key: "affidavit", name: "Affidavit", build: affidavit },
-  { key: "worksheet", name: "Worksheet", build: worksheet },
-  { key: "notice", name: "Notice of hearing", build: notice },
-  { key: "sealed", name: "Sealed sheet", build: sealedSheet },
+type Doc = { key: DocKey; name: string; build: (p: Papers) => Promise<Uint8Array> };
+const as =
+  (build: Doc["build"]): Doc["build"] =>
+  (p) =>
+    build(asFiled(p));
+
+/** The clerk's own petition where there is one, the state's wording where there is not. */
+export const DOCS: Doc[] = [
+  {
+    key: "petition",
+    name: "Petition",
+    build: (p) => (countyForm(p) ? countyPetition : petition)(p),
+  },
+  { key: "affidavit", name: "Affidavit", build: as(affidavit) },
+  { key: "worksheet", name: "Worksheet", build: as(worksheet) },
+  { key: "notice", name: "Notice of hearing", build: as(notice) },
+  { key: "sealed", name: "Sealed sheet", build: as(sealedSheet) },
 ];
 
+/** In Davidson Circuit Court a judge sets the hearing by a show cause order, so there is no notice to fill in. */
+export function docsFor(p: Papers): Doc[] {
+  return DOCS.filter((d) => d.key !== "notice" || countyForm(p) !== "davidson");
+}
+
 export async function wholePacket(p: Papers): Promise<Uint8Array> {
-  return joinPdfs(await Promise.all(DOCS.map((d) => d.build(p))));
+  return joinPdfs(await Promise.all(docsFor(p).map((d) => d.build(p))));
 }

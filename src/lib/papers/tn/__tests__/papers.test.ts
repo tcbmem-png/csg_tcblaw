@@ -52,30 +52,37 @@ describe("when the petition can be filled in", () => {
 
 describe("the papers", () => {
   const p = samplePapers();
+  // Davidson's other courts have no form of the clerk's here, so they get the state's wording.
+  const state: Papers = { ...p, court: "Chancery" };
   it("petition swears to the variance only when it is met", async () => {
-    const yes = await text(await doc("petition", p));
+    const yes = await text(await doc("petition", state));
     expect(yes).toContain("significant variance");
     expect(yes).toContain("$640 monthly");
     expect(yes).not.toContain(". which");
     const pcso = Math.round(results(p).lines.pcso);
     const no = await text(
-      await doc("petition", { ...p, orderAmount: pcso, reasons: ["health_need"] }),
+      await doc("petition", { ...state, orderAmount: pcso, reasons: ["health_need"] }),
     );
     expect(no).not.toContain("significant variance");
     expect(no).toContain("36-5-101(g)(2)");
   });
   it("petition names the real payer when the payer files", async () => {
     const t = await text(
-      await doc("petition", { ...p, me: "b", myName: "Chris Example", theirName: "Dana Example" }),
+      await doc("petition", {
+        ...state,
+        me: "b",
+        myName: "Chris Example",
+        theirName: "Dana Example",
+      }),
     );
     expect(t).toContain("whereby the Petitioner was ordered to pay");
   });
   it("keeps full birth dates on the petition, as the clerk requires", async () => {
-    expect(await text(await doc("petition", p))).toContain("Avery Example, DOB 05/02/2016");
+    expect(await text(await doc("petition", state))).toContain("Avery Example, DOB 05/02/2016");
   });
   it("asks for costs only when the box is ticked", async () => {
-    expect(await text(await doc("petition", p))).toContain("pay the costs of this cause");
-    const no = await text(await doc("petition", { ...p, askCosts: false }));
+    expect(await text(await doc("petition", state))).toContain("pay the costs of this cause");
+    const no = await text(await doc("petition", { ...state, askCosts: false }));
     expect(no).not.toContain("costs of this cause");
     expect(no).toContain("3.For such other");
   });
@@ -118,8 +125,8 @@ describe("the papers", () => {
       children: Array.from({ length: 5 }, () => ({ name: long, dob: "2016-05-02" })),
     };
     const t = await pages(await wholePacket(five));
-    expect(t.length).toBeLessThan(16);
-    expect(t.every((x) => /Page \d+ of \d+/.test(x))).toBe(true);
+    expect(t.length).toBeLessThan(20);
+    expect(t.join(" ")).toContain("Paragraph 4, children");
   });
 });
 

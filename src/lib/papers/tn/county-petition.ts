@@ -52,6 +52,7 @@ export function countyAnswers(input: Papers): Answers {
   const unable = form === "davidson" && want === "decrease" && iPay && x.unableToPay;
   const plain = form === "davidson" && (want === "increase" || unable);
   const variance = r.variance.met && !r.noChange;
+  const why = `${reasonText(p)}${variance ? " There is a significant variance under the child support guidelines." : ""}`;
   const request = r.variance.payerFlips
     ? "Change which parent pays support"
     : want === "decrease"
@@ -79,19 +80,26 @@ export function countyAnswers(input: Papers): Answers {
         : withMe
           ? "Petitioner"
           : "Respondent",
-      residesAt: equal ? "" : withMe ? address : x.theirAddress,
+      residesAt: equal
+        ? ""
+        : withMe
+          ? address && "Petitioner's address above"
+          : x.theirAddress.trim() && "Respondent's address above",
       relationship: x.relationship,
       orderCourt: p.court,
       orderDate: longDate(p.orderDate),
-      reason: `${reasonText(p)}${variance ? " There is a significant variance under the child support guidelines." : ""}`,
-      otherRequest: variance
-        ? `${request}. Significant variance, Rule 1240-02-04-.05`
-        : `${request}. T.C.A. § 36-5-101(g)(2)`,
-      sworn: p.myName,
-      swornCounty: "",
+      reason: why,
+      increaseWhy: want === "increase" ? why : "",
+      decreaseWhy: want === "decrease" ? why : "",
+      otherWhy: want === "other" ? `${request}. ${why}` : "",
+      otherSeeks: plain
+        ? ""
+        : `${request}. ${variance ? "Significant variance, Rule 1240-02-04-.05" : "T.C.A. § 36-5-101(g)(2)"}`,
+      otherAsks: want === "other" ? request : "",
     },
     tick: {
       modify: true,
+      davidsonModify: plain,
       courtOrder: true,
       increase: want === "increase",
       decrease: form === "davidson" ? unable : want === "decrease",

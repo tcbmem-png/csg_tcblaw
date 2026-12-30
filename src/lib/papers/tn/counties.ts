@@ -14,17 +14,17 @@ export const COVERED_COUNTIES = ["Davidson", "Rutherford"];
 /** Counties whose clerk posts a petition of its own. Read December 29, 2026. */
 export const COUNTY_NOTES: Record<string, CountyNote> = {
   Davidson: {
-    text: "The Circuit Court Clerk posts its own petition and intake sheet. Its July 2024 instructions list fees of $91.02 to $127, by how the papers are served.",
+    text: "In Circuit Court these papers fill in the clerk's own petition and intake sheet. The clerk's August 2026 sheet lists fees of $91.02 to $127, by how the papers are served.",
     link: {
-      label: "Nashville clerk's petition",
-      url: "https://circuitclerk.nashville.gov/wp-content/uploads/CC-Petition-to-Modify-Child-Support.pdf",
+      label: "The clerk's form and instructions",
+      url: "https://circuitclerk.nashville.gov/wp-content/uploads/CC-Petition-to-Modify-Child-Support_ADA.pdf",
     },
   },
   Rutherford: {
-    text: "The county posts its own petition.",
+    text: "These papers fill in the county's own petition. It has one for the parent who pays and one for the parent who is paid.",
     link: {
-      label: "Rutherford County petition",
-      url: "https://rutherfordcountytn.gov/vertical/sites/%7B0DE57B3C-95FA-46CF-BF78-CE4E5703EB9C%7D/uploads/Petition-Modify-Terminate-Child-Support.pdf",
+      label: "The county's forms",
+      url: "https://rutherfordcountytn.gov/circuit-forms",
     },
   },
 };
