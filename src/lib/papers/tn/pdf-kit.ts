@@ -26,11 +26,11 @@ export interface Fonts {
   sansBold: PDFFont;
 }
 
-/** One court paper: flowing text, blanks, and blocks that never split. */
 /** pdf-lib measures with kerning but draws without it, so words would drift together. */
 const textWidth = (font: PDFFont, t: string, size: number) =>
   [...t].reduce((n, ch) => n + font.widthOfTextAtSize(ch, size), 0);
 
+/** One court paper: flowing text, blanks, and blocks that never split. */
 export class Paper {
   page!: PDFPage;
   y = 0;
@@ -57,6 +57,8 @@ export class Paper {
   }
 
   private docket = "";
+  /** Who filled the paper in, printed under the page number. */
+  preparer = "";
 
   newPage() {
     this.page = this.doc.addPage([W, H]);
@@ -207,11 +209,9 @@ export class Paper {
   caption(c: {
     court: string;
     county: string;
-    exRel: boolean;
     petitioner: string;
     respondent: string;
     docket: string;
-    ivd: string;
   }) {
     this.center(
       `IN THE ${c.court.toUpperCase()} COURT OF ${c.county.toUpperCase()} COUNTY, TENNESSEE`,
@@ -233,7 +233,6 @@ export class Paper {
         this.y -= 16;
       }
     };
-    if (c.exRel) left("STATE OF TENNESSEE ex rel.,");
     left(c.petitioner, true);
     left("Petitioner,", false, 36);
     this.y -= 4;
@@ -249,7 +248,6 @@ export class Paper {
     const right = (t: string, y: number) =>
       this.page.drawText(printable(t), { x: mid + 8, y, size: 12, font: this.f.serif, color: INK });
     right(`Docket No. ${c.docket}`, top - 34);
-    if (c.ivd) right(`IV-D No. ${c.ivd}`, top - 54);
     this.y -= 20;
   }
 
@@ -283,6 +281,18 @@ export class Paper {
         color: rgb(0.3, 0.3, 0.3),
       });
     });
+    if (this.preparer) {
+      const s = printable(`Prepared by ${this.preparer} with a free online form tool.`);
+      const w = this.f.serif.widthOfTextAtSize(s, 8.5);
+      for (const pg of pages)
+        pg.drawText(s, {
+          x: (W - w) / 2,
+          y: 24,
+          size: 8.5,
+          font: this.f.serif,
+          color: rgb(0.3, 0.3, 0.3),
+        });
+    }
     return this.doc.save();
   }
 }

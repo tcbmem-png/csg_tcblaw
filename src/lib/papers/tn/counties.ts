@@ -8,6 +8,9 @@ export interface CountyNote {
   link: { label: string; url: string };
 }
 
+/** Where the filing steps have been read. The papers are filled in only for these. Shelby is next. */
+export const COVERED_COUNTIES = ["Davidson", "Rutherford"];
+
 /** Counties whose clerk posts a petition of its own. Read December 29, 2026. */
 export const COUNTY_NOTES: Record<string, CountyNote> = {
   Davidson: {

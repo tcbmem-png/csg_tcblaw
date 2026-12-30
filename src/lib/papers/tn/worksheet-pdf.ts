@@ -22,6 +22,8 @@ export interface Sheet {
   notes: string[];
   preparer: string;
   title: string;
+  /** Say on each page that the parent filled it in with a free tool. */
+  selfPrepared?: boolean;
 }
 
 /** The worksheet for a calculation on its own: no current order, so Line 13 is blank. */
@@ -69,7 +71,9 @@ export function lineNotes(c: CalcInputs, w: WorksheetLines): string[] {
 export async function worksheetPdf(s: Sheet): Promise<Uint8Array> {
   const w = s.lines;
   const now = s.current;
+
   const d = await Paper.start("Child Support Worksheet");
+  if (s.selfPrepared) d.preparer = s.preparer;
   const f = d.f;
   const x = { part: 40, no: 66, label: 78, a: 382, b: 446, c: 510, end: 572 };
   const rowH = 19;

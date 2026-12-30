@@ -1,6 +1,7 @@
 import type { CalcInputs } from "@/lib/calc/types";
 import { calculate } from "@/lib/calc/calc";
 import { parentingDays, worksheetLines, type WorksheetLines } from "./worksheet-lines";
+import { COVERED_COUNTIES } from "./counties";
 import { significantVariance, toMonthly, type PayPeriod, type Variance } from "./variance";
 
 export type Side = "a" | "b";
@@ -40,8 +41,10 @@ export interface Papers {
   myRole: Role;
   myName: string;
   theirName: string;
-  exRel: boolean;
-  ivd: string;
+  /** The petition asks that the other parent pay court costs, as the state form does. */
+  askCosts: boolean;
+  /** Does the state child support office handle the case? Only "no" is filled in. */
+  stateOffice: "yes" | "no" | "unsure" | null;
   court: Court;
   county: string;
   docket: string;
@@ -80,8 +83,8 @@ export function blankPapers(calc: CalcInputs): Papers {
     myRole: "Petitioner",
     myName: "",
     theirName: "",
-    exRel: false,
-    ivd: "",
+    askCosts: true,
+    stateOffice: null,
     court: "Circuit",
     county: "",
     docket: "",
@@ -209,7 +212,10 @@ export function missing(p: Papers): Missing[] {
   need(2, p.myName.trim(), "Your name");
   need(2, p.theirName.trim(), "The other parent's name");
   need(2, p.county, "County");
+  need(2, !p.county || COVERED_COUNTIES.includes(p.county), "A county these papers cover");
   need(2, p.docket.trim(), "Docket number");
+  need(2, p.stateOffice, "Whether the state office handles your case");
+  need(2, !p.stateOffice || p.stateOffice === "no", "The state office handles these cases");
   p.children.forEach((c, i) =>
     need(3, c.name.trim() && c.dob, `Child ${i + 1}: name and birth date`),
   );

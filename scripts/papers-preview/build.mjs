@@ -18,7 +18,10 @@ const { output } = await build({
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
 });
-const js = output.find((o) => o.type === "chunk").code.replaceAll("</script", "<\\/script");
+const js = output
+  .find((o) => o.type === "chunk")
+  .code.replaceAll("\ufffd", "\\uFFFD")
+  .replaceAll("</script", "<\\/script");
 const css = output.find((o) => o.fileName.endsWith(".css")).source;
 const page = output.find((o) => o.fileName === "index.html").source;
 writeFileSync(

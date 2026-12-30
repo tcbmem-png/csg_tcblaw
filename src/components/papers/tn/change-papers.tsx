@@ -31,7 +31,7 @@ import {
   type Role,
   type Side,
 } from "@/lib/papers/tn/packet";
-import { COUNTY_NOTES, TN_COUNTIES } from "@/lib/papers/tn/counties";
+import { COUNTY_NOTES, COVERED_COUNTIES, TN_COUNTIES } from "@/lib/papers/tn/counties";
 import type { DocKey } from "@/lib/papers/tn/documents";
 import type { PayPeriod } from "@/lib/papers/tn/variance";
 import { Count, Drawer, Field, Money, Pick, Text, field } from "./ui";
@@ -62,8 +62,12 @@ const RULES = "https://publications.tnsosfiles.com/rules/1240/1240-02/1240-02-04
 const FORMS = "https://publications.tnsosfiles.com/rules/1240/1240-02/1240-02-01.20090607.pdf";
 const REVIEW =
   "https://www.tn.gov/humanservices/for-families/child-support-services/review-and-adjustment.html";
+const OFFICES =
+  "https://www.tn.gov/content/tn/humanservices/for-families/child-support-services/child-support-office-locator.html";
 const FEES =
   "https://www.tncourts.gov/sites/default/files/docs/request_to_postpone_filing_fees_and_order_ia_-_dec_2012_UA.pdf";
+const STATE_SHEET =
+  "https://www.tn.gov/humanservices/for-families/child-support-services/child-support-guidelines/child-support-calculator-and-worksheet-1.html.html";
 const STATUTE = "https://law.justia.com/codes/tennessee/title-36/chapter-5/";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -90,7 +94,6 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
   const [p, setP] = useState(initial);
   const [step, setStep] = useState(0);
   const [tennessee, setTennessee] = useState<YesNo | null>(initial.orderAmount ? "yes" : null);
-  const [office, setOffice] = useState<YesNo | null>(null);
   const [busy, setBusy] = useState<DocKey | "all" | null>(null);
   const [failed, setFailed] = useState(false);
   const top = useRef<HTMLDivElement>(null);
@@ -106,6 +109,10 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
     { v: "a" as Side, t: label("a") },
     { v: "b" as Side, t: label("b") },
   ];
+  const covered = COVERED_COUNTIES.includes(p.county);
+  const stopped =
+    step === 2 &&
+    ((!!p.county && !covered) || p.stateOffice === "yes" || p.stateOffice === "unsure");
   const orderIn = p.orderAmount > 0 && (!p.deviated || p.worksheetAmount > 0);
   const ready = tennessee === "yes" && gaps.length === 0 && r.canFill;
 
@@ -328,42 +335,45 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           <A href={COUNTY_NOTES[p.county].link.url}>{COUNTY_NOTES[p.county].link.label}</A>
         </Note>
       )}
+      {p.county && !covered && (
+        <Stop title={`${p.county} County is not covered yet`}>
+          Filing steps differ by county. These papers cover {COVERED_COUNTIES.join(" and ")} so far.
+        </Stop>
+      )}
       <Pick
         label="Does the state child support office handle your case?"
-        value={office}
-        onChange={(v) => {
-          setOffice(v);
-          if (v === "no") u({ exRel: false, ivd: "" });
-        }}
+        value={p.stateOffice}
+        onChange={(stateOffice) => u({ stateOffice })}
         options={[
           { v: "no", t: "No" },
           { v: "yes", t: "Yes" },
+          { v: "unsure", t: "Not sure" },
         ]}
       />
-      {office === "yes" && (
-        <>
-          <Note>
-            That office reviews an order when a parent asks. It can be another way to the same
-            change. <A href={REVIEW}>Tennessee DHS, review and adjustment</A>
-          </Note>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Text
-              label="IV-D number, if the order has one"
-              value={p.ivd}
-              onChange={(ivd) => u({ ivd })}
-            />
-            <Pick
-              label={'Does the order start "State of Tennessee ex rel."?'}
-              value={p.exRel ? "yes" : "no"}
-              onChange={(v) => u({ exRel: v === "yes" })}
-              options={[
-                { v: "no", t: "No" },
-                { v: "yes", t: "Yes" },
-              ]}
-            />
-          </div>
-        </>
+      {(p.stateOffice === "yes" || p.stateOffice === "unsure") && (
+        <Stop
+          title={
+            p.stateOffice === "yes"
+              ? "The state office can review the order"
+              : "Check with the state office first"
+          }
+        >
+          {p.stateOffice === "yes"
+            ? "It reviews an order when a parent asks. "
+            : "It can say whether it handles your case. An order that starts \u201cState of Tennessee ex rel.\u201d is one sign that it does. "}
+          These papers are not filled in for its cases. <A href={REVIEW}>Ask for a review</A> or{" "}
+          <A href={OFFICES}>find an office</A>.
+        </Stop>
       )}
+      <label className="flex min-h-11 items-center gap-3 text-sm text-ink">
+        <input
+          type="checkbox"
+          className="size-5 accent-primary"
+          checked={p.askCosts}
+          onChange={(e) => u({ askCosts: e.target.checked })}
+        />
+        Ask that the other parent pay the court costs
+      </label>
       <Drawer title="Everyone moved to another county?">
         <p>
           A case can move to the county where the children live. T.C.A. § 36-5-3003 sets how,
@@ -624,8 +634,9 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
             <Drawer title="What is in the PDF">
               <p>
                 The petition, affidavit and hearing notice use the wording Tennessee sets in{" "}
-                <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet follows the layout in{" "}
-                <A href={RULES}>Rule 1240-02-04-.08</A>.
+                <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet is our drawing of the
+                one in <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The state's own is an{" "}
+                <A href={STATE_SHEET}>Excel file</A>.
               </p>
               <p>
                 The sealed sheet is ours. The state asks for names, birth dates, places of birth and
@@ -633,6 +644,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                 by hand. T.C.A. § 36-5-101(c)(2)(B).
               </p>
               <p>The clerk fills in the hearing date and place.</p>
+              <p>Each page says that you prepared it with a free online form tool.</p>
             </Drawer>
             {(p.calc.parentAInhomeCredit > 0 ||
               p.calc.parentBInhomeCredit > 0 ||
@@ -642,11 +654,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                 <p>
                   This calculation takes a credit for other children. Tennessee's Credit Worksheet,
                   which lists them, goes with these papers. It is not in this PDF. It is in the
-                  state's{" "}
-                  <A href="https://www.tn.gov/humanservices/for-families/child-support-services/child-support-guidelines/child-support-calculator-and-worksheet-1.html.html">
-                    worksheet file
-                  </A>
-                  .
+                  state's <A href={STATE_SHEET}>worksheet file</A>.
                 </p>
               </Drawer>
             )}
@@ -705,6 +713,12 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                 ? "A health care need is its own reason, so the papers can still be filled in."
                 : "The petition swears to a 15% gap, so it is not filled in. A child's health care need is its own reason."}
         </p>
+        {v.payerFlips && (
+          <p className="mt-3 border-l-2 border-primary pl-3 text-sm text-ink">
+            The parent who pays would switch. The rule does not say how to measure 15% then. These
+            papers add the two amounts, and the worksheet says so.
+          </p>
+        )}
       </section>
     );
   }
@@ -747,14 +761,14 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           <button
             type="button"
             onClick={() => go(step + 1)}
-            disabled={tennessee !== "yes"}
+            disabled={tennessee !== "yes" || stopped}
             className="flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
           >
             Next <ArrowRight aria-hidden className="size-4" />
           </button>
         )}
       </div>
-      {step < 5 && gapsHere.length > 0 && tennessee === "yes" && (
+      {step < 5 && !stopped && gapsHere.length > 0 && tennessee === "yes" && (
         <p className="mt-3 text-right text-xs text-muted-foreground">
           Still blank: {gapsHere.map((g) => g.what.toLowerCase()).join(", ")}
         </p>
@@ -788,7 +802,9 @@ function Stop({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-lg border border-rule bg-card p-5">
       <h2 className="font-serif text-xl text-ink">{title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2">
+        {children}
+      </p>
     </section>
   );
 }

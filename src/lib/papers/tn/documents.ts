@@ -42,11 +42,9 @@ function parties(p: Papers) {
   return {
     court: p.court,
     county: p.county,
-    exRel: p.exRel,
     petitioner: iAmPetitioner ? p.myName : p.theirName,
     respondent: iAmPetitioner ? p.theirName : p.myName,
     docket: p.docket,
-    ivd: p.ivd,
   };
 }
 
@@ -55,6 +53,7 @@ export async function petition(p: Papers): Promise<Uint8Array> {
   const r = results(p);
   const payerRole = p.payer === p.me ? me : other(me);
   const d = await Paper.start("Petition for Modification");
+  d.preparer = p.myName;
   d.caption(parties(p));
   d.center("PETITION FOR MODIFICATION", 13);
   d.gap(8);
@@ -99,7 +98,7 @@ export async function petition(p: Papers): Promise<Uint8Array> {
   [
     "That this petition be filed and proper process issue.",
     "That this Court modify the child support for said children in accordance with the State guidelines, including medical support, with support to be paid by income assignment to the state Central Collections unit for said children.",
-    `That the ${other(me)} be ordered to pay the costs of this cause.`,
+    ...(p.askCosts ? [`That the ${other(me)} be ordered to pay the costs of this cause.`] : []),
     "For such other and further relief as this cause may require.",
   ].forEach((t, i) => d.p(t, { indent: 36, mark: `${i + 1}.` }));
   d.room(120);
@@ -130,6 +129,7 @@ export async function affidavit(p: Papers): Promise<Uint8Array> {
   const days = myDays(p);
   const r = results(p);
   const d = await Paper.start("Affidavit");
+  d.preparer = p.myName;
   d.caption(parties(p));
   d.center("AFFIDAVIT", 13);
   d.gap(8);
@@ -272,6 +272,7 @@ export async function notice(p: Papers): Promise<Uint8Array> {
   const me = p.myRole;
   const them = other(me);
   const d = await Paper.start("Notice of Hearing");
+  d.preparer = p.myName;
   d.caption(parties(p));
   d.center("NOTICE OF HEARING", 13);
   d.gap(8);
@@ -324,6 +325,7 @@ export async function notice(p: Papers): Promise<Uint8Array> {
 
 export async function sealedSheet(p: Papers): Promise<Uint8Array> {
   const d = await Paper.start("Filed under seal");
+  d.preparer = p.myName;
   d.center("TO BE FILED UNDER SEAL", 14);
   d.center("T.C.A. § 36-5-101(c)(2)(B)(i)", 11, false);
   d.gap(8);
@@ -359,7 +361,7 @@ export function worksheet(p: Papers): Promise<Uint8Array> {
     );
   if (r.variance.payerFlips)
     notes.push(
-      "Line 13c: the current order and Line 12 run in opposite directions, so the two amounts are added.",
+      "Line 13c: the current order and Line 12 run in opposite directions, so the two amounts are added. Rule 1240-02-04-.05 does not say how to compare them.",
     );
   const [a, b] = p.me === "a" ? [p.myName, p.theirName] : [p.theirName, p.myName];
   return worksheetPdf({
@@ -371,12 +373,13 @@ export function worksheet(p: Papers): Promise<Uint8Array> {
       days: order(c.daysA ?? days.a, c.daysB ?? days.b),
     })),
     docket: p.docket,
-    tcses: p.ivd,
+    tcses: "",
     court: `${p.court} Court, ${p.county} County, Tennessee`,
     current: { column: p.payer === p.parentOne ? 0 : 1, variance: r.variance },
     notes,
     preparer: p.myName,
     title: p.myRole,
+    selfPrepared: true,
   });
 }
 

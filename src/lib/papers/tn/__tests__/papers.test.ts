@@ -43,6 +43,9 @@ describe("when the petition can be filled in", () => {
   });
   it("names what is still blank", () => {
     expect(missing(p)).toEqual([]);
+    expect(missing({ ...p, county: "Shelby" })).toHaveLength(1);
+    expect(missing({ ...p, stateOffice: "yes" })).toHaveLength(1);
+    expect(missing({ ...p, stateOffice: "unsure" })).toHaveLength(1);
     expect(missing({ ...p, docket: " " }).map((g) => g.what)).toEqual(["Docket number"]);
   });
 });
@@ -66,6 +69,22 @@ describe("the papers", () => {
       await doc("petition", { ...p, me: "b", myName: "Chris Example", theirName: "Dana Example" }),
     );
     expect(t).toContain("whereby the Petitioner was ordered to pay");
+  });
+  it("keeps full birth dates on the petition, as the clerk requires", async () => {
+    expect(await text(await doc("petition", p))).toContain("Avery Example, DOB 05/02/2016");
+  });
+  it("asks for costs only when the box is ticked", async () => {
+    expect(await text(await doc("petition", p))).toContain("pay the costs of this cause");
+    const no = await text(await doc("petition", { ...p, askCosts: false }));
+    expect(no).not.toContain("costs of this cause");
+    expect(no).toContain("3.For such other");
+  });
+  it("says on every page who prepared it, and names no firm", async () => {
+    const all = await pages(await wholePacket(p));
+    for (const t of all) {
+      expect(t).toContain("Prepared by Dana Example with a free online form tool.");
+      expect(t).not.toMatch(/TCB|tcblaw|attorney for/i);
+    }
   });
   it("leaves a private address off every page", async () => {
     const all = await text(await wholePacket({ ...p, withholdAddress: true }));
@@ -95,8 +114,6 @@ describe("the papers", () => {
       calc: { ...p.calc, numChildren: 5 },
       myName: long,
       theirName: `${long} Łukasz 李`,
-      exRel: true,
-      ivd: "TN-0000000",
       detail: "word ".repeat(119),
       children: Array.from({ length: 5 }, () => ({ name: long, dob: "2016-05-02" })),
     };
