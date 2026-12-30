@@ -177,14 +177,11 @@ export async function stateForm(s: Sheet): Promise<Uint8Array> {
   const deviation = s.notes.filter((n) => n.startsWith("Line 14"));
   const rest = s.notes.filter((n) => !/^Line 1[45]\b/.test(n));
   box(deviation, [341.5, 330.3, 318.3, 307]);
-  box(
-    [
-      "Follows the October 2021 rule. Steps with no line on this form are here and on the attached worksheet.",
-      ...missingSteps(w),
-      ...rest,
-    ],
-    [240, 228.8, 216, 203.2],
-  );
+  const steps = missingSteps(w);
+  const intro = steps.length
+    ? "Follows the October 2021 rule. Steps with no line on this form are here and on the attached worksheet."
+    : "Follows the October 2021 rule. The attached worksheet has that rule's lines.";
+  box([intro, ...steps, ...rest], [240, 228.8, 216, 203.2]);
   put(s.preparer, 254, 440, 172.3);
   put(s.title, 254, 440, 160);
 
