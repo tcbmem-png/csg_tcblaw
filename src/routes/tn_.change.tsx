@@ -12,8 +12,7 @@ export const Route = createFileRoute("/tn_/change")({
       { title: "Papers to change a Tennessee child support order — TCB Law" },
       {
         name: "description",
-        content:
-          "Turns a Tennessee child support calculation into filled-in papers to change an order in Davidson or Rutherford County, made on your own device. Not checked by a Tennessee attorney or clerk.",
+        content: `Turns a Tennessee child support calculation into filled-in papers to change an order in ${COVERED_LIST} counties, made on your own device. Not checked by a Tennessee attorney or clerk.`,
       },
       { name: "robots", content: "noindex" },
     ],
