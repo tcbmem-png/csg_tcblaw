@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, PDFName, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import { Paper, joinPdfs, printable, W, type Run } from "./pdf-kit";
 import { countyAnswers, countyForm, type Answers, type CountyForm } from "./county-petition";
 import type { Papers } from "./packet";
@@ -12,7 +12,9 @@ interface Layout {
   /** Each answer and its blank. Two blanks are two lines of one answer. */
   text: [key: string, label: string, ...blanks: Blank[]][];
   tick: [key: string, page: number, x: number, y: number][];
-  children: { label: string; rows: [Blank, Blank][] };
+  children?: { label: string; rows: [Blank, Blank][] };
+  /** Pages where our own line at the foot would cover the clerk's page number. */
+  noteY?: Record<number, number>;
   others?: { label: string; rows: [Blank, Blank][] };
 }
 
@@ -183,6 +185,169 @@ const LAYOUTS: Record<CountyForm, Layout> = {
       rows: rows(1, [106, 301], [355, 550], [134.3, 106.7, 79.1]),
     },
   },
+  // shelbycountytn.gov/342 (Circuit Court Forms & Documents), file dated February 26, 2015.
+  "shelby-circuit": {
+    file: () => import("./forms/shelby-circuit-petition.pdf?inline"),
+    pages: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    noteY: { 6: 32 },
+    text: [
+      ["petitioner", "Petitioner", [0, 39, 249, 719.4]],
+      ["respondent", "Respondent", [0, 39, 249, 671.7]],
+      ["docket", "Docket number", [0, 420, 573, 696.9]],
+      ["petitioner", "Petitioner", [0, 85, 293, 602]],
+      ["myCounty", "Paragraph 1, county", [0, 156, 286, 575.5]],
+      ["myAddress", "Paragraph 1, address", [0, 39, 572, 551.6]],
+      ["theirCounty", "Paragraph 2, county", [0, 164, 500, 527.8]],
+      ["theirAddress", "Paragraph 2, address", [0, 39, 572, 503.9]],
+      ["childrenAt", "Paragraph 4", [0, 44, 559, 362], [0, 44, 559, 349.9]],
+      ["relationship", "Paragraph 5", [0, 259, 470, 323.6]],
+      ["payeeOrderCourt", "Paragraph 6(b), court", [0, 154, 284, 227.9]],
+      ["payeeOrderDate", "Paragraph 6(b), date", [0, 360, 460, 227.9]],
+      ["payerBecause", "Paragraph 6(c)", [0, 153, 571, 190.6]],
+      ["seeksOther", "Paragraph 7(e)", [1, 153, 572, 715.6]],
+      ["aChange", "Request 2(d)", [1, 98, 213, 364]],
+      ["petitioner", "Petitioner", [1, 40, 251, 280.6]],
+      ["petitioner", "Petitioner", [2, 39, 249, 721.6]],
+      ["respondent", "Respondent", [2, 39, 249, 671.7]],
+      ["docket", "Docket number", [2, 420, 573, 697.6]],
+      ["petitioner", "Petitioner", [2, 81, 292, 609.9]],
+      ["petitioner", "Affidavit 1", [2, 147, 572, 586.5]],
+      ["myAddress", "Affidavit 2", [2, 142, 572, 563.1]],
+      ["stillSpouse", "Affidavit 4", [2, 231, 571, 490.2]],
+      ["divorcedWhen", "Affidavit 4, divorce", [2, 231, 572, 465]],
+      [
+        "childrenAges",
+        "Affidavit 6",
+        [2, 44, 564, 397.9],
+        [2, 44, 564, 385.9],
+        [2, 44, 564, 373.8],
+        [2, 44, 564, 361.8],
+      ],
+      ["livingWithMe", "Affidavit 7", [2, 186, 571, 335.1]],
+      ["orderNow", "Affidavit 10", [2, 293, 571, 263.1]],
+      ["orderNowDetail", "Affidavit 10, order", [2, 288, 572, 238.9]],
+      ["employed", "Affidavit 11", [2, 137, 572, 214.5]],
+      ["earnings", "Affidavit 11, earnings", [2, 200, 573, 191.2]],
+      ["theirAddress", "Affidavit, where the respondent lives", [3, 176, 572, 271.5]],
+      ["theirEmployer", "Affidavit, the respondent's employer", [4, 39, 571, 720.9]],
+      ["othersAnswer", "Affidavit, the respondent's other children", [4, 39, 572, 576.7]],
+      ["supportsAnswer", "Affidavit, the respondent's other orders", [4, 340, 571, 551.5]],
+      ["beforeAnswer", "Affidavit, the respondent married before", [4, 209, 572, 528.1]],
+      ["sinceAnswer", "Affidavit, the respondent married since", [4, 221, 574, 454.8]],
+      ["petitioner", "Petitioner", [4, 39, 250, 200.1]],
+      ["petitioner", "Petitioner", [5, 39, 249, 721.2]],
+      ["respondent", "Respondent", [5, 39, 249, 671.4]],
+      ["docket", "Docket number", [5, 420, 573, 697.2]],
+      ["respondent", "Notice, respondent", [5, 134, 571, 610.4]],
+      ["respondent", "Notice, respondent", [5, 164, 394, 585.1]],
+      ["court", "Notice, court", [5, 181, 429, 562.7]],
+      ["county", "Notice, county", [5, 39, 213, 538.5]],
+      ["court", "Notice, court of the order", [5, 291, 366, 418.4]],
+      ["orderDay", "Notice, day of the order", [5, 429, 471, 418.4]],
+      ["orderMonth", "Notice, month of the order", [5, 74, 178, 392.6]],
+      ["orderYear", "Notice, year of the order", [5, 200, 245, 392.6]],
+      ["petitioner", "Petitioner", [6, 39, 249, 721.2]],
+      ["respondent", "Respondent", [6, 39, 249, 670.5]],
+      ["docket", "Docket number", [6, 420, 573, 695.6]],
+      ["docket", "Docket number", [8, 231, 383, 718]],
+      ["petitioner", "Petitioner", [8, 101, 572, 682]],
+      ["myAddress", "Information sheet, address", [8, 85, 572, 635.9]],
+      ["myPhone", "Information sheet, telephone", [8, 101, 271, 586.6]],
+      ["myEmployer", "Information sheet, employer", [8, 88, 572, 563.2]],
+      ["myEmployerAddress", "Information sheet, employer address", [8, 130, 572, 539]],
+      ["respondent", "Respondent", [8, 110, 572, 440.3]],
+      ["theirAddress", "Information sheet, respondent's address", [8, 87, 573, 395.8]],
+      ["theirEmployer", "Information sheet, respondent's employer", [8, 91, 570, 322.8]],
+      [
+        "theirEmployerAddress",
+        "Information sheet, respondent's employer address",
+        [8, 131, 573, 298.6],
+      ],
+    ],
+    tick: [
+      ["modify", 0, 95.7, 624.6],
+      ["payeeOrder", 0, 59.2, 226.4],
+      ["payerOrder", 0, 59.2, 193.4],
+      ["modify", 0, 59, 94.8],
+      ["up", 0, 101, 70.2],
+      ["down", 0, 101, 46.9],
+      ["other", 1, 59, 716.3],
+      ["othersYes", 1, 422.7, 692.7],
+      ["othersNo", 1, 491.8, 692.7],
+      ["supportsYes", 1, 353.6, 595.2],
+      ["supportsNo", 1, 422.7, 595.2],
+      ["beforeYes", 1, 243.3, 573.7],
+      ["beforeNo", 1, 312.5, 573.7],
+      ["sinceYes", 1, 243.3, 547.6],
+      ["sinceNo", 1, 312.5, 547.6],
+      ["askIncrease", 1, 62, 389.7],
+      ["notUp", 1, 62, 365.4],
+      ["modify", 5, 60.1, 419.9],
+      ["modify", 5, 61, 238.4],
+    ],
+    children: {
+      label: "Paragraph 3, children",
+      rows: rows(0, [67, 278], [407, 508], [454.9, 431.1, 407.9]),
+    },
+    others: {
+      label: "Paragraph 8, other children",
+      rows: rows(1, [105, 316], [445, 546], [665.9, 642, 618.8]),
+    },
+  },
+  // shelbycountytn.gov/329 (Chancery Court Forms), printed 7/2019, file changed September 2, 2026.
+  "shelby-chancery": {
+    file: () => import("./forms/shelby-chancery-petition.pdf?inline"),
+    pages: [0, 1, 2, 3],
+    text: [
+      ["plaintiff", "Plaintiff", [0, 174, 366, 701.3]],
+      ["defendant", "Defendant", [0, 182, 368, 647.1]],
+      ["docket", "Docket number", [0, 418, 517, 675.7]],
+      ["petitioner", "Petitioner", [0, 220, 399, 552.7]],
+      [
+        "changeOrder",
+        "Paragraph 1, the change asked for",
+        [0, 90, 521, 453.6],
+        [0, 90, 521, 436.8],
+        [0, 90, 521, 420],
+        [0, 90, 521, 403.3],
+      ],
+      ["myAddress", "Petitioner's address", [1, 136, 516, 546]],
+      ["myPhone", "Petitioner's telephone", [1, 190, 516, 525.4]],
+      ["plaintiff", "Plaintiff", [3, 174, 378, 702.6]],
+      ["defendant", "Defendant", [3, 185, 377, 647.4]],
+      ["docket", "Docket number", [3, 421, 517, 675]],
+    ],
+    tick: [["modify", 0, 131.5, 482.8]],
+  },
+  // Juvenile Court form JC-43, printed 09/01/2022. Its first blank has no lines.
+  "shelby-juvenile": {
+    file: () => import("./forms/shelby-juvenile-petition.pdf?inline"),
+    pages: [0],
+    text: [
+      ["petitioner", "Petitioner", [0, 36, 288, 716.9]],
+      ["respondent", "Defendant", [0, 36, 288, 637.7]],
+      ["docket", "Docket number", [0, 405, 575, 674.4]],
+      ["petitioner", "Petitioner", [0, 114, 376, 557.3]],
+      [
+        "represents",
+        "What the petition tells the Court",
+        [0, 36, 576, 535],
+        [0, 36, 576, 522],
+        [0, 36, 576, 509],
+        [0, 36, 576, 496],
+      ],
+      [
+        "prays",
+        "Request 2",
+        [0, 72, 576, 424],
+        [0, 72, 576, 411],
+        [0, 72, 576, 398],
+        [0, 72, 576, 385],
+        [0, 72, 576, 372],
+      ],
+    ],
+    tick: [],
+  },
 };
 
 const INK = rgb(0, 0, 0);
@@ -221,7 +386,11 @@ export async function countyPetition(p: Papers): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle("Petition to modify child support");
   const copied = await doc.copyPages(src, layout.pages);
-  copied.forEach((pg) => doc.addPage(pg));
+  copied.forEach((pg) => {
+    // The form's own type-in boxes would sit on top of the answers.
+    pg.node.delete(PDFName.of("Annots"));
+    doc.addPage(pg);
+  });
   const at = (n: number): PDFPage => copied[layout.pages.indexOf(n)];
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const extra: { label: string; text: string[] }[] = [];
@@ -271,7 +440,7 @@ export async function countyPetition(p: Papers): Promise<Uint8Array> {
       text: people.slice(shown.length).map((c) => `${c.name}, born ${c.dob}`),
     });
   };
-  list(a.children, layout.children);
+  if (layout.children) list(a.children, layout.children);
   if (layout.others) list(a.others, layout.others);
 
   if (form === "davidson") {
@@ -287,17 +456,20 @@ export async function countyPetition(p: Papers): Promise<Uint8Array> {
     });
     extra.push({ label: "Paragraph 8, what changed", text: [a.text.reason] });
   }
+  if (form === "shelby-circuit")
+    extra.push({ label: "Paragraph 7, what changed", text: [a.text.reason] });
 
   const by = printable(`Prepared by ${p.myName} with a free online form tool.`);
   const size = 8.5;
-  for (const pg of copied)
+  copied.forEach((pg, i) =>
     pg.drawText(by, {
       x: (W - font.widthOfTextAtSize(by, size)) / 2,
-      y: 16,
+      y: layout.noteY?.[layout.pages[i]] ?? 16,
       size,
       font,
       color: rgb(0.3, 0.3, 0.3),
-    });
+    }),
+  );
   const filled = await doc.save();
   return extra.length ? joinPdfs([filled, await attachment(p, extra)]) : filled;
 }

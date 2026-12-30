@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ChangePapers } from "../../src/components/papers/tn/change-papers";
 import { blankPapers } from "../../src/lib/papers/tn/packet";
-import { samplePapers } from "../../src/lib/papers/tn/sample";
+import { shelbySample } from "../../src/lib/papers/tn/sample";
 import "../../src/styles.css";
 
 /** The page it is shown in only saves files through its own call. */
@@ -30,7 +30,7 @@ function Preview() {
       <ChangePapers
         save={save}
         key={String(blank)}
-        initial={blank ? blankPapers(samplePapers().calc) : samplePapers()}
+        initial={blank ? blankPapers(shelbySample().calc) : shelbySample()}
       />
     </>
   );

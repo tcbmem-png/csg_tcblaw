@@ -66,3 +66,28 @@ export function samplePapers(): Papers {
     },
   };
 }
+
+/** The same family with a Shelby County order. */
+export function shelbySample(): Papers {
+  const p = samplePapers();
+  const memphis = (t: string) => t.replace(/Nashville, TN \d{5}/, "Memphis, TN 38103");
+  const x = p.countyExtra;
+  return {
+    ...p,
+    county: "Shelby",
+    docket: "CT-0000-23",
+    address: memphis(p.address),
+    phone: "(901) 555-0100",
+    divorce: { ...p.divorce, county: "Shelby", docket: "CT-0000-23" },
+    countyExtra: {
+      ...x,
+      myCounty: "Shelby",
+      theirCounty: "Shelby",
+      myEmployerAddress: memphis(x.myEmployerAddress),
+      theirAddress: memphis(x.theirAddress),
+      theirEmployerAddress: memphis(x.theirEmployerAddress),
+      marriedBefore: "no",
+      marriedSince: "no",
+    },
+  };
+}

@@ -31,8 +31,8 @@ import {
   type Role,
   type Side,
 } from "@/lib/papers/tn/packet";
-import { countyForm } from "@/lib/papers/tn/county-petition";
-import { COUNTY_NOTES, COVERED_COUNTIES, TN_COUNTIES } from "@/lib/papers/tn/counties";
+import { countyForm, keepsRoles, stateNotice } from "@/lib/papers/tn/county-petition";
+import { countyNote, COVERED_COUNTIES, TN_COUNTIES } from "@/lib/papers/tn/counties";
 import type { DocKey } from "@/lib/papers/tn/documents";
 import type { PayPeriod } from "@/lib/papers/tn/variance";
 import { Count, Drawer, Field, Money, Pick, Text, field } from "./ui";
@@ -112,6 +112,8 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
     { v: "b" as Side, t: label("b") },
   ];
   const form = countyForm(p);
+  const shelby = p.county === "Shelby";
+  const note = countyNote(p.county, p.court);
   const covered = COVERED_COUNTIES.includes(p.county);
   const stopped =
     step === 2 &&
@@ -302,7 +304,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
             value={p.court}
             onChange={(e) => u({ court: e.target.value as Court })}
           >
-            {COURTS.map((c) => (
+            {(shelby ? COURTS.filter((c) => c !== "General Sessions") : COURTS).map((c) => (
               <option key={c} value={c}>
                 {c} Court
               </option>
@@ -313,7 +315,12 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           <select
             className={field}
             value={p.county}
-            onChange={(e) => u({ county: e.target.value })}
+            onChange={(e) => {
+              const county = e.target.value;
+              // Shelby's forms are for Circuit, Chancery and Juvenile Court.
+              const moved = county === "Shelby" && p.court === "General Sessions";
+              u({ county, court: moved ? "Circuit" : p.court });
+            }}
           >
             <option value="">Choose</option>
             {TN_COUNTIES.map((c) => (
@@ -323,7 +330,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
         </Field>
         <Text label="Docket number" value={p.docket} onChange={(docket) => u({ docket })} />
       </div>
-      {covered && !form && (
+      {covered && keepsRoles(p) && (
         <Pick<Role>
           label="On the order, you are the"
           value={p.myRole}
@@ -334,15 +341,15 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           ]}
         />
       )}
-      {COUNTY_NOTES[p.county] && (
+      {note && (
         <Note>
-          {COUNTY_NOTES[p.county].text}{" "}
-          <A href={COUNTY_NOTES[p.county].link.url}>{COUNTY_NOTES[p.county].link.label}</A>
+          {note.text} <A href={note.link.url}>{note.link.label}</A>
         </Note>
       )}
       {p.county && !covered && (
         <Stop title={`${p.county} County is not covered yet`}>
-          Filing steps differ by county. These papers cover {COVERED_COUNTIES.join(" and ")} so far.
+          Filing steps differ by county. These papers cover{" "}
+          {new Intl.ListFormat("en-US").format(COVERED_COUNTIES)} so far.
         </Stop>
       )}
       <Pick
@@ -604,7 +611,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                 ["sealed", "Sealed sheet", ShieldCheck],
               ] as const
             )
-              .filter(([k]) => k !== "notice" || form !== "davidson")
+              .filter(([k]) => k !== "notice" || stateNotice(p))
               .map(([k, t, Icon]) => (
                 <button
                   key={k}
@@ -644,13 +651,13 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
             <Drawer title="What is in the PDF">
               <p>
                 {form
-                  ? `The petition is ${form === "davidson" ? "the Davidson County Circuit Court Clerk's" : "Rutherford County's"} own form, with your answers typed on it. It calls the parent who files the Petitioner, so the other pages do too. Anything too long for its line is on an attached page. `
+                  ? `The petition is ${form === "davidson" ? "the Davidson County Circuit Court Clerk's" : shelby ? `Shelby County ${p.court} Court's` : "Rutherford County's"} own form, with your answers typed on it. ${form === "shelby-chancery" ? "Its caption keeps Plaintiff and Defendant as they are on your order." : "It calls the parent who files the Petitioner, so the other pages do too."} Anything too long for its line is on an attached page. `
                   : ""}
                 The {form ? "" : "petition, "}affidavit
-                {form === "davidson" ? " uses" : " and hearing notice use"} the wording Tennessee
-                sets in <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet is our
-                drawing of the one in <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The
-                state's own is an <A href={STATE_SHEET}>Excel file</A>.
+                {stateNotice(p) ? " and hearing notice use" : " uses"} the wording Tennessee sets in{" "}
+                <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet is our drawing of the
+                one in <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The state's own is an{" "}
+                <A href={STATE_SHEET}>Excel file</A>.
               </p>
               <p>
                 The sealed sheet is ours. The state asks for names, birth dates, places of birth and
@@ -664,10 +671,32 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                   it is your first application for extraordinary process in this case. T.C.A. §
                   29-1-107.
                 </p>
+              ) : form === "shelby-juvenile" ? (
+                <p>
+                  The court sets a date when the petition is filed. A summons goes with it, with the
+                  other parent's full address:{" "}
+                  <A href="https://www.shelbycountytn.gov/DocumentCenter/View/600">form JC-4A</A>.
+                  It is not in this PDF. The court's filing tips ask for the original and two
+                  copies.
+                </p>
               ) : (
                 <p>The clerk fills in the hearing date and place.</p>
               )}
-              {form && form !== "davidson" && (
+              {form === "shelby-circuit" && (
+                <p>
+                  The petition says a copy of the order is attached. The Circuit Court's own
+                  affidavit also asks for monthly expenses, debts and a description of the other
+                  parent. Those lines are left blank to write by hand. So are the Social Security
+                  numbers. The pages for the sheriff, the referee and the judge stay blank.
+                </p>
+              )}
+              {form === "shelby-chancery" && (
+                <p>
+                  Pages 3 and 4 are for the judge, the referee and the clerk. The second signature
+                  on page 2 is the other parent's.
+                </p>
+              )}
+              {form?.startsWith("rutherford") && (
                 <p>
                   The county's form says a copy of the order is attached. It also asks for both
                   Social Security numbers. Those lines are left blank.
