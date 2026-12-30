@@ -2,7 +2,9 @@ import { rgb } from "pdf-lib";
 import { calculate } from "@/lib/calc/calc";
 import type { CaseCaption } from "@/lib/calc/share";
 import type { CalcInputs } from "@/lib/calc/types";
-import { BOTTOM, H, Paper, printable } from "./pdf-kit";
+import { BOTTOM, H, Paper, joinPdfs, printable } from "./pdf-kit";
+import { typedCourtUsesStateForm } from "./counties";
+import { stateForm } from "./state-form";
 import type { Variance } from "./variance";
 import { parentingDays, worksheetLines, type Pair, type WorksheetLines } from "./worksheet-lines";
 
@@ -24,6 +26,17 @@ export interface Sheet {
   title: string;
   /** Say on each page that the parent filled it in with a free tool. */
   selfPrepared?: boolean;
+  /** This sheet sits behind the state's own form and backs it up. */
+  supporting?: boolean;
+}
+
+/** The worksheet to file: the state's own form first where the court asks for it. */
+export async function worksheetToFile(s: Sheet, withStateForm: boolean): Promise<Uint8Array> {
+  if (!withStateForm) return worksheetPdf(s);
+  return joinPdfs(
+    await Promise.all([stateForm(s), worksheetPdf({ ...s, supporting: true })]),
+    "Child Support Worksheet",
+  );
 }
 
 /** The worksheet for a calculation on its own: no current order, so Line 13 is blank. */
@@ -32,7 +45,7 @@ export function calculatorWorksheet(calc: CalcInputs, caption: CaseCaption): Pro
   const order = <T>(a: T, b: T): [T, T] => (aIsOne ? [a, b] : [b, a]);
   const lines = worksheetLines(calc, aIsOne ? 0 : 1, calculate(calc));
   const days = parentingDays(calc);
-  return worksheetPdf({
+  const sheet: Sheet = {
     lines,
     names: order(calc.parentALabel, calc.parentBLabel),
     children: Array.from({ length: calc.numChildren }, (_, i) => {
@@ -49,7 +62,8 @@ export function calculatorWorksheet(calc: CalcInputs, caption: CaseCaption): Pro
     notes: [caption.narrativeOverride.trim(), ...lineNotes(calc, lines)].filter(Boolean),
     preparer: caption.preparedBy,
     title: "",
-  });
+  };
+  return worksheetToFile(sheet, typedCourtUsesStateForm(caption.court));
 }
 
 /** What Lines 12, 14 and 15 need said about them. */
@@ -72,7 +86,7 @@ export async function worksheetPdf(s: Sheet): Promise<Uint8Array> {
   const w = s.lines;
   const now = s.current;
 
-  const d = await Paper.start("Child Support Worksheet");
+  const d = await Paper.start(s.supporting ? "Supporting Worksheet" : "Child Support Worksheet");
   if (s.selfPrepared) d.preparer = s.preparer;
   const f = d.f;
   const x = { part: 40, no: 66, label: 78, a: 382, b: 446, c: 510, end: 572 };
@@ -155,7 +169,15 @@ export async function worksheetPdf(s: Sheet): Promise<Uint8Array> {
 
   const top = (part: string) => {
     d.y = H - 40;
-    draw("State of Tennessee - Child Support Worksheet", x.part, d.y, 13, true);
+    draw(
+      s.supporting
+        ? "Supporting Worksheet, Current Lines"
+        : "State of Tennessee - Child Support Worksheet",
+      x.part,
+      d.y,
+      13,
+      true,
+    );
     draw(part, x.end - f.sans.widthOfTextAtSize(part, 8.5), d.y, 8.5);
     d.y -= 12;
   };

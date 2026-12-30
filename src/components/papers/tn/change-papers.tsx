@@ -32,7 +32,13 @@ import {
   type Side,
 } from "@/lib/papers/tn/packet";
 import { countyForm, keepsRoles, stateNotice } from "@/lib/papers/tn/county-petition";
-import { countyNote, COVERED_COUNTIES, COVERED_LIST, TN_COUNTIES } from "@/lib/papers/tn/counties";
+import {
+  countyNote,
+  COVERED_COUNTIES,
+  COVERED_LIST,
+  TN_COUNTIES,
+  usesStateForm,
+} from "@/lib/papers/tn/counties";
 import type { DocKey } from "@/lib/papers/tn/documents";
 import type { PayPeriod } from "@/lib/papers/tn/variance";
 import { Count, Drawer, Field, Money, Pick, Text, field } from "./ui";
@@ -70,6 +76,8 @@ const FEES =
   "https://www.tncourts.gov/sites/default/files/docs/request_to_postpone_filing_fees_and_order_ia_-_dec_2012_UA.pdf";
 const STATE_SHEET =
   "https://www.tn.gov/humanservices/for-families/child-support-services/child-support-guidelines/child-support-calculator-and-worksheet-1.html.html";
+const STATE_PDF =
+  "https://www.tn.gov/content/dam/tn/human-services/documents/Tennessee_Child_Support_Worksheet.pdf";
 const STATUTE = "https://law.justia.com/codes/tennessee/title-36/chapter-5/";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -113,6 +121,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
   ];
   const form = countyForm(p);
   const shelby = p.county === "Shelby";
+  const stateSheet = usesStateForm(p.court, p.county);
   const note = countyNote(p.county, p.court);
   const covered = COVERED_COUNTIES.includes(p.county);
   const stopped =
@@ -654,9 +663,22 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
                   : ""}
                 The {form ? "" : "petition, "}affidavit
                 {stateNotice(p) ? " and hearing notice use" : " uses"} the wording Tennessee sets in{" "}
-                <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>. The worksheet is our drawing of the
-                one in <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The state's own is an{" "}
-                <A href={STATE_SHEET}>Excel file</A>.
+                <A href={FORMS}>Rules 1240-02-01-.01 to .03</A>.{" "}
+                {stateSheet ? (
+                  <>
+                    The worksheet is the state's own <A href={STATE_PDF}>PDF form</A>, filled in.
+                    That form is older than the October 2021 rule, so the steps it has no line for
+                    are in its Comments box. Our drawing of the worksheet in{" "}
+                    <A href={RULES}>Rule 1240-02-04-.08</A> is behind it.
+                  </>
+                ) : (
+                  <>
+                    The worksheet is our drawing of the one in{" "}
+                    <A href={RULES}>Rule 1240-02-04-.08</A>, line for line. The state has an{" "}
+                    <A href={STATE_SHEET}>Excel file</A> of it, and an older{" "}
+                    <A href={STATE_PDF}>PDF form</A>.
+                  </>
+                )}
               </p>
               <p>
                 The sealed sheet is ours. The state asks for names, birth dates, places of birth and

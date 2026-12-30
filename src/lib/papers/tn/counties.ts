@@ -13,6 +13,21 @@ export const COVERED_COUNTIES = ["Davidson", "Rutherford", "Shelby"];
 export const COVERED_LIST = new Intl.ListFormat("en-US").format(COVERED_COUNTIES);
 
 /**
+ * Courts that get the state's own PDF worksheet in front of ours. Shelby's
+ * courts still ask for it. Davidson's Circuit Court clerk posts
+ * the same file as Form 12.
+ */
+export function usesStateForm(court: string, county: string): boolean {
+  return county === "Shelby" || (county === "Davidson" && court === "Circuit");
+}
+
+/** The calculator only has the court as typed, such as "Circuit Court for Shelby County, TN". */
+export function typedCourtUsesStateForm(typed: string): boolean {
+  if (/\bshelby\b/i.test(typed)) return true;
+  return /\bdavidson\b/i.test(typed) && /\bcircuit\b/i.test(typed);
+}
+
+/**
  * Counties whose clerk posts a petition of its own, and Shelby's by court.
  * Read December 29, 2026.
  */

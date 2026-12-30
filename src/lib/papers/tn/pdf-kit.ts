@@ -297,9 +297,12 @@ export class Paper {
   }
 }
 
-export async function joinPdfs(parts: Uint8Array[]): Promise<Uint8Array> {
+export async function joinPdfs(
+  parts: Uint8Array[],
+  title = "Papers to change a Tennessee child support order",
+): Promise<Uint8Array> {
   const out = await PDFDocument.create();
-  out.setTitle("Papers to change a Tennessee child support order");
+  out.setTitle(title);
   for (const bytes of parts) {
     const src = await PDFDocument.load(bytes);
     (await out.copyPages(src, src.getPageIndices())).forEach((pg) => out.addPage(pg));

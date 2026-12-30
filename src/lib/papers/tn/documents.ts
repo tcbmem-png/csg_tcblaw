@@ -1,6 +1,7 @@
 import { Paper, joinPdfs, M, W, type Run } from "./pdf-kit";
 import { mine, myDays, other, reasonText, results, type Papers } from "./packet";
-import { lineNotes, usd, worksheetPdf } from "./worksheet-pdf";
+import { lineNotes, usd, worksheetToFile } from "./worksheet-pdf";
+import { usesStateForm } from "./counties";
 import { parentingDays } from "./worksheet-lines";
 import { countyPetition } from "./county-fill";
 import { asFiled, countyForm, stateNotice } from "./county-petition";
@@ -328,7 +329,7 @@ export async function sealedSheet(p: Papers): Promise<Uint8Array> {
   return d.finish();
 }
 
-/** The state's worksheet, with the current order on Line 13. */
+/** The worksheet, with the current order on Line 13. */
 export function worksheet(p: Papers): Promise<Uint8Array> {
   const r = results(p);
   const order = <T>(a: T, b: T): [T, T] => (p.parentOne === "a" ? [a, b] : [b, a]);
@@ -343,7 +344,7 @@ export function worksheet(p: Papers): Promise<Uint8Array> {
       "Line 13c: the current order and Line 12 run in opposite directions, so the two amounts are added. Rule 1240-02-04-.05 does not say how to compare them.",
     );
   const [a, b] = p.me === "a" ? [p.myName, p.theirName] : [p.theirName, p.myName];
-  return worksheetPdf({
+  const sheet = {
     lines: r.lines,
     names: order(a, b),
     children: p.children.map((c) => ({
@@ -354,12 +355,13 @@ export function worksheet(p: Papers): Promise<Uint8Array> {
     docket: p.docket,
     tcses: "",
     court: `${p.court} Court, ${p.county} County, Tennessee`,
-    current: { column: p.payer === p.parentOne ? 0 : 1, variance: r.variance },
+    current: { column: (p.payer === p.parentOne ? 0 : 1) as 0 | 1, variance: r.variance },
     notes,
     preparer: p.myName,
     title: p.myRole,
     selfPrepared: true,
-  });
+  };
+  return worksheetToFile(sheet, usesStateForm(p.court, p.county));
 }
 
 export type DocKey = "petition" | "affidavit" | "worksheet" | "notice" | "sealed";
