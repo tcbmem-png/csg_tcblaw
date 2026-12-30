@@ -16,6 +16,7 @@ import { NarrativeOverridePanel } from "@/components/calculator/narrative-overri
 import { defaultCaption, readShareUrl, shareUrl, type CaseCaption } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
 import { FileText } from "lucide-react";
+import { COVERED_LIST } from "@/lib/papers/tn/counties";
 import { sendToPapers } from "@/lib/papers/tn/handoff";
 
 export const Route = createFileRoute("/tn")({
@@ -208,9 +209,7 @@ function TNCalculatorPage() {
               <span>
                 Already have an order?
                 <span className="block font-medium text-primary">Papers to change it →</span>
-                <span className="block text-xs text-muted-foreground">
-                  Davidson and Rutherford counties
-                </span>
+                <span className="block text-xs text-muted-foreground">{COVERED_LIST} counties</span>
               </span>
             </Link>
           )}

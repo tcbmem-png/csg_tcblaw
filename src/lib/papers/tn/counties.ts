@@ -10,6 +10,7 @@ export interface CountyNote {
 
 /** Where the filing steps have been read. The papers are filled in only for these. */
 export const COVERED_COUNTIES = ["Davidson", "Rutherford", "Shelby"];
+export const COVERED_LIST = new Intl.ListFormat("en-US").format(COVERED_COUNTIES);
 
 /**
  * Counties whose clerk posts a petition of its own, and Shelby's by court.
