@@ -8,7 +8,8 @@ import { defaultCaption } from "@/lib/calc/share";
  *
  * - "State-format worksheet" downloads the worksheet in the layout of Rule
  *   1240-02-04-.08(4) (October 2021), every line from 1 to 17. Rendered by
- *   src/lib/papers/tn/worksheet-pdf.ts.
+ *   src/lib/papers/tn/worksheet-pdf.ts. When the court typed in the caption is
+ *   Shelby's or Davidson's Circuit Court, the state's own PDF form comes first.
  *
  * - "Annotated worksheet" downloads the branded TCB Law worksheet with
  *   rule citations and methodology appendix. Rendered by
@@ -108,7 +109,8 @@ export function PdfDownloadButtons({
       </div>
       <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
         Same calculation in both. State-format follows the worksheet in Rule 1240-02-04-.08(4), line
-        by line. Annotated adds the rule behind each number.
+        by line. For a Shelby court or Davidson's Circuit Court, the state's own PDF form comes first.
+        Annotated adds the rule behind each number.
       </p>
     </div>
   );

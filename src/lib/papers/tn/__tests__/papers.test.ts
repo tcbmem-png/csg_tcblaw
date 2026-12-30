@@ -112,7 +112,8 @@ describe("the papers", () => {
     const o = calculate(p.calc);
     const t = await text(await doc("worksheet", p));
     expect(t).toContain(o.allInMonthly.toLocaleString("en-US", { minimumFractionDigits: 2 }));
-    expect((await pages(await doc("worksheet", p))).length).toBe(2);
+    // Davidson's Circuit Court: the state's own form, then the current lines behind it.
+    expect((await pages(await doc("worksheet", p))).length).toBe(4);
   });
   it("survives five children, long names, accents and a blank case", async () => {
     const long = "María-José Alejandra Fernández de la Cruz-Montgomery Example III";
