@@ -43,7 +43,7 @@ describe("when the petition can be filled in", () => {
   });
   it("names what is still blank", () => {
     expect(missing(p)).toEqual([]);
-    expect(missing({ ...p, county: "Shelby" })).toHaveLength(1);
+    expect(missing({ ...p, county: "Knox" })).toHaveLength(1);
     expect(missing({ ...p, stateOffice: "yes" })).toHaveLength(1);
     expect(missing({ ...p, stateOffice: "unsure" })).toHaveLength(1);
     expect(missing({ ...p, docket: " " }).map((g) => g.what)).toEqual(["Docket number"]);

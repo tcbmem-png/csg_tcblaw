@@ -10,11 +10,13 @@ const YES_NO = [
 /** The blanks on the clerk's own petition that the state's forms do not have. */
 export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) => void }) {
   const form = countyForm(p);
-  if (!form) return null;
+  if (!form || form === "shelby-chancery" || form === "shelby-juvenile") return null;
   const x = p.countyExtra;
   const u = (patch: Partial<CountyExtra>) => set({ ...x, ...patch });
   const iPay = p.me === p.payer;
-  const rutherford = form !== "davidson";
+  // Rutherford asks about the parent who pays. Shelby asks about the other parent.
+  const aboutMe = form === "rutherford-pays";
+  const more = form !== "davidson";
   const text = (k: keyof CountyExtra, label: string) => (
     <Text label={label} value={x[k] as string} onChange={(v) => u({ [k]: v })} />
   );
@@ -48,10 +50,10 @@ export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) =
           oath. Left unticked, the request goes on its "Other" line.
         </label>
       )}
-      {rutherford && (
+      {more && (
         <>
           <Pick
-            label={`${iPay ? "Do you" : "Does the other parent"} have other children under 18?`}
+            label={`${aboutMe ? "Do you" : "Does the other parent"} have other children under 18?`}
             value={x.others}
             options={YES_NO}
             onChange={(others) => u({ others })}
@@ -75,12 +77,12 @@ export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) =
               );
             })}
           <Pick
-            label={`${iPay ? "Are you" : "Is the other parent"} under a support order for other children?`}
+            label={`${aboutMe ? "Are you" : "Is the other parent"} under a support order for other children?`}
             value={x.otherOrder}
             options={YES_NO}
             onChange={(otherOrder) => u({ otherOrder })}
           />
-          {!iPay && (
+          {!aboutMe && (
             <Pick
               label="Was the other parent married before?"
               value={x.marriedBefore}
@@ -89,7 +91,7 @@ export function CountyQuestions({ p, set }: { p: Papers; set: (x: CountyExtra) =
             />
           )}
           <Pick
-            label={`${iPay ? "Have you" : "Has the other parent"} married since?`}
+            label={`${aboutMe ? "Have you" : "Has the other parent"} married since?`}
             value={x.marriedSince}
             options={YES_NO}
             onChange={(marriedSince) => u({ marriedSince })}

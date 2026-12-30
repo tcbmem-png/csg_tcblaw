@@ -3,7 +3,7 @@ import { mine, myDays, other, reasonText, results, type Papers } from "./packet"
 import { lineNotes, usd, worksheetPdf } from "./worksheet-pdf";
 import { parentingDays } from "./worksheet-lines";
 import { countyPetition } from "./county-fill";
-import { asFiled, countyForm } from "./county-petition";
+import { asFiled, countyForm, stateNotice } from "./county-petition";
 import { longDate, shortDate } from "./dates";
 
 /**
@@ -382,9 +382,8 @@ export const DOCS: Doc[] = [
   { key: "sealed", name: "Sealed sheet", build: as(sealedSheet) },
 ];
 
-/** In Davidson Circuit Court a judge sets the hearing by a show cause order, so there is no notice to fill in. */
 export function docsFor(p: Papers): Doc[] {
-  return DOCS.filter((d) => d.key !== "notice" || countyForm(p) !== "davidson");
+  return DOCS.filter((d) => d.key !== "notice" || stateNotice(p));
 }
 
 export async function wholePacket(p: Papers): Promise<Uint8Array> {
