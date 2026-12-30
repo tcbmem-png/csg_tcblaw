@@ -2,6 +2,7 @@ import { Paper, joinPdfs, M, W, type Run } from "./pdf-kit";
 import { mine, myDays, other, reasonText, results, type Papers } from "./packet";
 import { lineNotes, usd, worksheetPdf } from "./worksheet-pdf";
 import { parentingDays } from "./worksheet-lines";
+import { longDate, shortDate } from "./dates";
 
 /**
  * The petition, affidavit and notice follow the state's own forms word for
@@ -9,30 +10,6 @@ import { parentingDays } from "./worksheet-lines";
  * set under T.C.A. § 36-5-406. The rule says to circle "Petitioner" or
  * "Respondent"; these print the one that applies.
  */
-
-export function longDate(iso: string): string {
-  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso);
-  if (!m) return iso;
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
-  return `${months[+m[2] - 1]} ${+m[3]}, ${m[1]}`;
-}
-const shortDate = (iso: string) => {
-  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso);
-  return m ? `${m[2]}/${m[3]}/${m[1]}` : iso;
-};
 
 const BLANK = "______________";
 const fill = (s: string, blank = BLANK): Run => (s.trim() ? { t: s, u: true } : { t: blank });

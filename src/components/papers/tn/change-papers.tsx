@@ -36,6 +36,7 @@ import type { DocKey } from "@/lib/papers/tn/documents";
 import type { PayPeriod } from "@/lib/papers/tn/variance";
 import { Count, Drawer, Field, Money, Pick, Text, field } from "./ui";
 import { VarianceBar } from "./variance-bar";
+import { CountyQuestions } from "./county-questions";
 
 const STEPS = [
   { t: "Order", icon: Scale },
@@ -555,6 +556,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
           />
         )}
       </div>
+      <CountyQuestions p={p} set={(countyExtra) => u({ countyExtra })} />
     </Screen>,
 
     <Screen key="papers" title={ready ? "Your papers" : "Almost there"}>

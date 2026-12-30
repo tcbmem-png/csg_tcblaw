@@ -23,6 +23,28 @@ export const REASONS = {
 } as const;
 export type Reason = keyof typeof REASONS;
 
+type Answer = "yes" | "no" | null;
+
+/** What the clerks' own petitions ask and the state's does not. All of it can be left blank. */
+export interface CountyExtra {
+  myCounty: string;
+  myEmployer: string;
+  myEmployerAddress: string;
+  relationship: string;
+  theirCounty: string;
+  theirAddress: string;
+  theirEmployer: string;
+  theirEmployerAddress: string;
+  /** Davidson: "a change of circumstances which makes Petitioner unable to pay." */
+  unableToPay: boolean;
+  /** Rutherford asks these about the parent who pays. */
+  others: Answer;
+  otherChildren: { name: string; dob: string }[];
+  otherOrder: Answer;
+  marriedBefore: Answer;
+  marriedSince: Answer;
+}
+
 export interface Papers {
   calc: CalcInputs;
   /** Which calculator parent is filing, and which one pays now. */
@@ -65,6 +87,7 @@ export interface Papers {
   otherInHome: number;
   otherOutOfHome: number;
   otherOutOfHomePaid: number;
+  countyExtra: CountyExtra;
 }
 
 export function blankPapers(calc: CalcInputs): Papers {
@@ -104,6 +127,22 @@ export function blankPapers(calc: CalcInputs): Papers {
     otherInHome: 0,
     otherOutOfHome: 0,
     otherOutOfHomePaid: 0,
+    countyExtra: {
+      myCounty: "",
+      myEmployer: "",
+      myEmployerAddress: "",
+      relationship: "",
+      theirCounty: "",
+      theirAddress: "",
+      theirEmployer: "",
+      theirEmployerAddress: "",
+      unableToPay: false,
+      others: null,
+      otherChildren: Array.from({ length: 3 }, () => ({ name: "", dob: "" })),
+      otherOrder: null,
+      marriedBefore: null,
+      marriedSince: null,
+    },
   };
 }
 

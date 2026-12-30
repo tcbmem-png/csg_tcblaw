@@ -18,8 +18,9 @@ export function samplePapers(): Papers {
     healthPremiumMonthly: 210,
     healthPaidBy: "parent_b" as const,
   };
+  const blank = blankPapers(calc);
   return {
-    ...blankPapers(calc),
+    ...blank,
     me: "a",
     payer: "b",
     parentOne: "a",
@@ -50,5 +51,18 @@ export function samplePapers(): Papers {
     deductible: 30,
     activities: 45,
     activitiesWhat: "soccer",
+    countyExtra: {
+      ...blank.countyExtra,
+      myCounty: "Davidson",
+      myEmployer: "Sample Bakery",
+      myEmployerAddress: "200 Sample Avenue, Nashville, TN 37203",
+      relationship: "Mother",
+      theirCounty: "Davidson",
+      theirAddress: "300 Sample Road, Nashville, TN 37211",
+      theirEmployer: "Sample Freight",
+      theirEmployerAddress: "400 Sample Drive, Nashville, TN 37210",
+      others: "no",
+      otherOrder: "no",
+    },
   };
 }
