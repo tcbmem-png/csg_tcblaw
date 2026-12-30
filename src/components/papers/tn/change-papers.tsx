@@ -32,7 +32,7 @@ import {
   type Side,
 } from "@/lib/papers/tn/packet";
 import { countyForm, keepsRoles, stateNotice } from "@/lib/papers/tn/county-petition";
-import { countyNote, COVERED_COUNTIES, TN_COUNTIES } from "@/lib/papers/tn/counties";
+import { countyNote, COVERED_COUNTIES, COVERED_LIST, TN_COUNTIES } from "@/lib/papers/tn/counties";
 import type { DocKey } from "@/lib/papers/tn/documents";
 import type { PayPeriod } from "@/lib/papers/tn/variance";
 import { Count, Drawer, Field, Money, Pick, Text, field } from "./ui";
@@ -348,8 +348,7 @@ export function ChangePapers({ initial, save = saveFile }: { initial: Papers; sa
       )}
       {p.county && !covered && (
         <Stop title={`${p.county} County is not covered yet`}>
-          Filing steps differ by county. These papers cover{" "}
-          {new Intl.ListFormat("en-US").format(COVERED_COUNTIES)} so far.
+          Filing steps differ by county. These papers cover {COVERED_LIST} so far.
         </Stop>
       )}
       <Pick

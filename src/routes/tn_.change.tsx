@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, FileText } from "lucide-react";
 import { ChangePapers } from "@/components/papers/tn/change-papers";
+import { COVERED_LIST } from "@/lib/papers/tn/counties";
 import { takePapers } from "@/lib/papers/tn/handoff";
 import type { Papers } from "@/lib/papers/tn/packet";
 
@@ -31,8 +32,8 @@ function Page() {
       <FileText aria-hidden className="mx-auto size-10 text-primary" />
       <h1 className="mt-4 font-serif text-3xl text-ink">Papers to change an order</h1>
       <p className="mt-3 text-muted-foreground">
-        They start from a calculation, and cover Davidson and Rutherford counties. No Tennessee
-        attorney or court clerk has checked them.
+        They start from a calculation, and cover {COVERED_LIST} counties. No Tennessee attorney or
+        court clerk has checked them.
       </p>
       <Link
         to="/tn"
