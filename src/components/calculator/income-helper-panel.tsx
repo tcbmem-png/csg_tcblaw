@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { CalcInputs, IncomeMethodology } from "@/lib/calc/types";
 import { PATH_LABELS, fmt } from "./income/shared";
@@ -9,8 +9,6 @@ import { PathSelfEmployedForm } from "./income/path-self-employed-form";
 import { PathMultiSourceForm } from "./income/path-multi-source-form";
 import { PathImputedForm } from "./income/path-imputed-form";
 import { PathSpecialForm } from "./income/path-special-form";
-
-const STORAGE_KEY = "tn.incomeHelper.expanded";
 
 type Setter = (next: CalcInputs) => void;
 type ParentKey = "A" | "B";
@@ -25,27 +23,6 @@ export function IncomeHelperPanel({
   const [expanded, setExpanded] = useState(false);
   const [activeParent, setActiveParent] = useState<ParentKey | null>(null);
   const [activePath, setActivePath] = useState<PathKey | null>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const v = window.localStorage.getItem(STORAGE_KEY);
-      if (v === "1") setExpanded(true);
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const persistExpanded = (next: boolean) => {
-    setExpanded(next);
-    if (typeof window !== "undefined") {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
-      } catch {
-        /* ignore */
-      }
-    }
-  };
 
   const aMeth = inputs.parentAIncomeMethodology;
   const bMeth = inputs.parentBIncomeMethodology;
@@ -63,7 +40,7 @@ export function IncomeHelperPanel({
     <section className="mb-6 rounded-lg border border-rule bg-card shadow-sm">
       <button
         type="button"
-        onClick={() => persistExpanded(!expanded)}
+        onClick={() => setExpanded(!expanded)}
         className="flex w-full items-start justify-between gap-4 px-6 py-4 text-left"
         aria-expanded={expanded}
       >

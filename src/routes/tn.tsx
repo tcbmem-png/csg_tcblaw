@@ -13,7 +13,7 @@ import { CaseCaptionForm } from "@/components/calculator/case-caption";
 import { ComparisonAppendix } from "@/components/calculator/comparison-appendix";
 import { PartiesPlanChildren } from "@/components/calculator/parties-plan-children";
 import { NarrativeOverridePanel } from "@/components/calculator/narrative-override";
-import { defaultCaption, readShareUrl, shareUrl, type CaseCaption } from "@/lib/calc/share";
+import { defaultCaption, plainUrl, readShareUrl, type CaseCaption } from "@/lib/calc/share";
 import { ReviewBanner } from "@/components/review-banner";
 import { FileText } from "lucide-react";
 import { COVERED_LIST } from "@/lib/papers/tn/counties";
@@ -43,9 +43,15 @@ export const Route = createFileRoute("/tn")({
 
 type Tab = "inputs" | "comparison" | "worksheet";
 
+/**
+ * Kept in memory only, so that going to the papers page and back does not lose
+ * the numbers. Closing or reloading the tab clears it.
+ */
+let kept: { inputs: CalcInputs; caption: CaseCaption } | null = null;
+
 function TNCalculatorPage() {
-  const [inputs, setInputs] = useState<CalcInputs>(() => defaultInputs());
-  const [caption, setCaption] = useState<CaseCaption>(() => defaultCaption());
+  const [inputs, setInputs] = useState<CalcInputs>(() => kept?.inputs ?? defaultInputs());
+  const [caption, setCaption] = useState<CaseCaption>(() => kept?.caption ?? defaultCaption());
   const [tab, setTab] = useState<Tab>("inputs");
   const hydratedRef = useRef(false);
   const outputs = useMemo(() => calculate(inputs), [inputs]);
@@ -53,13 +59,15 @@ function TNCalculatorPage() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const open = () => {
-      const shared = readShareUrl(window.location.href);
-      if (!shared) return;
-      setInputs(shared.inputs);
-      setCaption(shared.caption);
-      // An old "?s=" link: take the details out of the query right away.
-      const next = shareUrl(window.location.href, shared.inputs, shared.caption);
-      window.history.replaceState(window.history.state, "", next);
+      const href = window.location.href;
+      const shared = readShareUrl(href);
+      if (shared) {
+        setInputs(shared.inputs);
+        setCaption(shared.caption);
+      }
+      // Take the details out of the address bar right away.
+      const plain = plainUrl(href);
+      if (plain !== href) window.history.replaceState(window.history.state, "", plain);
     };
     open();
     hydratedRef.current = true;
@@ -69,13 +77,7 @@ function TNCalculatorPage() {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !hydratedRef.current) return;
-    const handle = window.setTimeout(() => {
-      const next = shareUrl(window.location.href, inputs, caption);
-      if (next === window.location.href) return;
-      window.history.replaceState(window.history.state, "", next);
-    }, 600);
-    return () => window.clearTimeout(handle);
+    kept = { inputs, caption };
   }, [inputs, caption]);
 
   // C-4: When the statutory PCSO cap binds and the practitioner has not yet

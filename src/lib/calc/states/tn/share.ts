@@ -193,11 +193,23 @@ export function composeDeviationNarrative(
  * "#" of the address. Browsers never send that part to a server. Links copied
  * before December 2026 carry it as "?s=", which is sent; they still open, and
  * `shareUrl` drops the old part.
+ *
+ * A link is made only when someone asks for one. The page never writes the
+ * details into its own address, and clears them after opening a link, so they
+ * do not stay in the address bar.
  */
 export function readShareUrl(href: string): ReturnType<typeof decodeShare> {
   const url = new URL(href);
   const s = /^#s=([\w-]+)$/.exec(url.hash)?.[1] ?? url.searchParams.get("s");
   return s ? decodeShare(s) : null;
+}
+
+/** The page's address with no calculation in it. */
+export function plainUrl(href: string): string {
+  const url = new URL(href);
+  url.searchParams.delete("s");
+  if (url.hash.startsWith("#s=")) url.hash = "";
+  return url.toString().replace(/#$/, "");
 }
 
 export function shareUrl(href: string, inputs: CalcInputs, caption: CaseCaption): string {

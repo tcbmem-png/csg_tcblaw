@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ShieldCheck } from "lucide-react";
 import { LIVE_STATES } from "@/lib/states";
 import { StateTileMap } from "@/components/home/state-tile-map";
 import { StateList } from "@/components/home/state-list";
@@ -46,6 +47,10 @@ function Index() {
             </p>
             <p className="mt-6 font-mono text-xs uppercase tracking-widest text-primary">
               Open-source &middot; No signup, no paywall
+            </p>
+            <p className="mt-3 flex items-center gap-2 text-ink">
+              <ShieldCheck aria-hidden className="size-5 shrink-0 text-primary" />
+              Runs on your device. We keep nothing.
             </p>
           </div>
           <div id="calculators" className="scroll-mt-20">

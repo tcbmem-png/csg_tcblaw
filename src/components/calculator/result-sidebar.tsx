@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { CalcInputs, CalcOutputs, Direction } from "@/lib/calc/types";
 import type { CaseCaption } from "@/lib/calc/share";
-import { defaultCaption } from "@/lib/calc/share";
+import { defaultCaption, shareUrl } from "@/lib/calc/share";
 import { computeScenarioPair, hasImputation } from "@/lib/calc/scenarios";
 import { citationForBcso } from "@/lib/calc/citation-resolvers";
 import { RuleInfo } from "./rule-info";
@@ -236,7 +236,7 @@ export function ResultSidebar({
         >
           {aocBusy ? "Generating…" : "Download state-format worksheet"}
         </button>
-        <CopyLinkButton />
+        <CopyLinkButton inputs={inputs} caption={caption} />
       </div>
 
       <p className="mt-3 text-[10px] text-muted-foreground">
@@ -313,12 +313,12 @@ function ImputationMiniSummary({
   );
 }
 
-function CopyLinkButton() {
+function CopyLinkButton({ inputs, caption }: { inputs: CalcInputs; caption: CaseCaption }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const onClick = async () => {
     if (typeof window === "undefined") return;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl(window.location.href, inputs, caption));
       setStatus("copied");
     } catch {
       setStatus("error");
@@ -334,7 +334,7 @@ function CopyLinkButton() {
       {status === "copied"
         ? "✓ Link copied"
         : status === "error"
-          ? "Copy failed — select URL bar"
+          ? "Copy failed. Try again."
           : "Copy shareable link"}
     </button>
   );
